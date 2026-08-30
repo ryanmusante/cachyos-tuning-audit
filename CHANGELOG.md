@@ -4,6 +4,89 @@ Changes for cachyos-tuning-audit
 Newest first. Versions track the pinned ry-install.fish release.
 
 
+7.195.0 r2
+----------
+
+  - docs: re-verify the same 7.195.0 pair; both archives, all seventeen
+    rendered bodies and sigma 5,303 B byte-identical to r1
+  - docs: r2 is a content revision against an unchanged pin, not a
+    re-pin; only the brief's own accuracy moved
+  - surface: section 9's ownership map is now derived from CALL SITES,
+    not from function prefixes; three r1 attributions were wrong
+  - surface: _vss_orphan_masks belongs to _verify_static_services, and
+    it is the only sub that orchestrator calls
+  - surface: the two _vmh_ subs belong to _ry_validate_mkinitcpio_hooks,
+    which _verify_static_syntax calls with --existence-only
+  - surface: _vrsv_nft_assert_ping is nested under _vrsv_chk_nftables;
+    _vrs_vfat_skip has two callers, not one
+  - gates: add T1-5. _verify_static_user iterates ENV_VARS but checks
+    the HUD against seven hardcoded literals out of nineteen
+  - gates: the literal list did not move when 7.195.0 activated
+    cpu_stats, so the new directive has no _chk_grep
+  - gates: T1-5 is INFO because _vsc_check_one SHA256-compares all
+    seventeen destinations, user files included
+  - errata: qualify every unasserted-value claim, T2-6's history
+    included; a missing _chk_grep costs diagnosability, not detection
+  - errata: only an override in a DIFFERENT file is invisible, since no
+    checksum of the managed file can see one
+  - errata: the SERVICE KEYS block declares 17 globals install-side and
+    18 verify-side, leaving 15 / 16 keys after the internal arrays
+  - structure: prose re-flowed to the 96-character house wrap; r1 ran
+    to 98 in thirty-three places
+  - structure: the GSK_RENDERER=help probe is command -q guarded, so
+    every fence stays self-resolving
+
+
+7.195.0
+-------
+
+  - docs: re-pin 7.163.0 r2 -> the 7.195.0 PAIR. ry-install.fish
+    604420a2 and ry-verify.fish c0d13d60, two repositories, one version
+  - docs: harness cuts are now L3293 and L2502; the single-script L4790
+    figure describes an artifact that no longer exists
+  - surface: no perf value changed, now sixty-five releases
+    (7.130.0 -> 7.195.0). All four perf scalars identical, both scripts
+  - surface: KERNEL_PARAMS 15 -> 14, ENV_VARS 10 -> 9, PKGS_ADD 16 ->
+    17, _RY_ARGPARSE_SPEC 6 -> 3 install / 5 verify
+  - surface: sigma 5,393 -> 5,303 B; five bodies changed, twelve
+    byte-identical; manifest sha 34b27247cdcccfe9, 3/3 deterministic
+  - surface: SYSCTL_VALUES reads 9 in both editions and its contents
+    changed anyway; the third case of the oracle missing a real change
+  - surface: fsck.mode auto -> force and MangoHud cpu_stats commented
+    -> active; both are maintainer reversals, recorded not re-argued
+  - surface: GSK_RENDERER ngl -> gl, and no FSR4 variable ships at all
+  - structure: the count oracle is two tables, 20 install / 18 verify,
+    union 21; each script asserts only what it owns
+  - structure: perf-change sites 11 -> 17; ten script sites across the
+    lockstep pair, five README rows, two CHANGELOG entries
+  - structure: section 9 rebuilt for ry-verify alone; 62 -> 66 verify
+    functions after five rebases of no census movement
+  - structure: add cross-script generator equality as an invariant; it
+    is the only check that catches a lockstep break in a value
+  - gates: T2-6 and T3-5 both SHIPPED. _vss_nm asserts autoconnect-
+    retries first, in emission order; amd_iommu=on is gone
+  - gates: T4-8 closed, the post-hook keys on an exact path; T1-4 void,
+    the .ry.orig preserve was removed at 7.176.0
+  - gates: _vrk_param_rejects tests EFFICACY for kernel parameters in
+    two tiers; the presence-only finding is scoped, not withdrawn
+  - gates: the --verify OK count is VOID, not stale. The host runs
+    7.165.0 against a 7.195.0 artifact; re-baseline after deploy
+  - scope: G-3 narrowed to swappiness alone. The vendor file sets
+    page-cluster=0 and 7.195.0 added watermark_scale_factor=125
+  - scope: G-21 amd_pstate.epp_boost added as monitor-only, zero
+    occurrences at v7.2; G-22 RADV RT Wave32 retired as default-on
+  - errata: amdgpu.gttsize is DEPRECATED upstream and int 0600, not
+    0644. Withdrawn as a G-2 knob; ttm.pages_limit is the supported one
+  - research: every kernel row re-verified at tag v7.2 after linux-
+    cachyos moved off the 7.1 line; all held
+  - research: mainline is 7.2.0 final, linux-cachyos 7.2.2-1, and mesa
+    VERSION answered, so source_unreachable is retired
+  - research: cachyos-settings 1:1.4.0-1 ships twelve sysctl keys
+    including page-cluster 0; it sets neither watermark key
+  - research: GTK documents help|broadway|cairo|opengl|gl|vulkan at
+    4.23.3 and no longer lists ngl; the rename version stays UNCERTAIN
+
+
 7.163.0 r2
 ----------
 
