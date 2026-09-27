@@ -4,6 +4,57 @@ Changes for cachyos-tuning-audit
 Newest first. Versions track the pinned ry-install.fish release.
 
 
+7.219.0
+-------
+
+  - docs: re-pin 7.197.0 -> the 7.219.0 pair. ry-install.fish 7a90a4c9
+    and ry-verify.fish d208f2f8; harness cuts L3350 and L3010
+  - docs: 13 of 17 bodies changed, 4 byte-identical; sigma 5,303 ->
+    5,599 B, identical from both scripts and 3/3 deterministic
+  - docs: manifest 13cc3bd1e5875e5b, concatenation cbb4b29f2da14f23;
+    both methods reproduce the 7.197.0 figures from the old fences
+  - surface: KERNEL_PARAMS 14 -> 15 (nowatchdog), ENV_VARS 9 -> 11,
+    verify _RY_ARGPARSE_SPEC 5 -> 6; tripwires still 20 / 18
+  - surface: census 208 / 172 -> 209 / 232; verify surface 68 -> 69 with
+    _vrkm_param_assert. The 57 _rpt_ report functions assert nothing
+  - surface: governor performance -> powersave at 7.217.0, the third flip
+    since 7.204.0; EPP, DPM and driver unchanged, perf sites 17 -> 15
+  - gates: T1-5 and T2-7 closed by the artifact at 7.198.0; 19 HUD
+    literals and seven module tokens read back, plus kernel.watchdog
+  - gates: add T2-8 (INFO). The live ping assert matches echo-request on
+    the ICMPv6 line; 7.219.0 anchored only the static nftables greps
+  - gates: add T3-7 for nowatchdog (7.204.0), read back through
+    kernel.watchdog; it leaves the removed-and-absent list
+  - gates: A3 answered at 7.203.0 (295 OK, 211 + 84) and reopened for
+    7.219.0; A4 re-targets linux-firmware 1:20260916-1
+  - scope: section 3 returns 26 rows. G-6 and G-10 adopted, G-2 and G-11
+    decided, G-25 reverted; G-10 is inert on MangoHud 0.8.4
+  - scope: the display is a fixed 60 Hz panel without VRR. G-18 leads
+    section 3e, G-7 is reframed around fifo, VRR advice withdrawn
+  - scope: add section 11 rule 13, adopted is not measured; section 3a
+    gains decided rows for the governor, THP, RADV and the HUD hook
+  - errata: the vendor 30-zram.rules sets swappiness 150 and zswap N at
+    zram0 init; G-3's residue is 150 vs 180, not 100 vs 180
+  - errata: the EPP string set is six at v7.2 and seven at 7.3 (custom
+    was missed); the bios_min_perf floor is 7.3 code, not v7.2
+  - errata: under powersave the udev EPP write is live and dynamic EPP
+    is reachable on 7.3; both "no-op" and "unreachable" are withdrawn
+  - errata: the wlan0 daily drop is the scheduled router reboot, which a
+    cable does not remove; G-8 keeps only its latency argument
+  - errata: ry-verify carries no _post_* bodies or _run calls at 7.219.0;
+    the install-side-token warning in section 9 is void
+  - research: mainline 7.3.0-rc4, stable 7.2.8, linux-cachyos 7.2.8-1,
+    Mesa 26.2.3, gamescope 3.16.30-1, cachyos-settings 1:1.4.1-1
+  - research: linux-firmware 20260916 carries a 2026-09-11 GC 11.5.1 MES
+    update; amdgpu_gtt_mgr.c still registers no dmem region at rc4
+  - surface: ry-install's CHANGELOG omits the 7.204.0 governor move to
+    powersave; only ry-verify's records it (INFO, docs only)
+  - research: the CHANGELOG refold to 7.139.0 - 7.189.0 tightens the
+    vm.swappiness=150 drop bound from <= 7.191.0 to <= 7.189.0
+  - structure: section 5 rewritten for this pin; clock-floor is gone from
+    both scripts, so the do-not-edit instruction is void
+
+
 7.197.0
 -------
 
