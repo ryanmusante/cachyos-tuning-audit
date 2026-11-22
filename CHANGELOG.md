@@ -4,6 +4,89 @@ Changes for cachyos-tuning-audit
 Newest first. Versions track the pinned ry-install.fish release.
 
 
+7.302.0
+-------
+
+  - docs: re-pin 7.219.0 -> the 7.302.0 pair. ry-install.fish 39a5e513
+    and ry-verify.fish 183091c1; harness cuts L3837 and L2798
+  - docs: 5 of 17 bodies changed, 12 byte-identical, 1 new; sigma 5,599 ->
+    6,229 B, identical from both scripts and 3/3 deterministic
+  - docs: manifest b30d856bfa0582a2, concatenation 9964a414979aaa65; both
+    methods reproduce the 7.219.0 figures from the old commits
+  - docs: audited from git clones of both main trees; the owner's two main
+    zips match them member for member, commit IDs in the comments
+  - docs: the unpublished 7.219.0 r2 folds into this release; each of its
+    errata was re-verified at its source, none copied
+  - surface: no perf scalar moved in 83 minor versions: KERNEL_PARAMS 15,
+    governor powersave, EPP performance, DPM high, all unchanged
+  - surface: ENV_VARS 11 -> 12 (SDL_GAMECONTROLLER_IGNORE_DEVICES), PKGS_ADD
+    17 -> 18 (pipewire-jack), WP_BLUEZ_ROLES new at 4
+  - surface: 18 managed files, 3 of them user, the new one WirePlumber roles;
+    tripwires 20 / 18 -> 22 / 18; verify _RY_ARGPARSE_SPEC 6 -> 5
+  - surface: census 209 / 232 -> 255 / 193; verify surface 69 -> 80, +14 / -3
+    with two renames; the --report layer left at 7.264.0
+  - surface: shared functions re-measured: 60 + 20 at 7.219.0, 59 + 22 at
+    7.302.0; the old 62 + 18 line was a variant count
+  - surface: round trips no count shows: managed files 17 -> 18 -> 17 -> 18,
+    PKGS_DEL 9 -> 10 -> 9 (jack2, 7.220.0 - 7.223.0)
+  - gates: T2-8 closed by the artifact; from the 7.233.0 upload the live
+    ping assert matches the IPv4 icmp rule line alone
+  - gates: add T4-9 (WATCH). systemd-boot-manager 22+ builds entries from
+    /etc/kernel/cmdline; the cachyos repo still ships 21-1
+  - gates: T4-1 waits on a fallback image: mkinitcpio 42.2 presets build
+    default only, and 21-1 writes no entry without an image
+  - gates: A3 stays open with the host at 7.255.0 and no baseline; A4
+    re-targets linux-firmware 1:20261019-1
+  - gates: efficacy is tested in three places: processor.max_cstate joined
+    the readback at 7.266.0, amd_pstate status at 7.260.0
+  - gates: _ir_validate_sets refuses EXPECTED_VULKAN_PKGS in PKGS_DEL since
+    7.257.1; the uncovered fourth intersection is covered
+  - gates: section 8f gains the stray and value-change rows; a changed
+    ENV_VARS value FAILs a pre-deploy session until re-login
+  - gates: section 7 runs root-only reads through sudo and leaves no glob to
+    fish; both sdboot-manage drop-in trees are grepped
+  - gates: a sd-vconsole move breaks two HOOKS pairs and a full swap four;
+    ry-verify checks existence only since 7.234.0
+  - scope: section 3 returns all 26 rows, none moved by the owner; G-24
+    shrinks to one uname -r now that linux-cachyos builds 7.3
+  - scope: section 11 rule 12 dates 7.4, not 7.3; rule 3 keeps two
+    UNCERTAINs, G-17's value set and CPPC_PERF_PRIO
+  - errata: four release bounds recovered from git and T4-6 withdrawn as a
+    misreading; GTK NEWS dates the ngl rename 4.17.4 / 4.19.1
+  - errata: five FSR4 variables passed through ENV_VARS, not three or four;
+    FSR4_WATERMARK left at 7.181.0, not 7.185.0
+  - errata: vm.swappiness=150 left at 7.171.0, not 7.195.0; the fallback
+    entry restores only the soft-lockup detector
+  - errata: --check never recorded SDBOOT_DROPIN_PRESENT; it logs only
+    MASK_ORPHAN and MODPROBE_STALE_DROPIN
+  - errata: ry-verify gates commands at load with exit 3; 'no dependency
+    gate in ry-verify' was half a fact even at 7.219.0
+  - errata: cachyos-gaming-applications, not -meta, brings gamescope;
+    kcompactd, not khugepaged, runs proactive compaction
+  - errata: G-1 wattage: AMD rates the 395 at 45-120 W with 55 W default,
+    Beelink's top chassis mode is 140 W, the BIOS holds 85 W
+  - errata: grep -c prints 0 on zero matches; fish count also counts piped
+    newlines; vm.max_map_count sits at INT_MAX - 5
+  - errata: KERNEL_PARAMS nets 0 from 7.203.0 to 7.219.0; four section 3a
+    axes entered at 7.219.0, none from upstream
+  - research: mainline 7.4.0-rc3, stable 7.3.5, linux-cachyos 7.3.5-2, Mesa
+    26.3.1, gamescope 3.17.0-1, proton-cachyos 11.0-20261015
+  - research: linux-firmware 20261019 carries a 2026-10-16 GC 11.5.1 MES
+    update; mkinitcpio 42.2-1 keeps the shipped HOOKS default
+  - research: cachyos-settings 1:1.4.5-1 ships a different twelve sysctl
+    keys; zram swappiness 150 and zswap N are unchanged
+  - research: github.com refused this session: MangoHud #1794 and systemd
+    #33579 are source_unreachable; PR #37079 is unmerged
+  - research: the 2026-07-27 rows' sources sit in the 2026-07-27 to 2026-08-05
+    block; the MangoHud profile is named, not its private repo
+  - structure: section 10's harness fence sits inside its list item; version
+    dates come from upload commits, not folded CHANGELOG ranges
+  - structure: four history literals sit in backticks; GitHub read their
+    `_` and `*` as emphasis and dropped the `<date>` placeholder
+  - structure: the 7.219.0 block keeps its surface and research bullets
+    together
+
+
 7.219.0
 -------
 
@@ -16,9 +99,11 @@ Newest first. Versions track the pinned ry-install.fish release.
   - surface: KERNEL_PARAMS 14 -> 15 (nowatchdog), ENV_VARS 9 -> 11,
     verify _RY_ARGPARSE_SPEC 5 -> 6; tripwires still 20 / 18
   - surface: census 208 / 172 -> 209 / 232; verify surface 68 -> 69 with
-    _vrkm_param_assert. The 57 _rpt_ report functions assert nothing
+    _vrkm_param_assert. The 57 `_rpt_` report functions assert nothing
   - surface: governor performance -> powersave at 7.217.0, the third flip
     since 7.204.0; EPP, DPM and driver unchanged, perf sites 17 -> 15
+  - surface: ry-install's CHANGELOG omits the 7.204.0 governor move to
+    powersave; only ry-verify's records it (INFO, docs only)
   - gates: T1-5 and T2-7 closed by the artifact at 7.198.0; 19 HUD
     literals and seven module tokens read back, plus kernel.watchdog
   - gates: add T2-8 (INFO). The live ping assert matches echo-request on
@@ -41,14 +126,12 @@ Newest first. Versions track the pinned ry-install.fish release.
     is reachable on 7.3; both "no-op" and "unreachable" are withdrawn
   - errata: the wlan0 daily drop is the scheduled router reboot, which a
     cable does not remove; G-8 keeps only its latency argument
-  - errata: ry-verify carries no _post_* bodies or _run calls at 7.219.0;
+  - errata: ry-verify carries no `_post_*` bodies or _run calls at 7.219.0;
     the install-side-token warning in section 9 is void
   - research: mainline 7.3.0-rc4, stable 7.2.8, linux-cachyos 7.2.8-1,
     Mesa 26.2.3, gamescope 3.16.30-1, cachyos-settings 1:1.4.1-1
   - research: linux-firmware 20260916 carries a 2026-09-11 GC 11.5.1 MES
     update; amdgpu_gtt_mgr.c still registers no dmem region at rc4
-  - surface: ry-install's CHANGELOG omits the 7.204.0 governor move to
-    powersave; only ry-verify's records it (INFO, docs only)
   - research: the CHANGELOG refold to 7.139.0 - 7.189.0 tightens the
     vm.swappiness=150 drop bound from <= 7.191.0 to <= 7.189.0
   - structure: section 5 rewritten for this pin; clock-floor is gone from
@@ -109,7 +192,7 @@ Newest first. Versions track the pinned ry-install.fish release.
     not from function prefixes; three r1 attributions were wrong
   - surface: _vss_orphan_masks belongs to _verify_static_services, and
     it is the only sub that orchestrator calls
-  - surface: the two _vmh_ subs belong to _ry_validate_mkinitcpio_hooks,
+  - surface: the two `_vmh_` subs belong to _ry_validate_mkinitcpio_hooks,
     which _verify_static_syntax calls with --existence-only
   - surface: _vrsv_nft_assert_ping is nested under _vrsv_chk_nftables;
     _vrs_vfat_skip has two callers, not one
@@ -414,7 +497,7 @@ Newest first. Versions track the pinned ry-install.fish release.
     PCIEASPM_PERFORMANCE is explicitly unset in the CachyOS config
   - errata: _vsb_entry_options is a sub of _vsb_entries, not of
     _verify_static_boot
-  - errata: JSONL lives under ~/ry-install/logs/<date>/, not the
+  - errata: JSONL lives under `~/ry-install/logs/<date>/`, not the
     profile root; a shorter glob returns zero hits silently
   - research: close the CachyOS dynamic_epp question; it ships since
     kernel 7.1 and linux-cachyos builds 7.1.5, so it is present
