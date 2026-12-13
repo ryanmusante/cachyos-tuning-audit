@@ -1,11 +1,44 @@
-Changes for cachyos-tuning-audit
-================================
+# Changes for cachyos-tuning-audit
 
-Newest first. Versions track the pinned ry-install.fish release.
+Newest first. Version numbers follow the pinned companion pair. Each entry describes its own revision. For current behavior use the [audit](cachyos-tuning-audit.md).
 
+## 7.310.0 r2 · 13 December 2026
 
-7.302.0
--------
+The companion releases remain 7.310.0. This is a documentation and test revision.
+
+- Trace a boot-file failure through exit 1, including an unsuccessful restore before hook dispatch. Qualify the meaning of absence markers and the limited backup scan.
+- Reconcile every intended kernel with its images and entries. Explain the historical 21-1 fallback path and the 24-1 preset override and directory checks.
+- Cover CR, LF and CRLF in the entry diagnostic. Check for universal variable conflicts before isolated verification and document the possible effects of turbostat.
+- Distinguish the exact silent service test from full verification and separate package failures from later phase execution.
+- Check the six detached package signatures against published fingerprints. Extend the isolated runtime checks to fish 4.9.3.
+- Refine the shader-cache, frame cap, logging and queue priority checks. Document the exact percentile and tail calculations and include a raw CSV calculator in the evidence archive.
+
+## 7.310.0 · 13 December 2026
+
+### Source and evidence
+
+- Replaced the 7.302.0 reference with [ry-install 2256d229](https://github.com/ryanmusante/ry-install/commit/2256d2295892c5ae8ea0cb03c17a36ceceb96ee8) and [ry-verify 57c98411](https://github.com/ryanmusante/ry-verify/commit/57c98411021caf0a59b699b1b350b20488fec06e).
+- Matched all three uploaded Markdown files to [65282b43](https://github.com/ryanmusante/cachyos-tuning-audit/commit/65282b43b88d0a2ffe2eaec6a8f9db73e3da5f84). Compared 11 installer and 10 verifier snapshots through the current uploads.
+- Added full source digests, a six-package evidence table and links to version-specific upstream implementations. Distinguished repository recipes, architecture-specific mirrors and installed versions.
+- Reproduced 6,229 bytes at 7.302.0 and 6,258 at 7.310.0. Sixteen files are unchanged. Two comments changed, in nftables and udev. The new digest prefixes are `efa35485bd920440` for the manifest and `48326246ebd711ab` for the ordered stream.
+- Updated function counts from 255 / 193 to 260 / 199. Defined the comparison boundary for 82 shared names, 62 identical and 20 different. The verification group now covers 83 names.
+- Retained the 22 / 18 count checks. Documented the installer’s post-hook change for sdboot-manage.conf. Governor, EPP, DPM and all 15 kernel arguments are unchanged.
+
+### Corrections and verification
+
+- Replaced the future warning about boot manager 22 with a 21–24 source matrix. Flagged duplicate options, conflicting values, wrong roots and the removal of custom entries before regeneration.
+- Added T4-10 for the layout gate and T4-11 for recovery copies. Distinguished the original, rolling backup and absence marker from independent recovery of boot entries.
+- Reworked the firmware and GPU checks. Matched the two packaged GC 11.5.1 images to their upstream hashes. Separated the offline MES field from running firmware and graphics support from observed rings.
+- Updated the coverage map for swap, bus properties, Wi-Fi, package fallback and parser diagnostics. Corrected the content-and-size comparison and warning semantics.
+- Returned all 26 gaming candidates with decision gates and the 60 Hz measurement protocol. Corrected logging defaults and shader-cache interpretation.
+- Replaced the obsolete full-source harness recipe with isolated checks. Added a separate evidence bundle with the snapshot inventory, test inputs, outcomes and a line coverage map.
+- Left A2, A3 and A4 open pending host evidence. No change to either companion repository or to the user's machine is implied by this release.
+
+## Historical entries
+
+The previous entries below retain their original wording and dates where supplied. They include interpretations superseded by [§5](cachyos-tuning-audit.md#corrections), notably the boot-manager watch, the checksum description, the former verifier baseline and the old graphics-pipe test. Their external research was performed for those earlier editions.
+
+### 7.302.0
 
   - docs: re-pin 7.219.0 -> the 7.302.0 pair. ry-install.fish 39a5e513
     and ry-verify.fish 183091c1; harness cuts L3837 and L2798
@@ -86,9 +119,7 @@ Newest first. Versions track the pinned ry-install.fish release.
   - structure: the 7.219.0 block keeps its surface and research bullets
     together
 
-
-7.219.0
--------
+### 7.219.0
 
   - docs: re-pin 7.197.0 -> the 7.219.0 pair. ry-install.fish 7a90a4c9
     and ry-verify.fish d208f2f8; harness cuts L3350 and L3010
@@ -137,9 +168,7 @@ Newest first. Versions track the pinned ry-install.fish release.
   - structure: section 5 rewritten for this pin; clock-floor is gone from
     both scripts, so the do-not-edit instruction is void
 
-
-7.197.0
--------
+### 7.197.0
 
   - docs: re-pin 7.195.0 r2 -> the 7.197.0 pair. ry-install.fish
     820730e8 and ry-verify.fish 6b2235ce; harness cuts L3304 and L2506
@@ -180,9 +209,7 @@ Newest first. Versions track the pinned ry-install.fish release.
   - structure: section 5 rewritten for this pin (twelve corrections);
     section 11 gains rule 12, a 7.3 consequence is dated not current
 
-
-7.195.0 r2
-----------
+### 7.195.0 r2
 
   - docs: re-verify the same 7.195.0 pair; both archives, all seventeen
     rendered bodies and sigma 5,303 B byte-identical to r1
@@ -213,9 +240,7 @@ Newest first. Versions track the pinned ry-install.fish release.
   - structure: the GSK_RENDERER=help probe is command -q guarded, so
     every fence stays self-resolving
 
-
-7.195.0
--------
+### 7.195.0
 
   - docs: re-pin 7.163.0 r2 -> the 7.195.0 PAIR. ry-install.fish
     604420a2 and ry-verify.fish c0d13d60, two repositories, one version
@@ -263,9 +288,7 @@ Newest first. Versions track the pinned ry-install.fish release.
   - research: GTK documents help|broadway|cairo|opengl|gl|vulkan at
     4.23.3 and no longer lists ngl; the rename version stays UNCERTAIN
 
-
-7.163.0 r2
-----------
+### 7.163.0 r2
 
   - docs: re-verify the same 7.163.0 archive; zip c890a83b and all
     seventeen rendered bodies byte-identical to r1, sigma 5,393 B
@@ -286,9 +309,7 @@ Newest first. Versions track the pinned ry-install.fish release.
   - structure: non-section-3 material is down about a fifth from
     the 7.162.2 edition across r1 and r2
 
-
-7.163.0
--------
+### 7.163.0
 
   - docs: re-pin 7.162.2 -> 7.163.0 (4919 lines, 294 functions,
     sha256 1f2a1bae; main zip c890a83b; harness cut L4790, held)
@@ -331,9 +352,7 @@ Newest first. Versions track the pinned ry-install.fish release.
   - structure: determinism manifest d9b5b3f3e4bea768, same sorted
     per-file method as the previous edition
 
-
-7.162.2
--------
+### 7.162.2
 
   - docs: re-pin 7.158.0 -> 7.162.2 (4919 lines, 294 functions,
     sha256 9ff2fae0; release zip d81475e6; harness cut L4790)
@@ -371,9 +390,7 @@ Newest first. Versions track the pinned ry-install.fish release.
   - structure: determinism manifest is now a sorted per-file sha list
     hashed once (8c6623d5db5f8b23); older shas are incomparable
 
-
-7.158.0
--------
+### 7.158.0
 
   - docs: re-pin 7.155.0 -> 7.158.0 (4915 lines, 294 functions,
     sha256 13a467b8; zip cc97b5a5; harness cut L4786, unmoved)
@@ -421,9 +438,7 @@ Newest first. Versions track the pinned ry-install.fish release.
     7.2.0-rc6, linux-cachyos 7.1.6-1, Mesa 26.3.0-devel, all unmoved
   - research: MangoHud #1794 and systemd #33579 both still open
 
-
-7.155.0
--------
+### 7.155.0
 
   - docs: re-pin 7.141.0 r2 -> 7.155.0 (4915 lines, 294 functions,
     sha256 0f65a126; zip ebd5fc13; harness cut L4786)
@@ -466,9 +481,7 @@ Newest first. Versions track the pinned ry-install.fish release.
   - scope: add T0-8, read per-link DNS off the running system; nothing
     in the verify surface asserts it any more
 
-
-7.141.0
--------
+### 7.141.0
 
   - docs: re-pin 7.139.0 r3 -> 7.141.0 r2 (4990 lines, 294 functions,
     sha256 f8210c9e; zip 76c47d95; harness cut L4861)
@@ -526,9 +539,7 @@ Newest first. Versions track the pinned ry-install.fish release.
   - scope: the -T0 removal is not a lost threading option; mkinitcpio
     already threads by default
 
-
-7.139.0
--------
+### 7.139.0
 
   - docs: re-pin 7.135.1 -> 7.139.0 r3 (4974 lines, 293 functions,
     sha256 bcbb695f; zip ec54f631; harness cut L4845)
@@ -552,9 +563,7 @@ Newest first. Versions track the pinned ry-install.fish release.
   - errata: every script line anchor in the previous edition was off
     by one to two lines; all re-derived
 
-
-7.135.1
--------
+### 7.135.1
 
   - docs: rebase across five releases (7.130.0 -> 7.135.1); no tuning
     value changed, structural and verification surface only
@@ -573,9 +582,7 @@ Newest first. Versions track the pinned ry-install.fish release.
   - packages: PKGS_ADD orphans stay undetectable by design; a
     persisted manifest would add its own drift surface
 
-
-7.130.0
--------
+### 7.130.0
 
   - power: the last release to move a tuning value. Governor and EPP
     powersave/balance_performance -> performance, DPM auto -> high
@@ -587,9 +594,7 @@ Newest first. Versions track the pinned ry-install.fish release.
   - network: systemd-resolved gains explicit AdGuard upstreams
   - errata: the amdxdna probe failure is -ENODEV (ret -19)
 
-
-7.105.8 - 7.122.0
------------------
+### 7.105.8 - 7.122.0
 
   - kernel: pcie_aspm=off reverted to pcie_aspm.policy=performance;
     all version gates removed and none have returned
@@ -607,9 +612,7 @@ Newest first. Versions track the pinned ry-install.fish release.
   - audit: state the removal-reconciliation asymmetry as a general
     principle; first raise the stale-mask gap
 
-
-7.88.2 - 7.101.0
-----------------
+### 7.88.2 - 7.101.0
 
   - kernel: IPv6 disabled system-wide with an IPv4-only nftables
     ruleset, coupled at preflight
@@ -625,9 +628,7 @@ Newest first. Versions track the pinned ry-install.fish release.
     retired; the Vulkan check folded into the required-package check
   - packages: archlinux-contrib dropped
 
-
-7.70.0 - 7.77.1
----------------
+### 7.70.0 - 7.77.1
 
   - kernel: IOMMU inverted to amd_iommu=off, with the XDNA NPU as the
     named casualty; Wi-Fi backend set to wpa_supplicant
