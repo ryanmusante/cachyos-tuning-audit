@@ -2,9 +2,9 @@
 
 Newest first. Version numbers follow the pinned companion pair. Each entry describes its own revision. For current behavior use the [audit](cachyos-tuning-audit.md).
 
-## 7.311.0 r2 · 22 December 2026
+## 7.311.0 · 22 December 2026
 
-The companion releases remain 7.311.0. This revision rechecks every sentence, number, link and command of the three files and removes repetition. The audit's Sources section lists the linked pages that could not be read.
+The companion releases are 7.311.0. This edition replaces the [first upload of 7.311.0](https://github.com/ryanmusante/cachyos-tuning-audit/tree/c884e8ff2c2beee1f4e0602d4b4a3265e62ea256). It rechecks every sentence, number, link and command of the three files and removes repetition. The audit's Sources section lists the linked pages that could not be read. The sections of this entry from "Source and evidence" on describe the first upload and are unchanged.
 
 ### Corrected
 
@@ -25,11 +25,11 @@ The companion releases remain 7.311.0. This revision rechecks every sentence, nu
 
 ### Statements in older entries
 
-- 7.311.0 said that all results match the 7.310.0 r2 tables apart from new behavior. One line there was wrong. Before the hook runs only a failed write or readback returns 1. An unmanaged target returns 2 and a gate refusal 3, in both releases.
-- 7.311.0 said that the kernel-log checks were broken in earlier editions. Only 7.310.0 r2 used `journalctl --kernel`. The editions from 7.195.0 r2 to 7.302.0 used `journalctl -k`, so readings taken with those stand.
-- 7.311.0 said that earlier editions never explained the reconciliation classes. Those from 7.135.1 to 7.302.0 did, as tiers 1 to 3.
-- 7.311.0 said that no change to the user's machine is implied. A5 does ask for a kernel change.
-- 7.311.0 said that every unread page was replaced or listed. The Gamescope repository page was neither. Its link now goes to the README of the tagged release.
+- The first upload said that all results match the 7.310.0 r2 tables apart from new behavior. One line there was wrong. Before the hook runs only a failed write or readback returns 1. An unmanaged target returns 2 and a gate refusal 3, in both releases.
+- The first upload said that the kernel-log checks were broken in earlier editions. Only 7.310.0 r2 used `journalctl --kernel`. The editions from 7.195.0 r2 to 7.302.0 used `journalctl -k`, so readings taken with those stand.
+- The first upload said that earlier editions never explained the reconciliation classes. Those from 7.135.1 to 7.302.0 did, as tiers 1 to 3.
+- The first upload said that no change to the user's machine is implied. A5 does ask for a kernel change.
+- The first upload said that every unread page was replaced or listed. The Gamescope repository page was neither. Its link now goes to the README of the tagged release.
 - 7.158.0 took disabled ASPM on every link as proof that `pcie_aspm.policy=performance` does real work. The reading shows only the link state (T0-2).
 - 7.162.2 called MES `0x86` a hang fix for this GPU. Hangs were later reported with `0x88`, `0x92` and `0x96` (A5).
 - 7.163.0 r2 said that `MANGOHUD=1` does not reach a game running inside Gamescope. It does (§3c).
@@ -45,9 +45,7 @@ The companion releases remain 7.311.0. This revision rechecks every sentence, nu
 - §1c and the list in §3f are now part of T5, the table under T4-9 is part of §4a, and the tables in §§3a, 4d and 7h went to the sections that already held their facts. Four command blocks are gone, because §7 now makes their reads.
 - Every finding ID, hash in use, generated body, anchor and open question is kept. Protected decisions are unchanged.
 - The introduction to the historical entries now points to the sections that replace them. The entries are unchanged.
-- `cachyos-tuning-audit.md` went from 2,214 lines and 262,239 bytes to 2,131 lines and 274,204 bytes, including the new evidence.
-
-## 7.311.0 · 22 December 2026
+- `cachyos-tuning-audit.md` went from 2,214 lines and 262,239 bytes to 2,131 lines and 274,203 bytes, including the new evidence.
 
 ### Source and evidence
 

@@ -1,6 +1,6 @@
 # CachyOS tuning audit
 
-**7.311.0 r2 · 22 December 2026** · Beelink GTR9 Pro · Ryzen AI Max+ 395 · Radeon 8060S
+**7.311.0 · 22 December 2026** · Beelink GTR9 Pro · Ryzen AI Max+ 395 · Radeon 8060S
 
 [Open the full audit](cachyos-tuning-audit.md) · [Read the changes](CHANGELOG.md) · [Run the host checks](cachyos-tuning-audit.md#host)
 

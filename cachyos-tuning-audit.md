@@ -1,6 +1,6 @@
 # CachyOS tuning audit for the Beelink GTR9 Pro
 
-**7.311.0 r2** · 22 December 2026 · Ryzen AI Max+ 395 · Radeon 8060S · gfx1151 · systemd-boot
+**7.311.0** · 22 December 2026 · Ryzen AI Max+ 395 · Radeon 8060S · gfx1151 · systemd-boot
 
 **PASS-WITH-FIXES [high] for this documentation review.** [ry-install](https://github.com/ryanmusante/ry-install/tree/484f3d16459c77a0d9546f2469a4f93037932c33) deploys the CachyOS profile for this computer and [ry-verify](https://github.com/ryanmusante/ry-verify/tree/373f440c1b13bb6f45f3b322ec27a4906115c5b5) checks it. Both scripts produce the same 18 files. In those files only the nftables ICMPv6 comment changed since 7.310.0, so a firewall file deployed by 7.310.0 or earlier reads MISMATCH until it is re-deployed (§1b). No tuning value changed. Two host questions come before any tuning. Kernels 7.3.0 to 7.3.10 and the 7.4 release candidates can hang this GPU. Linux 7.4.0 removes the cause and is now in CachyOS's Zen 4/5 repository (A5). An open report has this chip resetting when every display powers off (A6). The review also adds seven gaming candidates and a source rating for every kernel option, sysctl, variable and configuration file (§4g). Hardware health, bootability and gaming gains remain unmeasured.
 
@@ -769,7 +769,7 @@ Rated on 2026-12-22 against Linux 7.3.10 and 7.4, the packages in §0d and the v
 
 ### 5a. Corrections to earlier statements
 
-[high] These statements in 7.310.0 r2 were wrong or incomplete. The [changelog](CHANGELOG.md) lists those of the first 7.311.0 edition, §1b what changed in the scripts and §11c the changed guidance. Older ones are in [§5 of the 7.310.0 r2 edition](https://github.com/ryanmusante/cachyos-tuning-audit/blob/6360cb000e7518cd27c9184d2d5533a8bbfcbec9/cachyos-tuning-audit.md#corrections).
+[high] These statements in 7.310.0 r2 were wrong or incomplete. The [changelog](CHANGELOG.md) lists those of the first upload of 7.311.0, §1b what changed in the scripts and §11c the changed guidance. Older ones are in [§5 of the 7.310.0 r2 edition](https://github.com/ryanmusante/cachyos-tuning-audit/blob/6360cb000e7518cd27c9184d2d5533a8bbfcbec9/cachyos-tuning-audit.md#corrections).
 
 | 7.310.0 r2 said | Correct now | Evidence |
 |---|---|---|
