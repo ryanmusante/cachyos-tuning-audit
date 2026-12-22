@@ -2,6 +2,51 @@
 
 Newest first. Version numbers follow the pinned companion pair. Each entry describes its own revision. For current behavior use the [audit](cachyos-tuning-audit.md).
 
+## 7.311.0 r2 · 22 December 2026
+
+The companion releases remain 7.311.0. This revision rechecks every sentence, number, link and command of the three files and removes repetition. The audit's Sources section lists the linked pages that could not be read.
+
+### Corrected
+
+- **A5.** Every 7.4 release candidate also runs the second graphics pipe, and [#6107](https://gitlab.freedesktop.org/drm/amd/-/work_items/6107) reports the hang on 7.4.0-rc1. The verdict, the README and the gaming shortlist named only 7.3.0 to 7.3.10.
+- **Linux 7.4.0** reached CachyOS's Zen 4/5 repository on 2026-12-22. The A5 steps use it where it is available and install LTS as the fallback in every case. Linux 7.4 also brings PerfOpt, a faster path to system memory for integrated GPUs (§6a). Mesa 26.3.3 is now in every CachyOS repository except the generic one (§0d).
+- **A5 steps.** Copying the hand-written entries now has tested commands. The boot partition is normally readable only by root, and a wildcard in fish then fails with a misleading message. The steps now warn that an interrupted upgrade can leave nothing bootable, and they show the loader menu for ten seconds while a new kernel is tested.
+- **6.18 LTS.** The audit now names what differs on the kernel that A5 installs as the fallback: a dynamic EPP switch (§4b), a harmless `split_lock_detect` log line (§7b), no CPPC floor attributes (G-23) and a plainer build (A5).
+- **Proton.** The native PipeWire driver is the default, not PulseAudio (G-13). FSR 4 stays off on integrated GPUs until a launch option turns it on, and version 4.0.0 fails on this GPU by default (§3c).
+- **MangoHud.** On this APU the HUD's `vram` figure already includes GTT (G-2). With `gamescope --mangoapp`, a Vulkan title draws a second HUD unless it starts with `MANGOHUD=0` (§3c).
+- **Boot manager.** `DEFAULT_ENTRY=manual` has no effect in any audited version (T4-3). A §7b screen with no entry row, skip message or error means that no regular Linux entry exists. `eac-setup` copies the options of the running system, and of the packaged managers only 25-1 skips `linux-cachyos-eac` (§4a).
+- **Wi-Fi.** A link count of 1 in §7e is a Wi-Fi 7 connection with one link, not multi-link.
+- **Sources.** AMD's ROCm guide recommends a small graphics reservation on these APUs (G-2). ESnet recommends the default network budget (§4e). CachyOS warns of lockups with ADIOS (§3g). The `nircache` fix shipped in [Mesa 26.2.0](https://docs.mesa3d.org/relnotes/26.2.0.html). MES revisions now name firmware tags, because two September 2026 tags differ (§4d).
+- **Ratings.** G-2, G-18 and the two `RADV_PERFTEST` flags now follow the terms in §4g, and G-21 and G-24 give the kernel status instead. The scope of the §4g table is stated.
+- **Releases.** The governor returned to `performance` in 7.209.0, not 7.211.0. The MT7925 option returned in 7.123.0, not 7.129.0. The verifier has covered every HUD directive since 7.197.1, not 7.198.0.
+- **Script rules.** A failed package step always holds the `PKGS_DEL` removal. A full install does not run the `--install-file` hooks. The systemd 250 check also covers the four single boot files (§§8f–8g).
+- Added a third open RADV hang on this GPU (§3c) and three missing entries to the list of open questions (§5c).
+- Named the defects found in the two companion repositories for their next release (§11c).
+
+### Statements in older entries
+
+- 7.311.0 said that all results match the 7.310.0 r2 tables apart from new behavior. One line there was wrong. Before the hook runs only a failed write or readback returns 1. An unmanaged target returns 2 and a gate refusal 3, in both releases.
+- 7.311.0 said that the kernel-log checks were broken in earlier editions. Only 7.310.0 r2 used `journalctl --kernel`. The editions from 7.195.0 r2 to 7.302.0 used `journalctl -k`, so readings taken with those stand.
+- 7.311.0 said that earlier editions never explained the reconciliation classes. Those from 7.135.1 to 7.302.0 did, as tiers 1 to 3.
+- 7.311.0 said that no change to the user's machine is implied. A5 does ask for a kernel change.
+- 7.311.0 said that every unread page was replaced or listed. The Gamescope repository page was neither. Its link now goes to the README of the tagged release.
+- 7.158.0 took disabled ASPM on every link as proof that `pcie_aspm.policy=performance` does real work. The reading shows only the link state (T0-2).
+- 7.162.2 called MES `0x86` a hang fix for this GPU. Hangs were later reported with `0x88`, `0x92` and `0x96` (A5).
+- 7.163.0 r2 said that `MANGOHUD=1` does not reach a game running inside Gamescope. It does (§3c).
+
+### Tested
+
+- Ran both scripts, six revisions of the boot manager, the upgrade to Linux 7.4.0 with LTS beside it and the command blocks of §§0d to 7h on a test system built from real CachyOS and Arch packages. The loader commands of A5 ran in a virtual machine with EFI firmware. §10c lists the results and what the test system cannot show.
+- Read both companion `README.pdf` files. Each contains every word of its README.
+- The §7c blocks now read the idle driver and both CPPC floor attributes. The §7g check names the driver whose library is missing. The calculator prints the size of both tail samples. The systemd-oomd filter no longer matches a line that only counts candidates (§7e).
+
+### Merged and trimmed
+
+- §1c and the list in §3f are now part of T5, the table under T4-9 is part of §4a, and the tables in §§3a, 4d and 7h went to the sections that already held their facts. Four command blocks are gone, because §7 now makes their reads.
+- Every finding ID, hash in use, generated body, anchor and open question is kept. Protected decisions are unchanged.
+- The introduction to the historical entries now points to the sections that replace them. The entries are unchanged.
+- `cachyos-tuning-audit.md` went from 2,214 lines and 262,239 bytes to 2,131 lines and 274,204 bytes, including the new evidence.
+
 ## 7.311.0 · 22 December 2026
 
 ### Source and evidence
@@ -77,7 +122,7 @@ The companion releases remain 7.310.0. This is a documentation and test revision
 
 ## Historical entries
 
-The previous entries below retain their original wording and dates where supplied. They include interpretations superseded by [§5](cachyos-tuning-audit.md#corrections), notably the boot-manager watch, the checksum description, the former verifier baseline and the old graphics-pipe test. Their external research was performed for those earlier editions.
+The previous entries below retain their original wording and dates where supplied. They include interpretations that the current [audit](cachyos-tuning-audit.md) replaces, notably the boot-manager watch (T4-9), the checksum description (§9a), the former verifier baseline (A3) and the old graphics-pipe test (G-24). Their external research was performed for those earlier editions.
 
 ### 7.302.0
 
