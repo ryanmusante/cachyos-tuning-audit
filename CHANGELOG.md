@@ -2,6 +2,47 @@
 
 Newest first. Version numbers follow the pinned companion pair. Each entry describes its own revision. For current behavior use the [audit](cachyos-tuning-audit.md).
 
+## 7.311.0 · 22 December 2026
+
+### Source and evidence
+
+- Re-pinned to [ry-install 484f3d16](https://github.com/ryanmusante/ry-install/commit/484f3d16459c77a0d9546f2469a4f93037932c33) and [ry-verify 373f440c](https://github.com/ryanmusante/ry-verify/commit/373f440c1b13bb6f45f3b322ec27a4906115c5b5), both 7.311.0 of 16 December 2026. Every uploaded file matched GitHub byte for byte, and both `main` branches still pointed at these commits on 22 December.
+- Reproduced the 7.310.0 render first, 6,258 bytes and both published digests. 7.311.0 renders 6,314 bytes from either script. Only the nftables ICMPv6 comment changed (+56 bytes). New digest prefixes are `7fef0e02680e825f` for the manifest and `89ac55f0584dcf7e` for the ordered stream.
+- Function counts 260 / 199 → 261 / 201. Both scripts add `sudo`, the verifier adds `_ry_bounded`. 83 shared names, 62 equal and 21 different. The 83-function verification group and the 22 / 18 count literals are unchanged. No tuning value, array or managed path changed.
+- Remapped every installer and verifier line reference by a line-level diff. Moved upstream citations to Linux 7.3.10 and 7.4, Mesa 26.3.3, Proton-CachyOS 11.0-20261204, Gamescope 3.17.3 and systemd 262.3 after comparing the cited lines.
+- Checked two new package captures and their signatures, systemd-boot-manager 25-1 and linux-firmware-amdgpu 1:20261124-1. The two packages they replace are now linked from the CachyOS archive, whose copies match the recorded hashes.
+
+### New findings
+
+- **A5.** Linux 7.3 enabled a second graphics pipe on this GPU. It hangs games and KWin, and Linux 7.4 removes it. No 7.3 release through 7.3.10 has the fix, but the 7.3.11 review patch does. The GC 11.5.1 firmware header confirms that this chip takes the two-pipe path. 6.18 LTS lacks the pipe, but the same hang log was reported there too. §2 gives the kernel change in a safe order. G-24 is withdrawn as a tuning idea.
+- **A6.** An open report has an AI Max+ 395 desktop hard-resetting when every display powers off. Added one log check. No kernel parameter is proposed.
+- **T4-9.** The listed boot manager is 25-1. It still repeats the 15 options and now adds a second root when the file's root is stale.
+- Added G-27 to G-33: input latency, package architecture, platform profile, clocksource, per-title scheduler slice, GFX power gating and the C-state cap. Each has an expected gain, a risk, a gate and a fish read.
+- Added a source rating for every managed setting (§4g), a list of reviewed levers that stay out (§3g) and a log table for GPU hangs (§7d).
+- MangoHud 0.8.4 reads CPU temperature as 0 °C on Strix Halo. The fix is in 0.8.5-rc1. Keep `cpu_temp` off until then.
+- Added measured support for the governor and EPP pair from another AMD APU (T5), and why the unmerged `epp_boost` option would change nothing at this profile's EPP value (G-21).
+- Reworked G-16. Linux 7.2 added L3-aware scheduling, which CachyOS builds in and which can be switched at run time for a direct comparison. 6.18 LTS lacks it.
+- Added two reported MT7925 faults to rule out in G-8. The multi-link freeze is fixed in 7.3.6 and later.
+- Recorded that `REMOVE_EXISTING="yes"` also deletes the Easy Anti-Cheat boot entry, which the manager does not write back (§4a).
+- Added a check that both Vulkan drivers find their libraries (§7g) and a read for systemd-oomd kills (§7e, G-3).
+
+### Corrections and verification
+
+- Traced every 7.311.0 change that affects a gate, exit code, check, warning or recovery rule (§1b). Active but not enabled services now fail, symlinks no longer count as recovery copies, and an unresolved device-mapper or md root is judged by name.
+- Added the caveat that copies from 7.176.0–7.308.x can hold ry-install's own content.
+- Rebuilt the lost fixtures from the audit text and ran 194 cases per release under fish 3.6.0, 3.7.0, 4.0.2, 4.9.3 and 4.10.0. All five agree. Results match the 7.310.0 r2 tables except where 7.311.0 changed behavior.
+- **Both kernel-log checks were broken.** `journalctl --kernel` does not exist, so the blocks in §7b and §7d showed an option error and no log lines in earlier editions. They now use `--dmesg`. Repeat any earlier reading taken with them.
+- The frametime calculator now counts a frame as late above 1.5 refresh intervals. The old limit of one interval counted about half of a perfect 60 fps run.
+- Replaced the §10b commands and the frametime command. Both needed files that were never in this repository. The new blocks are self-contained and tested under gawk and mawk.
+- Defined the three reconciliation classes in §8f. Earlier editions used the numbers without saying what they mean.
+- Replaced or listed every page that could not be read (Sources).
+- A2, A3 and A4 stay open. Protected decisions are unchanged. No change to either companion repository or to the user's machine is implied by this release.
+
+### Trimmed
+
+- The upload-by-upload history from 7.302.0 to 7.310.0, the corrections already merged into their sections and repeated evidence warnings. They remain in the [7.310.0 r2 edition](https://github.com/ryanmusante/cachyos-tuning-audit/blob/6360cb000e7518cd27c9184d2d5533a8bbfcbec9/cachyos-tuning-audit.md). Every finding ID, hash in use, generated body and anchor is kept.
+- `cachyos-tuning-audit.md` went from 2,741 lines and 266,882 bytes to 2,214 lines and 262,239 bytes, including the new material above.
+
 ## 7.310.0 r2 · 13 December 2026
 
 The companion releases remain 7.310.0. This is a documentation and test revision.
