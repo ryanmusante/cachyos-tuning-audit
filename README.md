@@ -1,88 +1,131 @@
 # CachyOS tuning audit
 
-**7.311.0 · 22 December 2026** · Beelink GTR9 Pro · Ryzen AI Max+ 395 · Radeon 8060S
+**7.312.0 · 25 December 2026** · Beelink GTR9 Pro v2.2 · Ryzen AI Max+ 395 · Radeon 8060S · gfx1151 · systemd-boot
 
-[Open the full audit](cachyos-tuning-audit.md) · [Read the changes](CHANGELOG.md) · [Run the host checks](cachyos-tuning-audit.md#host)
+[Open the full audit](cachyos-tuning-audit.md) · [Read the changes](CHANGELOG.md) · [Gaming & frame-time matrix](cachyos-tuning-audit.md#gaming) · [Run the host checks](cachyos-tuning-audit.md#host)
 
-This repository documents a CachyOS desktop profile for the Beelink GTR9 Pro and how to verify it. The installer [ry-install](https://github.com/ryanmusante/ry-install) and the verifier [ry-verify](https://github.com/ryanmusante/ry-verify) live in separate repositories. Nothing here deploys settings.
+This repository documents a CachyOS desktop and gaming profile for the Beelink GTR9 Pro and how to verify it against primary upstream sources. The unattended installer [ry-install](https://github.com/ryanmusante/ry-install), the post-boot verifier [ry-verify](https://github.com/ryanmusante/ry-verify) and the log analyzer [gtr9-postboot-log-analysis](https://github.com/ryanmusante/gtr9-postboot-log-analysis) live in separate repositories. Nothing here deploys settings.
 
-> **Check the kernel and the boot entries first.** Kernels 7.3.0 to 7.3.10 and the 7.4 release candidates can hang this GPU. Linux 7.4.0 removes the cause. An open report also has this chip resetting when every display powers off ([A5 and A6](cachyos-tuning-audit.md#queue) give the steps). Installing or updating a kernel regenerates the boot entries, and `systemd-boot-manager` 25-1 can delete hand-written ones without writing them back. It also writes the 15 kernel options twice, so a regular entry can contain 32 fields. ry-verify notices neither a deleted entry nor a wrong root device in an entry ([T4-3 and T4-9 to T4-11](cachyos-tuning-audit.md#queue)).
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"background": "#0d161e", "primaryColor": "#162530", "primaryTextColor": "#f3f7fa", "primaryBorderColor": "#7fdfc8", "lineColor": "#93d2fe", "secondaryColor": "#101d27", "tertiaryColor": "#1b2d3a", "clusterBkg": "#101d27", "clusterBorder": "#3b5b70", "edgeLabelBackground": "#0d161e", "fontFamily": "JetBrains Mono, ui-monospace, SFMono-Regular, monospace"}}}%%
+flowchart LR
+    subgraph HW["Hardware & Firmware Baseline"]
+        APU["Ryzen AI Max+ 395 (2x8 Zen 5 CCDs · 2x32 MiB L3)"]
+        GPU["Radeon 8060S gfx1151 (40 CUs · 32 GiB UMA + TTM GTT)"]
+        BIOS["BIOS GTRPRPI1001C (85 W Profile vs 120 W Auto)"]
+    end
+    subgraph BOOT["Boot & Kernel Gate (A5 · T4)"]
+        SDB["systemd-boot 263-1 + sdboot-manage 26-1 (32 tokens)"]
+        KRN["Linux 7.4.0-4 znver4 / 7.3.11 (1 gfx pipe) + 6.18.69-1 LTS"]
+    end
+    subgraph PAIR["Companion Pair 7.312.0 & Log Audit 7.42.0"]
+        INS["ry-install 82d7513c (15 sys + 3 user files = 6,314 B)"]
+        VER["ry-verify b179ac76 (--verify 89 fns · --check drift probe)"]
+        LOG["gtr9-postboot-log-analysis 663a1856 (bugreport + JSONL)"]
+    end
+    subgraph GAME["3440x1440 @ 60 Hz (16.667 ms) Gaming Stack"]
+        MESA["Mesa 3:26.3.3-1 RADV (Anti-Lag 2 · nggc,nircache)"]
+        PRT["Proton-CachyOS 11.0-20261204-slr (ntsync · FSR 4.1.1 int8)"]
+        CAP["40 Levers (G-1..G-40) & Raw CSV Tail Calculator"]
+    end
+    HW --> BOOT --> PAIR --> GAME
+```
 
-A failed `ry-install --install-file` write or readback can return **1** before entry regeneration, so read the write and restore messages as well as the exit code. Stop before reboot on exit 4, an unresolved write, an uncertain restore or a missing intended entry.
+> [!IMPORTANT]
+> **Check the running kernel, display-sleep resets and boot entries first.** Kernels `7.3.0` to `7.3.10` and the `7.4` release candidates enable a second graphics pipe on `gfx1151` that hangs games and KWin; **Linux `7.4.0`** (`7.4.0-4` on `cachyos-znver4`, `7.4.0-3` on `cachyos-v3`) and upstream **Linux `7.3.11`** (`2026-12-23`) remove it, while `generic` and `v4` mirrors still serve `7.3.9-1` ([A5](cachyos-tuning-audit.md#queue)). An open DCN 3.5.1 report also hard-resets AI Max+ 395 desktops with code `0x08000800` about two seconds after every display powers off ([A6](cachyos-tuning-audit.md#queue)). Installing or updating a kernel triggers `systemd-boot-manager` (**`26-1`** on CachyOS mirrors), which deletes every existing `*.conf` entry first—hand-written and `cachyos-eac.conf` entries included—and writes the 15 kernel options twice (`32` fields). In **`7.312.0`**, `ry-verify` now catches dropped boot entries, missing regular kernel entries, mismatched `root=UUID=` tokens and later overriding kernel parameters, but it still cannot detect a deleted non-kernel entry or which entry EFI `@saved` selects next ([T4-3 and T4-9 to T4-11](cachyos-tuning-audit.md#queue)).
 
 ## Review result
 
-**PASS-WITH-FIXES [high]** for the documentation. All 18 configuration bodies agree between the current scripts, and no tuning value changed. The fixes concern the installed kernel, boot-entry guidance and the origin of recovery copies.
+**PASS-WITH-FIXES [high]** for the documentation. Both `7.312.0` scripts render the exact same 18 default configuration files (`6,314 B`), and no tuning value, array length or managed path changed since `7.311.0`. The updates align all checks and line references to `7.312.0` and `gtr9-postboot-log-analysis` `7.42.0`, incorporate 25 December 2026 kernel and package rollouts, and expand the gaming and performance matrix to 40 source-rated candidates.
 
-| Area | Change since 7.310.0 |
+| Area | Change since 7.311.0 |
 |---|---|
-| Generated output | 6,258 → 6,314 B. Only the nftables ICMPv6 comment changed. A firewall file from an earlier release reads MISMATCH until it is re-deployed ([how to clear only that mismatch](cachyos-tuning-audit.md#changes)). |
-| [Checks and gates](cachyos-tuning-audit.md#changes) | An expected service that is active but not enabled now fails full verification. Both scripts judge an unresolved device-mapper or md root by its name. Malformed environment values exit 3 before anything is deployed. |
-| Recovery | A symlink at a recovery-copy name now warns and does not count. Copies from 7.176.0–7.308.x can hold ry-install's own content ([T4-11](cachyos-tuning-audit.md#queue)). |
-| Gaming | The [33-candidate matrix](cachyos-tuning-audit.md#gaming) keeps the fixed 60 Hz target and adds seven candidates. Every kernel option, sysctl, variable and configuration file now has a [source rating](cachyos-tuning-audit.md#upstream). No new A/B traces were supplied. |
+| Generated output | **6,314 → 6,314 B** (`0 B` delta under default `BLACKLIST_AMDXDNA=false`; same manifest `7fef0e02680e825f` and stream `89ac55f0584dcf7e` digests). Only the non-default `BLACKLIST_AMDXDNA=true` comment in `60-ry-modules.conf` shortened (`173 → 166 B`). |
+| [Checks and gates](cachyos-tuning-audit.md#changes) | `ry-verify` `7.312.0` parses boot entries like `systemd-boot`, fails missing kernel entries, mismatched `root=UUID=`, overridden kernel tokens, unparseable bash/systemd/udev syntax, unloaded `nftables.conf` and dormant `inet filter` tables, judges self-managed `MT7925` regulatory domains on Linux `7.3+` per WIPHY, and exits `10` in `--check` when `systemd-resolved` is down or a kernel token is overridden. `ry-install` adds `sh`, `pacman-conf`, `sort`, `truncate`, non-Btrfs package disk-space preflight, pacman-lock guards, post-rebuild kernel/entry checks and 11-target `pending-apply` tracking. |
+| [Post-boot & BIOS cross-check](cachyos-tuning-audit.md#provenance) | Cross-checked against `gtr9-postboot-log-analysis` `7.42.0` ([663a1856](https://github.com/ryanmusante/gtr9-postboot-log-analysis/tree/663a1856e2df57debcbb368f89ee6177eb168fde), rule-only analyzer tested through `7.312.0`, no embedded host logs) and `gtr9-pro-bios-reference` `1.11.3` ([a5ca3248](https://github.com/ryanmusante/gtr9-pro-bios-reference/tree/a5ca3248d90cd3f332f8d6f4646748b1559bb2de), `GTRPRPI1001C` v2.2 dual-RTL8127 board, `Auto` `120 W` vs profile `85 W` cap). |
+| [Upstream & boot manager](cachyos-tuning-audit.md#upstream) | Upstream Linux `7.3.11` (`2026-12-23`) and `7.4.0` (`linux-cachyos 7.4.0-4` and `linux-cachyos-eac 7.4.0-3` on `znver4`) both disable `gfx1151` pipe 1. `systemd-boot-manager 26-1`, Arch `systemd 263-1`, `gamescope 3.17.4-2` and `linux-firmware 20261224` (`core-testing`, new `MT7925` build `20261126112940a`, unchanged `GC 11.5.1` MES `0x96`) are verified. |
+| [Gaming & performance](cachyos-tuning-audit.md#gaming) | Expanded to a **[40-candidate matrix](cachyos-tuning-audit.md#gaming)** (`G-1` to `G-40`) with per-title `3440 × 1440` `60 Hz` Steam launch recipes: Linux `7.4` `AMD-Vi PerfOpt` (`G-34`), `85 W` vs `120 W` BIOS SPL/PPT headroom (`G-35`), Zen 5 dual-CCD `PROTON_CPU_TOPOLOGY` locality (`G-36`), live `/dev/ntsync` FD verification (`G-37`), RDNA 3.5 `FSR 4.1.1 int8` upscaling (`G-38`), `vkd3d-proton 3.2` UMA heap diagnostics (`G-39`) and KWin `6.8.4` direct scanout bandwidth conservation (`G-40`). |
 
-## Exact source pair
+## Exact source pair and companion baseline
 
-[high] Match **both** digests before using these conclusions. Each version command reports `v7.311.0`. The [provenance section](cachyos-tuning-audit.md#provenance) also identifies both READMEs, changelogs and licenses.
+[high] Match **both** script digests before applying these conclusions. Each `--version` command reports `v7.312.0`. The [provenance section](cachyos-tuning-audit.md#provenance) records all companion files, PDF guides and sibling repositories. Note that `ry-install`'s Git tag `ry-install` remains on an older commit (`ec412a55`), so verify `HEAD` or file SHA-256 digests directly.
 
-| Script | Commit on GitHub | Lines | SHA-256 |
+| Repository / File | Commit on GitHub | Lines | SHA-256 |
 |---|---|---:|---|
-| `ry-install.fish` | [484f3d16](https://github.com/ryanmusante/ry-install/blob/484f3d16459c77a0d9546f2469a4f93037932c33/ry-install.fish) | 4,147 | `53f1f62ed17199ccdc93dc61234532a0221fd8b4ae72a0c06b0889226b1d69be` |
-| `ry-verify.fish` | [373f440c](https://github.com/ryanmusante/ry-verify/blob/373f440c1b13bb6f45f3b322ec27a4906115c5b5/ry-verify.fish) | 3,065 | `eabfb6a5a6b14456d5cb3d8d36864a3f5c5b8520aabd191d62894357acb81675` |
+| `ry-install / ry-install.fish` | [82d7513c](https://github.com/ryanmusante/ry-install/blob/82d7513c05cd9b9bd527f99461a3b078e2c1503b/ry-install.fish) | 4,561 | `d469d26f23fb3ffce50f728fc436a5e5ec4b854cb2c6f08749e33a5edc5d8e0a` |
+| `ry-verify / ry-verify.fish` | [b179ac76](https://github.com/ryanmusante/ry-verify/blob/b179ac7684b4d2e9bcb17cbf57a0a9ba9d2a9359/ry-verify.fish) | 3,353 | `76de80414cbd40ba6506913873e31fb9b66dd21c2d153b8ac2a8201d0f9c8605` |
+| `gtr9-postboot-log-analysis / build_report.py` | [663a1856](https://github.com/ryanmusante/gtr9-postboot-log-analysis/blob/663a1856e2df57debcbb368f89ee6177eb168fde/build_report.py) (`7.42.0`) | 9,036 | `6d82b785205fdbc03204cd033ada7d0d2ef3d023187dbe92f507eabeeef91198` |
+| `gtr9-pro-bios-reference / README.md` | [a5ca3248](https://github.com/ryanmusante/gtr9-pro-bios-reference/blob/a5ca3248d90cd3f332f8d6f4646748b1559bb2de/README.md) (`1.11.3`) | 238 | `2db1a4cdf706d1a34b139ad9b090e383b533f79fb65a9daf8206b064138acb8a` |
 
 ### Identify the local installation
 
-Assume the normal user has the projects' recommended checkouts under `~/src`. Run this **read-only check** in fish. It prints the digests of the two scripts and the running kernel, and runs neither script.
+Assume the normal desktop user holds the recommended checkouts under `~/src`. Run this **read-only check** in fish; it prints the digests of the companion tools and the running kernel without executing any script.
 
 ```fish
 sha256sum -- "$HOME/src/ry-install/ry-install.fish" "$HOME/src/ry-verify/ry-verify.fish"
 uname -r
 ```
 
-A different checkout path needs its own investigation. [§7a of the audit](cachyos-tuning-audit.md#host) records the packages, mounts and storage.
+A different checkout path needs its own inspection. [§7a of the audit](cachyos-tuning-audit.md#host) records the packages, repository tier, mounts and storage stack.
 
-[medium] The last supplied host report identified 7.255.0 on 2026-10-27. The recorded network state, 32 GiB reservation, fixed 85 W policy, 90 °C limit and display configuration need local confirmation. The older 295 OK result belongs to 7.203.0. Neither result is a 7.311.0 baseline.
+[medium] Neither `gtr9-postboot-log-analysis` `7.42.0` nor any public sibling repository embeds raw host logs. The last supplied host report identified `7.255.0` on `2026-10-27`, and the older `295 OK` result belongs to `7.203.0` on `2026-09-17`. Neither is a `7.312.0` baseline; collect fresh post-reboot `ry-verify --verify` JSONL and `cachyos-bugreport.log` captures for [A3](cachyos-tuning-audit.md#queue).
 
 ### Requirements and safety
 
-- **Platform** · CachyOS with multilib, systemd-boot Type #1 entries, the EFI system partition at `/boot` or behind a `/boot` link, and no separate XBOOTLDR. The installer requires systemd 250 or newer for the full deploy and for each of the four boot files. There is no kernel or Mesa minimum in this profile. A5 is advice for the host.
-- **Hardware and storage** · The default CPU check matches `Ryzen AI Max`. The recorded root was ext4. Confirm the backing device. The installer can refuse Btrfs subvolumes, ZFS, device-mapper or md roots when the relevant file is being generated. A single-file run is not a compatibility test.
-- **Execution** · Use a normal desktop user with fish 3.6 or newer and `regex-easyesc` enabled. Never source or pipe a full script. Follow [§7h of the audit](cachyos-tuning-audit.md#host) for the verifier, including authentication and JSONL logging. `--check` cannot prompt for sudo.
-- **Recovery** · Preserve hand-written entries outside the managed entry directory and keep an independent recovery path. Only the four boot files and fstab can get an original and a rolling copy.
-- **Environment** · The installer expects `bluez` and `cpupower`. It writes 15 system paths and three user files. A new login can be required for user settings.
+> [!CAUTION]
+> A failed `ry-install --install-file` write or readback returns **1** before boot-entry regeneration, whereas a locked or failed boot rebuild returns **4**. Read the write, restore and kernel-completeness messages alongside the exit code. Stop before reboot on exit **4**, a `DO NOT REBOOT` banner, an unresolved write, an uncertain restore or a missing intended entry ([T4-3](cachyos-tuning-audit.md#queue), [§8g](cachyos-tuning-audit.md#reference)).
+
+- **Platform** · CachyOS with multilib, `systemd-boot` Type #1 entries, the EFI system partition mounted at `/boot` or behind a `/boot` symlink, and no separate `XBOOTLDR`. The installer requires `systemd` 250 or newer, `sh`, `pacman-conf`, `sort` and `truncate` for the full deploy and single boot-file targets. Neither script enforces a kernel or Mesa floor; A5 is host guidance. Virtualization hosts should also run a `CVE-2026-99312`-patched kernel (`6.18.64+`, `7.3.5+` or `7.4.0+`).
+- **Hardware and storage** · The default CPU gate matches `Ryzen AI Max`. The recorded root was plain `ext4`. Confirm the backing block stack: the installer refuses detected Btrfs subvolumes, ZFS, device-mapper or `md` roots when generating dependent boot files, and refuses non-Btrfs upgrades when `/usr` lacks package and cache headroom.
+- **Execution** · Run as a normal desktop user under fish `3.6+` (`4.10.0-1` current) with `regex-easyesc` enabled. Both `7.312.0` scripts erase user functions that shadow fish builtins (`exit`, `set`, `test`) and pin `command sudo`. Never source, pipe or `eval` either script. Follow [§7h](cachyos-tuning-audit.md#host) for version-locked verification; `--check` never prompts for `sudo`.
+- **Recovery** · Copy hand-written entries (and regenerate `cachyos-eac.conf` via `sudo eac-setup`) outside `/boot/loader/entries` before any kernel or boot-file operation, and keep a live USB ready. Only the four boot files and `/etc/fstab` receive `.ry.orig` and `.ry.bak` copies under `~/ry-install/backups/`.
+- **Environment** · The installer expects `bluez` and `cpupower`. It writes 15 system paths and three user files (`6,314 B` total). A fresh graphical login is required before `environment.d` changes reach Steam and desktop launches.
 
 ## What the pair manages
 
-[high] The following settings come from the pinned sources. The [reference data](cachyos-tuning-audit.md#reference) includes the complete ordered lists, exact file contents and the consequences of adding or removing a setting.
+[high] The following settings come directly from the pinned `7.312.0` sources. [§8 Reference data](cachyos-tuning-audit.md#reference) contains the ordered arrays, exact 18 file bodies and class 1–3 reconciliation rules.
 
 | Area | Profile intent | Verify separately |
 |---|---|---|
-| CPU and graphics | `powersave` governor, `performance` energy preference (EPP) and `high` GPU performance level (DPM). AMD XDNA stays eligible to load. | Read the active CPU driver and every policy, GPU level and NPU binding. |
-| Boot and storage | 15 kernel options, saved entry with zero timeout, 11 hooks, early `amdgpu`, zstd `-3` and a separate ext4 fstab edit. | Check preset overrides, every intended entry, current root and mounted options. |
-| Network and memory | Nine sysctls including BBR and `fq`. Wi-Fi power saving and connectivity probes are disabled by policy. No host upstream DNS list is imposed. | Check live swappiness, actual routes, resolver selection and connection overrides. |
-| Security | The nftables file flushes the current ruleset, unrelated rules included, then applies input and forward drop policies. It includes IPv4 ping and ICMPv6 exceptions. | Inspect other firewall owners, reachability and the ufw handoff before any reload. |
-| Software | 18 add targets, nine removal candidates, two expected RADV packages, 11 mask targets and five enable targets. | Inspect effective package providers, active services and surviving state from earlier releases. |
-| User session | 12 environment variables, 21 active MangoHud directives and four Bluetooth audio roles. The input policy covers the Xbox controller and three Keychron IDs. | Confirm the active game environment, frame capture, audio transport and actual device routing. |
+| CPU and graphics | `powersave` governor (lowest nonlinear CPPC floor), `performance` EPP (`0` on Strix Halo) and `high` GPU DPM level on `gfx1151`. `amdxdna` stays eligible under `iommu=pt`. | Confirm `amd-pstate-epp` on all 32 CPUs, single graphics ring `gfx_0.0.0` (A5), `AMD-Vi PerfOpt` on Linux `7.4` (`G-34`), `amd-pmf` slider (`G-29`) and NPU device binding. |
+| Boot and storage | 15 kernel options, `@saved` default with `timeout 0`, 11 `mkinitcpio` hooks, early `amdgpu`, `zstd -3` and `noatime,lazytime,commit=10` on `ext4` fstab rows. | Inspect `sdboot-manage.conf.d` overrides, all regular and custom entries, non-UTF-8 locale hazards (`LC_ALL=C.UTF-8` for `sdboot-manage`) and live mount options. |
+| Network and memory | Nine sysctls including `bbr` + `fq`, `vm.max_map_count=2147483642` and zram watermark tuning (`0` / `125`). Wi-Fi powersave (`2`) and connectivity probes disabled; no upstream DNS forced. | Check live `vm.swappiness` (`100` sysctl vs `150` `30-zram.rules`), `node_unreclaimable`, self-managed `MT7925` WIPHY regdomain, MLO link count and active route (`wlan0` vs `RTL8127` 10GbE). |
+| Security | `/etc/nftables.conf` flushes the live ruleset, rejects dormant `inet filter` state and sets `input`/`forward` `drop` (`ct state invalid drop` before loopback, IPv4 ping and RFC 4890 ICMPv6). | Audit container/VM/VPN tables before reload (`forward drop` blocks libvirt NAT), verify `ufw` mask handoff and keep screen blanking disabled if `0x08000800` resets appear (A6). |
+| Software | 18 `PKGS_ADD` targets, nine `PKGS_DEL` removals, two RADV packages, 11 `MASK` units (including all five sleep targets and `power-profiles-daemon`) and five `EXPECTED_SERVICES`. | Verify `znver4` repository priority (`G-28`), `lib32-vulkan-radeon` shared-library linkage (`§7g`), active + enabled service parity and `/dev/ntsync` permissions. |
+| User session | 12 `environment.d` variables (`RADV_PERFTEST=nggc,nircache`, `PROTON_LOCAL_SHADER_CACHE=1`, `GSK_RENDERER=gl`, log suppressions), 21 MangoHud directives and four BlueZ A2DP/BAP roles. | Verify game process `/proc/<pid>/environ` and `/dev/ntsync` file descriptors (`G-37`), single-file Fossilize cache growth (`G-12`) and Keychron joystick exclusions (`0x3434`). |
+
+## Gaming and performance quick-start (3440 × 1440 · fixed 60 Hz)
+
+[high] At `3440 × 1440` and fixed `60.000 Hz` (`16.667 ms` refresh budget, no VRR), tuning targets **p99 / p99.9 frame-time consistency, lower click-to-photon latency and zero GPU hangs** without altering the pinned 18-file baseline. Full evidence, gates and protocols are in [§3](cachyos-tuning-audit.md#gaming).
+
+| Priority | Goal on GTR9 Pro (`gfx1151`) | Verified action or per-title Steam launch option | Audit reference |
+|---:|---|---|---|
+| 1 | Eliminate dual-pipe GPU/KWin hangs & unlock `AMD-Vi PerfOpt` | Move to `linux-cachyos 7.4.0-4` (`znver4`: single `gfx_0.0.0` pipe + automatic `AMD-Vi PerfOpt` on top of `iommu=pt`; upstream `7.3.11+` fixes pipe 1 only), keeping `linux-cachyos-lts` (`6.18.69-1`) installed alongside. | [A5](cachyos-tuning-audit.md#queue), [G-24, G-34](cachyos-tuning-audit.md#gaming) |
+| 2 | Reclaim 3440×1440 GPU headroom on Direct3D 12 / FSR 3.1 titles | `PROTON_FSR4_UPGRADE=1 %command%` (turns on FSR `4.1.1` `int8` on RDNA 3.5 APUs at ~3.0 ms/frame; never pin `4.0.0` FP8 or removed `PROTON_FSR4_RDNA3_UPGRADE`; add `PROTON_HIDE_APU=1` only if a game locks presets on iGPUs). | [G-38, §3c](cachyos-tuning-audit.md#gaming) |
+| 3 | Cut input lag at fixed 60 Hz without VRR | Enable in-game **Anti-Lag 2** on Mesa `26.3.3+` (native RADV `VK_AMD_anti_lag`, `#16959` fixed; old implicit layer removed), pair one 60 fps cap with `FIFO` or `Mailbox`, or test `PROTON_DXVK_LOWLATENCY=1` / `PROTON_VKD3D_LOWLATENCY=1` offline. | [G-7, G-18, G-27](cachyos-tuning-audit.md#gaming) |
+| 4 | Stop cross-CCD L3 cache bounce on `> 6`-thread games | `PROTON_CPU_TOPOLOGY=16:0,1,2,3,4,5,6,7,16,17,18,19,20,21,22,23 %command%` (aliases `WINE_CPU_TOPOLOGY`; verify exact CCD0 siblings via `lscpu -e=CPU,CORE,CACHE` first, since `0-15` crosses both `32 MiB` L3 CCDs). | [G-16, G-36](cachyos-tuning-audit.md#gaming) |
+| 5 | Smooth frame delivery under background CPU contention | `chrt -o -T 500000 %command%` (`util-linux 2.42+`, inherited `0.5 ms` EEVDF slice—use **only** under background CPU contention) and confirm active `/dev/ntsync` descriptors in `/proc/<pid>/fd`. | [G-31, G-37](cachyos-tuning-audit.md#gaming) |
+| 6 | Lift sustained `8060S` clocks in power-capped 4K/UW scenes | If 10-minute `turbostat` logs plateau at `85 W` with `< 85 °C` thermals, test `gtr9-pro-bios-reference` `Auto` SPL/PPT (`120 W` compiled ceiling) while holding `TjMax = 90 °C`. | [G-1, G-29, G-35](cachyos-tuning-audit.md#gaming) |
 
 ## Reading guide
 
 | Section | Use |
 |---|---|
-| [0–1 · Provenance and changes](cachyos-tuning-audit.md#provenance) | Source hashes, package versions and what changed since the previous pin |
-| [2 · Action queue](cachyos-tuning-audit.md#queue) | Findings by tier with impact and risk, the kernel change step by step, earlier readings and protected decisions |
-| [3 · Gaming](cachyos-tuning-audit.md#gaming) | Per-game checks, open GPU hangs, frame-time protocol and reviewed levers |
-| [4–5 · Evidence and corrections](cachyos-tuning-audit.md#upstream) | Upstream behavior, firmware, source ratings and corrected interpretations |
-| [6 · Exposure](cachyos-tuning-audit.md#exposure) | Firewall, DMA, telemetry, integrity and recovery |
-| [7 · Verify](cachyos-tuning-audit.md#host) | Fish checks for the running system, hang triage and the post-login baseline |
-| [8 · Reference](cachyos-tuning-audit.md#reference) | 22 installer and 18 verifier length checks, all generated bodies and recovery rules |
-| [9 · Coverage](cachyos-tuning-audit.md#coverage) | Full and silent verification, readbacks, omissions and isolated tests |
-| [10–11 · Reproduction](cachyos-tuning-audit.md#reproduction) | Methods, evidence boundaries and requirements for the next review |
+| [0–1 · Provenance and 7.312.0 changes](cachyos-tuning-audit.md#provenance) | Source hashes, `gtr9-postboot-log-analysis` `7.42.0` scope, 25 Dec 2026 package matrix and operational `7.312.0` diffs |
+| [2 · Action queue and fault tree](cachyos-tuning-audit.md#queue) | Findings by tier (`T0`–`T5`, `A1`–`A6`), step-by-step kernel migration, `sdboot-manage 26-1` handling and protected decisions |
+| [3 · Gaming and performance](cachyos-tuning-audit.md#gaming) | 40-candidate uplift matrix (`G-1`–`G-40`), 60 Hz pipeline schematic, launch recipes, open `gfx1151` hangs and raw CSV protocol |
+| [4–5 · Upstream evidence and corrections](cachyos-tuning-audit.md#upstream) | `sdboot-manage` `21`–`26` matrix, EPP/kernel table, `20261224` firmware hashes, source ratings and prior-edition corrections |
+| [6 · Security, integrity and recovery](cachyos-tuning-audit.md#exposure) | Ordered home-LAN exposure review, `nftables` dormant/flush rules, `AMD-Vi PerfOpt`, RAPL privacy and backup provenance |
+| [7 · Verify the deployed host](cachyos-tuning-audit.md#host) | Copy-paste read-only fish probes (`§§7a`–`7h`), GPU hang/reset classifier and version-locked `7.312.0` verification |
+| [8 · Reference data](cachyos-tuning-audit.md#reference) | `22` / `18` array assertions, 15 performance review sites, all 18 generated bodies (`6,314 B`), `pending-apply` and exit codes |
+| [9 · What ry-verify checks](cachyos-tuning-audit.md#coverage) | All 89 verification functions across 14 prefixes, new `7.312.0` static/runtime parsers, `--check` vs `--verify` and 36 isolated cases |
+| [10–11 · Reproduction and review contract](cachyos-tuning-audit.md#reproduction) | Self-contained fish generator harness, multi-pass test inventory, review contract and `7.312.0` companion defect accounting |
 
 ## Verify the documentation
 
-[high] The generators of both releases and 194 isolated cases per release gave the same results under fish 3.6.0, 3.7.0, 4.0.2, 4.9.3 and 4.10.0. Both scripts, the boot manager and the upgrade to Linux 7.4.0 with LTS beside it also ran on a test system built from CachyOS and Arch packages. The [reproduction section](cachyos-tuning-audit.md#reproduction) lists the results with their limits and holds one self-contained fish block that re-creates all 18 files and both digests from local clones.
+[high] Both `7.312.0` generators (`ry-install.fish` and `ry-verify.fish`) were executed in isolated fish fixtures and reproduced all 18 managed files (`6,314 B` default, `0` byte differences between installer and verifier, manifest `7fef0e02680e825f7ab9a733aa03e60db347380f13f55639f03631fa09e5c579`, stream `89ac55f0584dcf7e199c6992565c47a7d9bec1ec19dab7c9cb64a183ff85888f`). Every fish command block across this README and the full audit passed `fish --no-config --no-execute` syntax verification. The [reproduction section](cachyos-tuning-audit.md#reproduction) contains the self-contained block that regenerates all 18 files and both digests from local clones.
 
-The three Markdown files can be compared across extractions with this command from the project directory.
+Compare the three Markdown files across extractions from the repository root:
 
 ```fish
 sha256sum -- CHANGELOG.md README.md cachyos-tuning-audit.md
