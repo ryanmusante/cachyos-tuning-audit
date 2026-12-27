@@ -1,0 +1,87 @@
+CachyOS Tuning Audit
+Documentation license and third-party notices
+
+Original audit by Ryan Musante
+Copyright (c) 2026 Ryan Musante
+https://github.com/ryanmusante/cachyos-tuning-audit
+
+1. Reading, backup and printing
+
+To the extent the rights holder controls the material, a recipient who
+lawfully obtains this edition may read and search it, keep backup copies,
+and print and bind copies for personal use or internal reference. A
+commercial printer may process the files solely to fulfill that recipient's
+order. Keep the author credit and applicable notices with each copy.
+
+All other rights in the publication are reserved. Public redistribution,
+resale, translation and publication of modified editions require separate
+permission from the relevant rights holders, except as allowed by law or
+by an applicable third-party license. These terms do not restrict fair use,
+fair dealing, accessibility rights or other statutory exceptions.
+
+This license covers the PDF edition and the accompanying README and
+changelog to the extent authorized by their respective rights holders.
+It does not change the terms of any upstream repository. The original
+audit at commit 384fc136c14e1f50ac8e9a5f383482d02ce39ba2 contains no
+standalone license. The software license reproduced below applies only
+to material covered by that license.
+
+2. Reference material and typefaces
+
+Beelink GTR9 Pro - UEFI BIOS Setup Reference, version 1.12.0
+Copyright (c) 2026 Ryan Musante
+https://github.com/ryanmusante/gtr9-pro-bios-reference/tree/12fa94192a91631a5bc7a86ef6da972d89278749
+
+This edition selects, summarizes and reorganizes information from that
+reference for use in the audit. Material licensed under Creative Commons
+Attribution 4.0 International (CC BY 4.0) retains those terms.
+https://creativecommons.org/licenses/by/4.0/
+
+Atkinson Hyperlegible Next, Atkinson Hyperlegible Mono and Source Serif 4
+are embedded as subsets under the SIL Open Font License, version 1.1.
+https://openfontlicense.org/open-font-license-official-text/
+DejaVu Sans is embedded under the DejaVu font license.
+https://dejavu-fonts.github.io/License.html
+
+Other cited works, firmware, vendor strings, trademarks and third-party
+materials remain subject to their respective rights and terms. Product
+names identify the hardware and software discussed. No endorsement is
+implied.
+
+3. Technical use
+
+The documentation is provided as is, without warranty to the extent
+permitted by law. Hardware revisions, firmware and installed packages
+vary. Verify local conditions, back up important data and confirm a
+recovery procedure before changing the system.
+
+4. Companion software
+
+The following notice applies to covered code and documentation from
+these projects, including any applicable excerpts in this edition.
+
+https://github.com/ryanmusante/ry-install
+https://github.com/ryanmusante/ry-verify
+https://github.com/ryanmusante/gtr9-postboot-log-analysis
+
+MIT License
+
+Copyright (c) 2026 Ryan Musante
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
