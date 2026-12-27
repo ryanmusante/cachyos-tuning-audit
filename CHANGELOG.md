@@ -4,11 +4,34 @@ All notable changes to *CachyOS Tuning Audit* are recorded here, newest first. T
 
 The software under review remains **7.312.0**. The labels below use [Semantic Versioning build metadata](https://semver.org/#semantic-versioning-specification-semver) to distinguish printed revisions. For example, `7.312.0+rev.12` identifies book revision 12. Dates follow the printed editions and package records. Working proofs appear under the edition they informed.
 
-[Release guide](./README.md) · [Hardcover reissue](#hardcover-reissue---2026-12-27) · [Revision 12](#73120rev12---2026-12-27) · [First hardcover interior](#73120rev4---2026-12-26) · [Original draft](#original-draft---2026-12-25)
+[Release guide](./README.md) · [Platform integration](#platform-integration-and-visual-upgrade---2026-12-27) · [Hardcover reissue](#hardcover-reissue---2026-12-27) · [Revision 12](#73120rev12---2026-12-27) · [First hardcover interior](#73120rev4---2026-12-26) · [Original draft](#original-draft---2026-12-25)
 
 ## Unreleased
 
 No pending changes.
+
+## Platform integration and visual upgrade - 2026-12-27
+
+**Revision 12 · Cover 3 · Five files · 271 bookmarks**
+
+### Added
+
+- Replaced Chapter 12 with a 16-page platform operations and offline recovery reference (`§12a.1`–`§12a.5`, pages 175–190) integrating [gtr9-pro-bios-reference](https://github.com/ryanmusante/gtr9-pro-bios-reference/tree/12fa94192a91631a5bc7a86ef6da972d89278749) `1.12.0`, [cachyos-gtr9-iso](https://github.com/ryanmusante/cachyos-gtr9-iso/tree/eec5804cbc15d136fc105981e168574e12a04e92) `7.312.0`, [cachyos-kvm-configuration](https://github.com/ryanmusante/cachyos-kvm-configuration/tree/7ddbe8337e4c558c00c2282390a55ffe041d91a4) `7.3.0` and [ry-dashboard](https://github.com/ryanmusante/ry-dashboard/tree/7a587f9bfaa8bae7e7ea290dbb6868b5c093127b) `1.9.0`.
+- Embedded four 306 ppi `GRACoL2006_Coated1v2` CMYK 3D CAD hardware figures (`Figures 32–35` on pages 175, 179, 183 and 186), three quantitative charts (`Smart Fan PWM`, `128 GB unified memory budget` and `21-check log triage`), a seven-repository lockstep schematic on page 174 and eight syntax-verified Fish recovery and telemetry listings.
+- Expanded the PDF outline to 271 bookmarks covering `§12a.1`–`§12a.5` and `Figures 32–35` while keeping both PDFs under 24 MB (`21.0 MB` interior, `15.0 MB` hardcover).
+
+### Changed
+
+- Upgraded vector schematics and chart scales across `Figure 01` (page 10), `0e` (page 19), `Figure 03` (page 20), `Figure 04` (page 24), `D07` (page 45), `Figure 12` (page 56), `3n.1` (page 78), `3n.4` (page 81), `D15` (page 110), `Figure 26` (page 127) and `9f.2` (page 155).
+- Eliminated duplicate statements on pages 2, 23, 44, 53, 62 and 174, and updated `Contents`, `Illustration guide`, `Table guide` (kept anchored on page 191), `README.md` checksums and `LICENSE` companion notices.
+
+### Removed
+
+- Removed the Chapter 12 bibliography (`12a. Source directory`, formerly pages 175–190) and all cross-references to external URL lists across pages 4, 5, 11, 86, 174, 191, 205, 206 and 207.
+
+### Fixed
+
+- Disambiguated backup paths, boot-journal comparisons, detached `.sig` verification, `v3`/`v4` recipe hashes, `CONFIG_*` counts, 85 W SPL/fPPT/sPPT windows, Type #1/Type #2 boot entries, `ufw` early returns, `realpath -e /boot` symlink checks, `$pipestatus[1]`, `systemctl --user is-active` multi-unit exits, `--verify`/`--check` exit precedence, `KERNEL_SYSCTL` formatting, strict ERE `awk` counts, 21-check analyzer breakdowns and Trial 04 dual-file counts across 24 pages.
 
 ## Hardcover reissue - 2026-12-27
 
@@ -21,7 +44,7 @@ No pending changes.
 
 ### Changed
 
-- Renamed the [208-page interior][interior] from `CachyOS-Tuning-Audit.pdf` to `CachyOS-Tuning-Audit_Interior.pdf`. Its contents match the corrected four-file release byte for byte.
+- Renamed the [208-page interior][interior] from `CachyOS-Tuning-Audit.pdf` to `CachyOS-Tuning-Audit_Interior.pdf`. That reissue preserved the corrected four-file interior prior to the platform integration update above.
 - Reorganized the README around reading, reproducing a check, verifying the files and printing the book. Expanded this history back to the original 128-page draft.
 - Kept `README.md`, `CHANGELOG.md` and `LICENSE` alongside the two PDFs. The separate production audit log remains outside the archive.
 

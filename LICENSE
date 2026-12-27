@@ -19,7 +19,7 @@ permission from the relevant rights holders, except as allowed by law or
 by an applicable third-party license. These terms do not restrict fair use,
 fair dealing, accessibility rights or other statutory exceptions.
 
-This license covers the PDF edition and the accompanying README and
+This license covers both PDF editions (interior and hardcover), the README and the
 changelog to the extent authorized by their respective rights holders.
 It does not change the terms of any upstream repository. The original
 audit at commit 384fc136c14e1f50ac8e9a5f383482d02ce39ba2 contains no
@@ -63,6 +63,9 @@ these projects, including any applicable excerpts in this edition.
 https://github.com/ryanmusante/ry-install
 https://github.com/ryanmusante/ry-verify
 https://github.com/ryanmusante/gtr9-postboot-log-analysis
+https://github.com/ryanmusante/cachyos-gtr9-iso
+https://github.com/ryanmusante/cachyos-kvm-configuration
+https://github.com/ryanmusante/ry-dashboard
 
 MIT License
 
