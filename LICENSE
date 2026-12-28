@@ -28,9 +28,9 @@ to material covered by that license.
 
 2. Reference material and typefaces
 
-Beelink GTR9 Pro - UEFI BIOS Setup Reference, version 1.12.0
+Beelink GTR9 Pro - UEFI BIOS Setup Reference, version 1.13.0
 Copyright (c) 2026 Ryan Musante
-https://github.com/ryanmusante/gtr9-pro-bios-reference/tree/12fa94192a91631a5bc7a86ef6da972d89278749
+https://github.com/ryanmusante/gtr9-pro-bios-reference/tree/b371e772a89245dfcc54bef5e1958848ed281415
 
 This edition selects, summarizes and reorganizes information from that
 reference for use in the audit. Material licensed under Creative Commons
@@ -42,6 +42,11 @@ are embedded as subsets under the SIL Open Font License, version 1.1.
 https://openfontlicense.org/open-font-license-official-text/
 DejaVu Sans is embedded under the DejaVu font license.
 https://dejavu-fonts.github.io/License.html
+
+The upstream live-ISO build profile referenced by cachyos-gtr9-iso
+(https://github.com/ryanmusante/CachyOS-Live-ISO) remains separately
+licensed under the GNU General Public License v3.0 (GPL-3.0).
+https://www.gnu.org/licenses/gpl-3.0.html
 
 Other cited works, firmware, vendor strings, trademarks and third-party
 materials remain subject to their respective rights and terms. Product

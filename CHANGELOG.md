@@ -4,26 +4,26 @@ All notable changes to *CachyOS Tuning Audit* are recorded here, newest first. T
 
 The software under review remains **7.312.0**. The labels below use [Semantic Versioning build metadata](https://semver.org/#semantic-versioning-specification-semver) to distinguish printed revisions. For example, `7.312.0+rev.12` identifies book revision 12. Dates follow the printed editions and package records. Working proofs appear under the edition they informed.
 
-[Release guide](./README.md) · [Platform integration](#platform-integration-and-visual-upgrade---2026-12-27) · [Hardcover reissue](#hardcover-reissue---2026-12-27) · [Revision 12](#73120rev12---2026-12-27) · [First hardcover interior](#73120rev4---2026-12-26) · [Original draft](#original-draft---2026-12-25)
+[Release guide](./README.md) · [Platform integration](#73120rev123---2026-12-27) · [Hardcover reissue](#73120rev122---2026-12-27) · [Four-file release](#73120rev121---2026-12-27) · [Revision 12](#73120rev12---2026-12-27) · [First hardcover interior](#73120rev4---2026-12-26) · [Original draft](#original-draft---2026-12-25)
 
-## Unreleased
+## [Unreleased]
 
 No pending changes.
 
-## Platform integration and visual upgrade - 2026-12-27
+## [7.312.0+rev.12.3] - 2026-12-27
 
-**Revision 12 · Cover 3 · Five files · 271 bookmarks**
+**Platform integration, Mixam prepress and WCAG 2.2 AAA visual upgrade · Five files · 271 bookmarks**
 
 ### Added
 
-- Replaced Chapter 12 with a 16-page platform operations and offline recovery reference (`§12a.1`–`§12a.5`, pages 175–190) integrating [gtr9-pro-bios-reference](https://github.com/ryanmusante/gtr9-pro-bios-reference/tree/12fa94192a91631a5bc7a86ef6da972d89278749) `1.12.0`, [cachyos-gtr9-iso](https://github.com/ryanmusante/cachyos-gtr9-iso/tree/eec5804cbc15d136fc105981e168574e12a04e92) `7.312.0`, [cachyos-kvm-configuration](https://github.com/ryanmusante/cachyos-kvm-configuration/tree/7ddbe8337e4c558c00c2282390a55ffe041d91a4) `7.3.0` and [ry-dashboard](https://github.com/ryanmusante/ry-dashboard/tree/7a587f9bfaa8bae7e7ea290dbb6868b5c093127b) `1.9.0`.
-- Embedded four 306 ppi `GRACoL2006_Coated1v2` CMYK 3D CAD hardware figures (`Figures 32–35` on pages 175, 179, 183 and 186), three quantitative charts (`Smart Fan PWM`, `128 GB unified memory budget` and `21-check log triage`), a seven-repository lockstep schematic on page 174 and eight syntax-verified Fish recovery and telemetry listings.
-- Expanded the PDF outline to 271 bookmarks covering `§12a.1`–`§12a.5` and `Figures 32–35` while keeping both PDFs under 24 MB (`21.0 MB` interior, `15.0 MB` hardcover).
+- Replaced Chapter 12 with a 16-page platform operations and offline recovery reference (`§12a.1`–`§12a.5`, pages 175–190) integrating [gtr9-pro-bios-reference](https://github.com/ryanmusante/gtr9-pro-bios-reference/tree/b371e772a89245dfcc54bef5e1958848ed281415) `1.13.0`, [cachyos-gtr9-iso](https://github.com/ryanmusante/cachyos-gtr9-iso/tree/eec5804cbc15d136fc105981e168574e12a04e92) `7.312.0`, [cachyos-kvm-configuration](https://github.com/ryanmusante/cachyos-kvm-configuration/tree/7ddbe8337e4c558c00c2282390a55ffe041d91a4) `7.3.0` and [ry-dashboard](https://github.com/ryanmusante/ry-dashboard/tree/7a587f9bfaa8bae7e7ea290dbb6868b5c093127b) `1.9.0`.
+- Embedded four 309 ppi `GRACoL2006_Coated1v2` CMYK 3D CAD hardware figures (`Figures 32–35` on pages 175, 179, 183 and 186), three quantitative charts (`Smart Fan PWM`, `128 GB unified memory budget` and `21-check log triage`), a seven-repository lockstep schematic on page 174 and eight syntax-verified Fish recovery and telemetry listings.
+- Expanded the PDF outline to 271 bookmarks covering `§12a.1`–`§12a.5` and `Figures 32–35` decimal `/PageLabels` (`1–208`) and 15 companion digest and recovery verification blocks across pages 175–189 so informational text exceeds 77% of the allocated content frame while keeping both PDFs under 24 MB.
 
 ### Changed
 
 - Upgraded vector schematics and chart scales across `Figure 01` (page 10), `0e` (page 19), `Figure 03` (page 20), `Figure 04` (page 24), `D07` (page 45), `Figure 12` (page 56), `3n.1` (page 78), `3n.4` (page 81), `D15` (page 110), `Figure 26` (page 127) and `9f.2` (page 155).
-- Eliminated duplicate statements on pages 2, 23, 44, 53, 62 and 174, and updated `Contents`, `Illustration guide`, `Table guide` (kept anchored on page 191), `README.md` checksums and `LICENSE` companion notices.
+- Corrected Adobe `APP14` 4:4:4:4 `DeviceCMYK` JPEG polarity on `Figures 32–35` (`2,160 × 885 px`, `309 ppi`, `max TAC <= 238.82%` with `0` pixels `> 240%` verified across PDFium, Poppler and Ghostscript RIPs), losslessly optimized `Figure A` (`/Predictor 2`), upgraded global interior text tokens to WCAG 2.2 AAA (`>= 7.03:1`) and card/table/chart borders to SC 1.4.11 (`>= 3.47:1`), eliminated duplicate statements on pages 2, 23, 44, 53, 62 and 174, balanced `README.md` peer table rows and paragraphs within `<= 1.08x`, and updated `LICENSE` notices (including `CachyOS-Live-ISO` under `GPL-3.0`).
 
 ### Removed
 
@@ -31,11 +31,11 @@ No pending changes.
 
 ### Fixed
 
-- Disambiguated backup paths, boot-journal comparisons, detached `.sig` verification, `v3`/`v4` recipe hashes, `CONFIG_*` counts, 85 W SPL/fPPT/sPPT windows, Type #1/Type #2 boot entries, `ufw` early returns, `realpath -e /boot` symlink checks, `$pipestatus[1]`, `systemctl --user is-active` multi-unit exits, `--verify`/`--check` exit precedence, `KERNEL_SYSCTL` formatting, strict ERE `awk` counts, 21-check analyzer breakdowns and Trial 04 dual-file counts across 24 pages.
+- Disambiguated backup paths, boot-journal comparisons, detached `.sig` verification, `v3`/`v4` recipe hashes, `CONFIG_*` counts, 85 W SPL/fPPT/sPPT windows, Type #1/Type #2 boot entries, `ufw` early returns, `realpath -e /boot` symlink checks, `$pipestatus[1]`, `systemctl --user is-active` multi-unit exits, `--verify`/`--check` exit precedence, `KERNEL_SYSCTL` formatting, strict ERE `awk` counts, 21-check analyzer breakdowns and Trial 04 dual-file counts across 24 pages, plus `setup.fish` invocations (pages 179, 180 and 190), `Figure 04` verdict shares (`64.5% / 25.8% / 9.7%` on page 24), `D07` `25 ms threshold` peak separation (page 45), `Figure 12` `60 Hz` threshold contrast (page 56), `CCD 1` label spacing (page 10), `Figure 32` M.2 and 10GbE callout leaders and `1.13.0` firmware errata (`AMD-SB-7055` and CPM `$A26` GPIO `0x13` on page 175), `Form 0x7006` header spacing (page 176), `Chart 12.1` curve contrast and tick spacing (page 177), `Host firewall coexistence` contrast and clause completion (page 183), `Chart 12.2` 60 pt Mixam spine-gutter clearance (page 184), `Figure 35` left-blower callout leader, `Zero-root` badge padding, `Panel P6` / `85 W` alert-bar clearance and bookmark title (page 186), and `Figures 32–35` pixel dimensions (page 205).
 
-## Hardcover reissue - 2026-12-27
+## [7.312.0+rev.12.2] - 2026-12-27
 
-**Revision 12 · Cover 3 · Five files**
+**Hardcover reissue · Revision 12 · Cover 3 · Five files**
 
 ### Added
 
@@ -48,9 +48,9 @@ No pending changes.
 - Reorganized the README around reading, reproducing a check, verifying the files and printing the book. Expanded this history back to the original 128-page draft.
 - Kept `README.md`, `CHANGELOG.md` and `LICENSE` alongside the two PDFs. The separate production audit log remains outside the archive.
 
-## Four-file release - 2026-12-27
+## [7.312.0+rev.12.1] - 2026-12-27
 
-**Revision 12 · Corrections on 14 pages**
+**Four-file release · Revision 12 · Corrections on 14 pages**
 
 ### Added
 
@@ -284,4 +284,9 @@ No pending changes.
 
 [interior]: ./CachyOS-Tuning-Audit_Interior.pdf
 [hardcover]: ./CachyOS-Tuning-Audit_Hardcover.pdf
+[Unreleased]: https://github.com/ryanmusante/cachyos-tuning-audit/commits/main
+[7.312.0+rev.12.3]: ./CachyOS-Tuning-Audit_Interior.pdf
+[7.312.0+rev.12.2]: ./CachyOS-Tuning-Audit_Hardcover.pdf
+[7.312.0+rev.12.1]: ./CachyOS-Tuning-Audit_Interior.pdf
 [7.312.0+rev.12]: ./CachyOS-Tuning-Audit_Interior.pdf
+[7.312.0+rev.4]: ./CachyOS-Tuning-Audit_Interior.pdf
