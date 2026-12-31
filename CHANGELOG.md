@@ -2,15 +2,43 @@
 
 All notable changes to *CachyOS Tuning Audit* are recorded here, newest first. This history follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-Entries before Revision 20 preserve the reports of those editions. Their evidence and page numbers may differ from those in the current files. See the [limits of the evidence](./README.md#limits-of-the-evidence).
+Entries through Revision 20 preserve the reports of those editions. Their evidence and page numbers may differ from those in the current files. See the [limits of the evidence](./README.md#limits-of-the-evidence).
 
 The software under review is **7.313.0** for both Fish tools and **7.43.0** for the analyzer. The labels below use [Semantic Versioning build metadata](https://semver.org/#semantic-versioning-specification-semver) to distinguish printed revisions. For example, `7.313.0+rev.20` identifies book revision 20. Dates follow the printed editions and package records. Working proofs appear under the edition they informed.
 
-[Release guide](./README.md) · [Revision 20](#73130rev20---2026-12-30) · [Revision 19](#73130rev19---2026-12-30) · [Revision 18](#73130rev18---2026-12-30) · [Revision 17](#73130rev17---2026-12-30) · [Revision 16](#73120rev16---2026-12-29) · [Revision 15](#73120rev15---2026-12-28) · [Revision 14](#73120rev14---2026-12-28) · [Revision 13](#73120rev13---2026-12-28) · [Platform integration](#73120rev123---2026-12-27) · [Hardcover reissue](#73120rev122---2026-12-27) · [Four-file release](#73120rev121---2026-12-27) · [Revision 12](#73120rev12---2026-12-27) · [First hardcover interior](#73120rev4---2026-12-26) · [Original draft](#original-draft---2026-12-25)
+[Reading guide](./README.md) · [Current checkpoint](#unreleased) · [Revision 20](#73130rev20---2026-12-30) · [Revision 19](#73130rev19---2026-12-30) · [Revision 18](#73130rev18---2026-12-30) · [Revision 17](#73130rev17---2026-12-30) · [Revision 16](#73120rev16---2026-12-29) · [Revision 15](#73120rev15---2026-12-28) · [Revision 14](#73120rev14---2026-12-28) · [Revision 13](#73120rev13---2026-12-28) · [Platform integration](#73120rev123---2026-12-27) · [Hardcover reissue](#73120rev122---2026-12-27) · [Four-file release](#73120rev121---2026-12-27) · [Revision 12](#73120rev12---2026-12-27) · [First hardcover interior](#73120rev4---2026-12-26) · [Original draft](#original-draft---2026-12-25)
 
 ## [Unreleased]
 
-No additional edits recorded.
+**Revision 21 · 7.313.0+rev.21 · Cover 12 · 31 December 2026**
+
+This checkpoint preserves the 208-page working draft and the outside case for review. The audit is paused. The publication has no print approval.
+
+### Publication changes
+
+- Updated the title matter, running dates, case and PDF metadata. Page 12 identifies the preceding interior by SHA-256. Pages 12 and 207 distinguish the 16 software files from the 15 printed checksum rows.
+- Added five per-game trials on page 60 for everyday play, peak frame rate, quieter operation, power monitoring and CPU affinity. The examples retain the owner's power and thermal limits. The paired results are synthetic.
+- Updated the gaming guidance on pages 39–55, including the display limit, graphics options and FSR 4 INT8 support. Updated the related bookmark and index entries.
+- Added stop conditions for malformed or conflicting root options and the kernel argument separator in the Easy Anti-Cheat setup on page 87.
+- Clarified pending changes after a single-file operation, the risk of starting an unattended installation and the effect of a failed mount lookup on pages 136–137. Expanded the checks for incomplete image comparisons and partial service output on pages 142–146.
+- Separated historical workstation findings from synthetic analyzer results. Updated the examples on pages 187–188 to distinguish missing readings, line-oriented JSON selection and validation of a complete log.
+- Reordered portions of the PDF text for extraction and adjusted source underlines. Retained the 274 bookmarks and the continuous case spread.
+
+### Artwork and packaging
+
+- Resampled the shared assembly illustration and its transparency mask once for both PDFs, from 600 to about 411 ppi at the placed size. The new image uses lossless Flate compression after resampling. All other placed pictures retain their original compressed data.
+- Reduced cyan from 89% to 88.8% on the narrow border around the back-cover portrait. Preserved the embedded GRACoL profile and the order dimensions.
+- Updated the [reading guide](./README.md), PDF sizes and checksums. Preserved the license and the changelog from Revision 20 onward.
+
+### Software baseline
+
+No software changes. The book still examines ry-install and ry-verify 7.313.0 and gtr9-postboot-log-analysis 7.43.0. The reported edge cases describe the pinned implementations.
+
+### Verification at the pause
+
+- Both PDFs opened with 208 interior pages and one case spread. At 144 dpi, changes on all 209 surfaces stayed within the recorded edit areas. Navigation checks found 274 bookmarks and flagged the new page 142 reference to page 87 for manual review.
+- The remaining work includes the full source and line review, the final visual and printed-code checks, the Mixam template comparison and ink measurements, both PDF/X-4 validators on these exact files and the independent repeat on the final archive. Previous preflight results apply only to the files tested at the time.
+- Live hardware results, the original workstation logs, printer conversion and a physical proof remain unverified.
 
 ## 7.313.0+rev.20 - 2026-12-30
 
