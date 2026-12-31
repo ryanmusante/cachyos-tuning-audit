@@ -2,15 +2,107 @@
 
 All notable changes to *CachyOS Tuning Audit* are recorded here, newest first. This history follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-Entries before Revision 16 preserve the reports of those editions. Their evidence and page numbers may differ from those in the current files. See the [limits of the evidence](./README.md#limits-of-the-evidence).
+Entries before Revision 20 preserve the reports of those editions. Their evidence and page numbers may differ from those in the current files. See the [limits of the evidence](./README.md#limits-of-the-evidence).
 
-The software under review remains **7.312.0**. The labels below use [Semantic Versioning build metadata](https://semver.org/#semantic-versioning-specification-semver) to distinguish printed revisions. For example, `7.312.0+rev.16` identifies book revision 16. Dates follow the printed editions and package records. Working proofs appear under the edition they informed.
+The software under review is **7.313.0** for both Fish tools and **7.43.0** for the analyzer. The labels below use [Semantic Versioning build metadata](https://semver.org/#semantic-versioning-specification-semver) to distinguish printed revisions. For example, `7.313.0+rev.20` identifies book revision 20. Dates follow the printed editions and package records. Working proofs appear under the edition they informed.
 
-[Release guide](./README.md) · [Revision 16](#73120rev16---2026-12-29) · [Revision 15](#73120rev15---2026-12-28) · [Revision 14](#73120rev14---2026-12-28) · [Revision 13](#73120rev13---2026-12-28) · [Platform integration](#73120rev123---2026-12-27) · [Hardcover reissue](#73120rev122---2026-12-27) · [Four-file release](#73120rev121---2026-12-27) · [Revision 12](#73120rev12---2026-12-27) · [First hardcover interior](#73120rev4---2026-12-26) · [Original draft](#original-draft---2026-12-25)
+[Release guide](./README.md) · [Revision 20](#73130rev20---2026-12-30) · [Revision 19](#73130rev19---2026-12-30) · [Revision 18](#73130rev18---2026-12-30) · [Revision 17](#73130rev17---2026-12-30) · [Revision 16](#73120rev16---2026-12-29) · [Revision 15](#73120rev15---2026-12-28) · [Revision 14](#73120rev14---2026-12-28) · [Revision 13](#73120rev13---2026-12-28) · [Platform integration](#73120rev123---2026-12-27) · [Hardcover reissue](#73120rev122---2026-12-27) · [Four-file release](#73120rev121---2026-12-27) · [Revision 12](#73120rev12---2026-12-27) · [First hardcover interior](#73120rev4---2026-12-26) · [Original draft](#original-draft---2026-12-25)
 
 ## [Unreleased]
 
-No pending changes.
+No additional edits recorded.
+
+## 7.313.0+rev.20 - 2026-12-30
+
+**Review draft · Cover 11 · 208 pages**
+
+The software baseline remains ry-install and ry-verify 7.313.0 with gtr9-postboot-log-analysis 7.43.0. The four reference sources, the seven-page Mixam template and the license are unchanged.
+
+### Fixed
+
+- Corrected the analyzer page reference on page 5 and identified the Revision 19 interior by its full digest on page 12.
+- Distinguished an absent shader-cache path from a different path on page 47. Clarified the timestamp limit and rounding on page 57. Made incomplete pressure samples return a nonzero status on page 67.
+- Explained how repeated fstab errors and conflicting root options can escape individual checks. Distinguished source presence, boot-entry order and live checks on pages 23, 30, 38 and 139–145.
+- Clarified scanner limits on pages 108–109 and 147, including hidden entries, quoted options, repeated keys and missing images. Documented the boot-file hooks that can run on unchanged bytes on page 135.
+- Specified the image comparison boundary and the limits of service-mask and permission checks on pages 142–145.
+- Tightened the log selection example on page 188 and described interrupted logs, partially updated outputs and exit status on pages 150–152. Corrected the dashboard format on page 174. Distinguished missing sensor values from zero and clarified the restore and connectivity checks on pages 183–187.
+- Repositioned text on pages 38, 45 and 127 and removed obsolete underline strokes on pages 108, 109 and 135.
+
+### Added
+
+- Recorded the znver4 EAC 7.4.0-6 configuration on page 95. The [kernel comparison](./README.md#signed-kernel-packages--page-95) gives the package and embedded configuration digests for eight distinct signed archives.
+- Added reproducible failure cases to the [verification record](./README.md#verification-record) and prioritized follow-up checks for boot records, analyzer outputs, verifier diagnostics and telemetry.
+
+### Verification
+
+The two PDF readers recovered the same 46 Fish listings. All 368 syntax checks passed across four Fish versions. The interior and case passed the local template comparison and two independent PDF/X-4 validators. The [release guide](./README.md#print-setup) records the alternate color-conversion result. A live workstation check, Mixam confirmation and physical proof remain outstanding.
+
+## 7.313.0+rev.19 - 2026-12-30
+
+**Review draft · Cover 10 · 208 pages**
+
+This edition uses ry-install and ry-verify 7.313.0 with gtr9-postboot-log-analysis 7.43.0. The four reference sources, the seven-page Mixam template and the project license are unchanged.
+
+### Fixed
+
+- Distinguished the 23 December host capture from the 30 December source checks. Corrected the release that changed the optional XDNA comment to 7.312.0 on page 29.
+- Dated the older 32-bit Radeon dependency on pages 17, 63–64 and 71. Added the newer build and its library requirement. Updated the EAC and firmware comparisons on pages 87 and 97–98.
+- Explained when policy boost disables the global check, which wireless readings may go unchecked and how an unavailable disk affects the ext4 result. Clarified the package database path, free-space checks and backup precedence.
+- Corrected capture and rescue references. Distinguished the ISO’s pinned 7.312.0 pair from the current scripts and clarified when the static payload digest is checked.
+- Revised the guidance on log selection, partial dashboard captures, analyzer comparisons and the KVM restore procedure. Preserved dated examples and corrected related index entries.
+- Removed 57 stray underlines, shortened four reference underlines and aligned the affected captions. Adjusted light row tints on page 190. Preserved the illustrations, cover design and page order.
+
+### Verified
+
+- Matched all 16 supplied software files to the pinned Git objects. Compared the eight 208-page editions from Revision 12 through Revision 19 and checked the two earlier embedded manuscripts.
+- Repeated the generator, configuration, recipe and frame-time tests on four Fish versions. Two used an isolated CachyOS userspace. Both PDF readers recovered the same 46 Fish listings after indentation normalization.
+- Checked the interior and hardcover against the supplied template and ran two local PDF/X-4 validators on each file. See the [print record](./README.md#print-setup) for ink coverage and the [verification record](./README.md#verification-record) for test limits.
+
+## 7.313.0+rev.18 - 2026-12-30
+
+**Review draft · Cover 9 · 208 pages**  
+The software baseline remains ry-install and ry-verify 7.313.0 with the post-boot analyzer at 7.43.0. This edition separates tests made on these versions from prior host observations and older companion requirements.
+
+### Fixed
+
+- Corrected verifier references on pages 62, 116 and 122. Restored the distinction between a failed Vulkan inventory and a failed package-candidate inventory on page 138.
+- Clarified fallback entry coverage, unreadable entries, empty UKI assignments and the limits of comparing a boot-root image to its package on pages 32 and 142–143.
+- Expanded the preset inspection on page 107. Corrected the ISO preview on page 180 to use separate 7.312.0 sources. Updated the user-file backup example on page 182 to handle absent files and symbolic links.
+- Replaced a fixed analyzer comparison ceiling with observed counts. Updated source references, the reader chart, joined-log cases and platform examples. Preserved the earlier 23 December host record.
+- Converted small dark mixed-ink labels to K only on 22 pages. Preserved the illustrations, typefaces, cover layout, trim size and page order.
+
+### Added
+
+- Repeated the historical patch comparison and checked both early PDF attachments against the source manuscript. Compared text and numerical changes across seven 208-page editions.
+- Compared selected Arch firmware packages against upstream images and rechecked the six manual citations on page 206. Five manuals were available for fresh type measurements.
+- Added fixture tests for log parsing, boot-entry limits, ISO pairing and the revised commands. Rechecked all printed Fish listings with two readers and two Fish versions.
+- Ran two PDF/X-4 validators on the interior and case spread independently. The evidence package records each result. Final printer conversion, digital proof and physical copy remain pending.
+
+## 7.313.0+rev.17 - 2026-12-30
+
+**208 pages · 274 bookmarks · Cover 8 · Review draft**
+
+### Added
+
+- Pages 20–23 and 138 explain how an interrupted package replacement can leave an incomplete record or a missing successor. The recovery sequence checks the installed package before repairing the boot entry.
+- Pages 32 and 141–146 distinguish entry coverage, image consistency, failed probes and silent drift. The new guidance covers kernel trees, image comparison limits, Wi-Fi adapters and resolver state.
+- Pages 23 and 188 distinguish a successful analyzer exit from agreement, an open comparison from a match and brief output from removal of attached logs.
+
+### Changed
+
+- Pages 1–13, 20–23, 120–126, 163–166, 174 and 188–190 align release numbers, source locations, file hashes, charts and reproduction commands with the three audited archives. The recovery ISO retains its independent version.
+- Pages 101, 106 and 123–146 clarify driver choices, filesystem journals, single-file hooks, startup tools, missing package files and service checks. The default 18-file output remains 6,314 bytes.
+- Pages 152–162 retain the earlier workstation capture. Pages 163–174 and 207 identify which checks were repeated. The subject index, page stamps, outline, print record, panels, spine and metadata now use the new edition where applicable.
+
+### Removed
+
+- Replaced superseded script digests in visible listings and their copyable text. Retained earlier identifiers where they identify historical evidence.
+- Removed the implication that a clean narrow probe establishes kernel image integrity or that a brief report is safe to distribute.
+
+### Verification
+
+- Two readers and two Fish versions passed the listing checks. Isolated generator and analyzer tests, digital geometry and color measurements are documented in the accompanying evidence package.
+- Dedicated PDF/X-4 preflight remains outstanding for each PDF. Confirm the printer workflow and review a physical proof before approving production.
 
 ## 7.312.0+rev.16 - 2026-12-29
 

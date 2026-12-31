@@ -1,22 +1,26 @@
 # CachyOS Tuning Audit
 
-**Ryan Musante · Revision 16 · 29 December 2026 · Corrected edition**  
-Beelink GTR9 Pro v2.2 · CachyOS · Software baseline 7.312.0
+**Ryan Musante · 7.313.0+rev.20 · 30 December 2026 · Cover 11**  
+Beelink GTR9 Pro v2.2 · CachyOS · 208 pages · Review draft
 
 [Read the book][interior] · [View the hardcover][hardcover] · [Print setup](#print-setup) · [Verify the PDFs](#verify-the-pdfs) · [Revision history](./CHANGELOG.md) · [License](./LICENSE)
 
-The 23 December installation record says all 18 managed files were unchanged, yet both boot images were rebuilt. How do you tell what changed after reboot? This book follows each setting from its source to the running system, then shows how to test whether a change affects frame times.
+The installer can leave all 18 managed files unchanged and still rebuild the images that start the machine. Follow a setting from the installer to the active system, then check which failures can escape a successful verification.
 
-This corrected edition of Revision 16 checks for joined logs, fixes frame-time calculations at the threshold and adds safeguards for recovery copies, ISO staging and VM restores. See the [changes by page](./CHANGELOG.md#73120rev16---2026-12-29). The software baseline remains 7.312.0.
+**Revision 20** follows three results that can look reassuring at first. The expected root UUID may appear beside a conflicting value (pages 30 and 38). A boot entry can contain every expected key and still lack an initrd (pages 108–109). A new report PDF can sit beside an older JSON summary after a write failure (pages 151–152 and 188). Each example shows what to check next.
 
-Start with the 14 worked cases on page 7. For a machine with a boot problem, turn to the decision table on page 189 and the reboot checklist on page 208. Before changing the machine, match its board revision, boot layout and firmware to the documented example.
+**Before restarting**, read the decision table on page 189 and the checklist on page 208. If the installer reports exit 4 or a boot step remains unresolved, stay in the working session. Compare the package record, module tree, mounted boot partition, kernel image and boot entries. Preserve any custom entries before regeneration.
+
+**Before printing**, match the PDF hashes to the verification block below. Both files passed the template checks and two local PDF/X-4 validators. Ask Mixam to confirm the output profile and ink coverage. Review the digital proof and a bound sample before approving production.
+
+For a symptom, start with the 14 worked cases on page 7. For the release changes, see pages 20–23 and the [change record](./CHANGELOG.md#73130rev20---2026-12-30). The 23 December workstation results on pages 153–162 predate the releases reviewed here.
 
 ## Contents
 
 | Pages | What you can check |
 | --- | --- |
 | 1–9 | Find a worked case, illustration or chapter. |
-| 10–38 | Identify the hardware and source revisions. Compare the 7.311.0 and 7.312.0 scripts. |
+| 10–38 | Identify the hardware and source revisions. Compare the 7.312.0 and 7.313.0 scripts. |
 | 39–85 | Choose a tuning candidate and measure frame times, audio or network behavior. The six paired render-scale trials use synthetic data. |
 | 86–104 | Check boot policy, GPU firmware, IOMMU configuration and rollback conditions. |
 | 105–122 | Inspect boot entries, CPU policy, memory, wireless and recovery copies in Fish. |
@@ -37,38 +41,49 @@ Each project link identifies the revision used in the book. For a reproducible c
 
 | Project | Revision | Evidence |
 | --- | --- | --- |
-| [ry-install][install] | 7.312.0 · `82d7513c` | Installer, generated files and hooks |
-| [ry-verify][verify] | 7.312.0 · `b179ac76` | Expected files, static checks and runtime checks |
-| [gtr9-postboot-log-analysis][analyzer] | 7.42.0 · `663a1856` | Input requirements and report comparisons |
+| [ry-install][install] | 7.313.0 · `9c9cd124` | Installer, generated files and hooks |
+| [ry-verify][verify] | 7.313.0 · `74695d31` | Expected files, static checks and runtime checks |
+| [gtr9-postboot-log-analysis][analyzer] | 7.43.0 · `443a1f28` | Input requirements and report comparisons |
 | [gtr9-pro-bios-reference][bios] | 1.13.0 · `b371e772` | Firmware tables, board branches and the 100-page manual |
 | [cachyos-gtr9-iso][iso] | 7.312.0 · `eec5804c` | ISO preparation and recovery |
 | [CachyOS-Live-ISO][upstream] | `8881bd4b` | Upstream build tree used by the setup script. The [companion fork][liveiso] also contains this commit. |
 | [cachyos-kvm-configuration][kvm] | 7.3.0 · `7ddbe833` | Offline baseline, disposable restore and optional proxy |
 | [ry-dashboard][dashboard] | 1.9.0 · `7a587f9b` | Interactive panels and recorded telemetry |
 
-The [BIOS reference repository](https://github.com/ryanmusante/gtr9-pro-bios-reference) provided [1.14.0](https://github.com/ryanmusante/gtr9-pro-bios-reference/tree/d8aed5cf553e49c7b742979f107043b0f0a1e875) as the latest edition available to this review. Version 1.14.3 could not be located. The book keeps 1.13.0 so that its page references and SHA-256 check still describe the same file. The guide version and the installed firmware identifier `GTRPRPI1001C` are separate. Confirm the update path with Beelink before flashing.
+The first three projects supply the software baseline for this edition. All 16 supplied files matched Git objects at the pinned commits on 30 December 2026. Compare the principal file hashes on page 12 before running a local copy. The other projects have independent versions. In particular, the recovery ISO remains at 7.312.0.
 
-The [archived setting catalog](https://github.com/ryanmusante/gtr9-pro-bios-reference/blob/427d10061d1fd48dfbab573d04f07697d919a900/GTR9Pro_Audit.html) and both guides agree on 918 prompt, type and option sequences. A matching entry cannot establish which options a specific board exposes. For graphics memory, page 44 follows the [Linux 7.4 parameter declaration](https://github.com/torvalds/linux/blob/v7.4/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c#L309) and [driver code](https://github.com/torvalds/linux/blob/v7.4/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c#L2212-L2216). The driver still accepts `amdgpu.gttsize` with a deprecation warning, despite the removal claim on page 98 of guide 1.14.0.
+The firmware chapter cites BIOS guide 1.13.0 so that page numbers and hashes refer to a single edition. The guide and installed firmware identifier `GTRPRPI1001C` serve different purposes. An earlier review also compared [guide 1.14.0](https://github.com/ryanmusante/gtr9-pro-bios-reference/tree/d8aed5cf553e49c7b742979f107043b0f0a1e875). Confirm the board branch and vendor instructions before considering an update.
+
+Revision 18 reported that the [archived setting catalog](https://github.com/ryanmusante/gtr9-pro-bios-reference/blob/427d10061d1fd48dfbab573d04f07697d919a900/GTR9Pro_Audit.html) and both guides agreed on 918 prompt, type and option sequences. A matching entry cannot establish which options a specific board exposes. For graphics memory, page 44 follows the [Linux 7.4 parameter declaration](https://github.com/torvalds/linux/blob/v7.4/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c#L309) and [driver code](https://github.com/torvalds/linux/blob/v7.4/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c#L2212-L2216). That driver revision accepts `amdgpu.gttsize` with a deprecation warning, despite the removal claim on page 98 of guide 1.14.0.
 
 ## Print setup
 
-The supplied seven-page US [Mixam template][quote] is the dimensional reference. The earlier order setup records 28 December 2026, a quote for 10 copies, **Professional Photo Quality Books** and **Adhesive Casebound**. This review used the template locally. No artwork was submitted.
+The supplied seven-page Mixam US template for this order is the dimensional reference. The earlier order setup records 28 December 2026, a quote for 10 copies, **Professional Photo Quality Books** and **Adhesive Casebound**. This review used the template locally. No artwork was submitted.
 
 | Setting | Template and supplied artwork |
 | --- | --- |
 | Book block | Left-bound US Letter, 8.5 × 11 in portrait. Print 208 pages in color on both sides of 104 leaves of 80 lb Satin Text. |
-| [Interior][interior] | 21,252,306 bytes. Supply 208 single pages in reading order. Page 1 goes on the right, page 208 on the left. |
+| [Interior][interior] | 21,234,961 bytes. Supply 208 single pages in reading order. Page 1 goes on the right, page 208 on the left. |
 | Interior bleed | 0.125 in per side. The file is 8.75 × 11.25 in. The template displays 0.13 in after rounding. Its body pages measure 630 × 810 pt. |
 | Interior clear space | The template asks for 0.50 in at the binding edge and 0.25 in elsewhere. Artwork clears trim by at least 60 pt (0.83 in) and 36 pt (0.50 in) respectively. |
 | Case | Full-color printed case, matte lamination, unprinted stock white endpapers and no dust jacket. |
-| [Hardcover][hardcover] | 15,007,397 bytes. One continuous spread, back on the left and front on the right. Use the outer spread on template page 6 to check alignment. |
+| [Hardcover][hardcover] | 15,007,399 bytes. One continuous spread, back on the left and front on the right. Use the outer spread on template page 6 to check alignment. |
 | Spine and hinges | The span before wrapping is 8.50 + 0.20 + 0.62 + 0.20 + 8.50 = 18.02 in. Each 0.20 in hinge sits outside the 0.62 in spine. |
 | Wrap and clear space | A 0.80 in wrap on all four outer edges brings the file to 19.62 × 12.60 in. Panel text clears the 0.60 in spine-side and 0.25 in outer quiet areas. |
 | Type and images | Atkinson Hyperlegible Next main text at 10 pt, Atkinson Hyperlegible Mono for code and Source Serif 4 headings. The smallest interior labels are 7 pt. Interior illustrations measure 309–600 ppi. Cover images measure 307–600 ppi. |
 
-Both files declare PDF/X-4 and embed their fonts and the GRACoL2006_Coated1v2 CMYK output profile. The largest specified vector ink sum was 240%. The highest decoded raster sums were 238.82% inside and 238.43% on the cover. Ghostscript rendered every page at 144 and 300 dpi with the embedded profile as both source and destination. The peak was 240%. Automatic CMYK conversion in MuPDF 1.26.6 reached 294.12% on the cover. Resampling can also raise ink values. The 240% figure only describes the source and the tested profile-preserving output. Inspect separations before approving a press conversion. These file checks do not certify a press run, a PDF standard or accessibility conformance.
+Both PDFs declare PDF/X-4. Each embeds its fonts and the GRACoL2006_Coated1v2 CMYK output profile. The highest vector color total is 240%. The decoded image peaks are 238.82% inside and 238.43% on the case. Profile-preserving Ghostscript renders at 144 and 300 dpi reached 240% in each file. A separate default MuPDF conversion reached 293.73% and 294.12% respectively. Confirm profile handling and inspect the printer’s separations before approving a conversion.
 
-Mixam’s [file setup guide](https://mixam.com/support/filesetup) links to an [Adobe preset](https://d1e8vjamx1ssze.cloudfront.net/joboptions/mixam-single-pages-color.joboptions) targeting PDF/X-1a:2001. These files retain their PDF/X-4 declarations. Confirm the workflow with Mixam before approval. The digital spine lettering clears each edge of the 0.62 in spine by just over 13 pt.
+The [Mixam US upload guide][upload] recommends PDF/X-4. The optional [Adobe preset](https://d1e8vjamx1ssze.cloudfront.net/joboptions/mixam-single-pages-color.joboptions) linked from [file setup](https://mixam.com/support/filesetup) specifies PDF/X-1a:2001 and disables transparency. Do not apply that preset to these PDFs. Confirm acceptance for this exact job and repeat preflight for any transformed files.
+
+The local PDF/X-4 checks below apply to the exact files identified in [Verify the PDFs](#verify-the-pdfs). Both validators ran separately on each file. No artwork was uploaded.
+
+| Final artwork | proof-pdf 0.7.0 | PDF Oxide 0.3.82 | Template comparison |
+| --- | --- | --- | --- |
+| Interior | PASS · 0 errors, 0 warnings | PASS · 0 errors, 0 warnings | 208 pages · trim, bleed and safe areas passed |
+| Hardcover | PASS · 0 errors, 0 warnings | PASS · 0 errors, 0 warnings | One spread · board, spine, hinges and wrap passed |
+
+The interior retains the previous edition’s 141 small, dark labels in black ink alone across 22 pages. Revision 19 strengthened the pale row tints on page 190. Verify the tints, small labels and reversed type on a bound sample. The validators cannot predict the press result.
 
 ### Before approving a print run
 
@@ -80,31 +95,119 @@ Mixam’s [file setup guide](https://mixam.com/support/filesetup) links to an [A
 
 ## Verification record
 
-Revision 16 distinguishes new tests from results inherited from earlier editions. Use the pinned files when following the examples. Run commands only after checking the device, paths and prerequisites on your system. Use an ordinary account in a clean Fish session. Read any command that uses `sudo` or writes files before running it.
+The tests used isolated functions, disposable files and synthetic logs. The portable runs used Fish 3.6.0 and 4.0.2 with mawk. A rootless container used files from the [CachyOS Distrobox image](https://github.com/CachyOS/docker) with GNU Awk 5.4.2. The container ran the image’s Fish 4.9.3 and, separately, a signed Arch build of Fish 4.10.0. Both shared the test host’s kernel.
 
-| Check | Revision 16 evidence |
+The source image was `cachyos/distrobox` for Linux x86-64. Its manifest digest was `sha256:4536f16b7f6b59e336e4893a55f8c9c346291cd4c103842f2292c47c03495a8b`. The container used a subset of the image with read-only system files. These runs did not boot CachyOS, run the full installer or exercise the workstation’s hardware.
+
+| Test | Revision 20 evidence |
 | --- | --- |
-| Sources | All 15 records in Table 03 matched the pinned lengths, line or page counts and SHA-256 digests. The eight pinned companion ZIPs matched all 155 repository file objects. |
-| Generated settings | The isolated 7.311.0 and 7.312.0 generators produced the same 18 default files totaling 6,314 bytes. Both hashes in Table 34 matched. In 24 trials the two 7.312.0 tools agreed on all 432 pairs. Relative to stock, 21 trials changed 22 outputs. |
-| File checks | The unprivileged comparison helper was tested against 12 conditions per file, including matching bytes, missing and unreadable files, symlinks, CRLF and NUL bytes. Read the logged verdict as well as the return code. |
-| Fish | MuPDF and Poppler recovered 46 listings. Revision 15 had 789 lines. This edition has 792, including three extra lines on page 188. All listings parsed in Fish 3.6.0, 4.0.2 and 4.10.1. Each was also exercised using local fixtures or substitute commands. The page 164 procedure accepted the pinned pair and stopped on 22 simulated failures per version. Neither full tool ran on the test host. |
-| Frame times | The three Fish versions each ran 305 accepted traces and 387 rejection cases under each of mawk, gawk and BusyBox awk 1.37.0. All 6,228 synthetic runs met expectations. The cover and page 45 agree within 0.00005 ms across 240 quarter-second bins. Two intervals exactly at 25 ms are excluded from the eight late frames in run 1A. |
-| Recovery | Page 180 checks a 26-entry staged manifest and matches the selected ISO to a single checksum record. This assumes trusted files and GNU coreutils plus `cmp` from diffutils. The checksum alone cannot authenticate the builder. A synthetic EFI image reached its marker in QEMU with TCG and OVMF on all three Fish versions. The test used no operating system image, KVM acceleration or guest network. |
-| Logging | Pages 187–188 check the dashboard and analyzer before running them. The checks reject repeated headers and out-of-order footers. Verify log completeness and boot identity separately. The 7.42.0 analyzer was exercised separately with synthetic logs, including 14 comparisons with two inputs and 21 with three. These tests cannot reconstruct the recorded host. |
-| Packages | Verified signatures against isolated public keyrings for 35 of the 53 distinct historical packages. Thirty-seven records include two pairs of identical kernel and header archives. All 33 available printed package digests matched. The other two archives supplied firmware for page 97. The remaining 18 packages were unavailable. |
-| Navigation and print | All 208 pages and the cover rendered. The outline contains 274 bookmarks. The guides cover 14 worked cases, 35 numbered figures and 34 comparison tables. The page 205 scales measure 1 in and 50 mm between ticks. The QR code decodes to the printed [author URL](https://ryanmusante.com/). A scan of the PDF cannot establish service availability. |
+| Software | The Fish pair grew from 7,914 to 8,120 lines. The installer has 303 functions and the verifier has 222. All 42 shared configuration constants agree. |
+| Configuration | The installer and verifier generated the same 18 default files in 7.312.0 and 7.313.0, totaling 6,314 bytes per tree. Each shell passed 432 file comparisons in 24 trials. All 18 printed reference blocks matched after restoring wraps and blank lines. |
+| Failure handling | The four shells each ran 82 validation controls, 216 file checks and 40 boot-entry cases. Two shells also ran 45 cases each for ext4, wireless state, CPU boost and recovery copies. Page 144 explains why the ext4 success message can be misleading. |
+| Reproduction | The 57 printed lines on pages 164–165 reproduced both digests on all four shells. Each shell accepted the valid input and stopped on nine simulated faults. The earlier pair passed the same tests with its own source digests. |
+| Fish | MuPDF and Poppler recovered the same 46 listings and 792 lines after normalizing leading indentation. All 368 syntax checks passed across four Fish versions. Only selected commands were executed in isolation. |
+| Frame times | Each shell accepted 172 valid traces and rejected 151 invalid inputs, for 1,292 cases across both awk implementations. The 6,228 runs on page 165 belong to Revision 16. These synthetic cases test arithmetic and input handling. |
+| Analysis | Analyzer 7.43.0 passed 67 reader cases. Synthetic logs yielded 14 matches for two inputs and 21 or 22 for three. A separate example matched 13 of 13 with a timing check still open. Read stderr and the findings before relying on exit 0. Use `--no-attach` and inspect text and metadata before sharing. |
+| Navigation | 208 pages, 274 bookmarks, 14 worked cases, 35 numbered figures, 22 engineering details and 34 numbered comparison tables. The QR code resolves to the printed [author URL](https://ryanmusante.com/). |
 
-The [Fish 4.10.0 release](https://github.com/fish-shell/fish-shell/releases/tag/4.10.0) supplied the Linux x86-64 archive. The binary from that archive reports 4.10.1. Tests are identified by the version the binary printed.
+### What the extra tests found
+
+| Where to look | Result and next check |
+| --- | --- |
+| Paths and pressure · 47, 67 | Four Fish versions ran 80 cache comparisons and 60 pressure samples in total. Missing or empty paths give `Unknown`. `Same` compares the strings only. If a pressure input fails, the block now returns a nonzero status even when the last file is readable. Read `$status` immediately. |
+| Mounts and boot entries · 23, 30, 38, 108–109, 139 | In 156 cases across two shells, the tests covered fstab diagnostics, kernel options, silent permission probes and the printed scanner. Repeated diagnostic text can conceal an extra mount fault. A UUID anywhere in the source can satisfy the presence check. Compare the active device with the final root before `--`. Check the image paths separately. |
+| Kernel images and masks · 142–143 | In 40 additional cases, the verifier missed a changed byte at offset 511 and detected one at 512. It also accepted a matching prefix with an extra trailing byte. Compare the whole file and its length. If the unit query fails, an empty mask list proves nothing. |
+| Log selection · 150–152, 188 | Nine report builds exercised the comparisons. The page 188 filters ran through 200 jq evaluations and 12 paired Fish tests. A valid header and footer establish the shape of a run. Check the machine, boot, timestamps and findings separately. If a write fails, compare both output files with the intended inputs before sharing. |
+| Recovery and telemetry · 183–187 | The KVM self-test parsed 75 listings under each of two Fish versions. A late restore failure can leave a guest registered. Check the domain list before trying again. Twelve dashboard writer tests distinguished absent readings from zero and checked CSV and JSONL output. |
+
+These are controlled cases. A passing test can reproduce a missed diagnostic. It does not establish that the next boot, restore or recording will succeed.
+
+### Rechecking the earlier editions
+
+- **Recovery media.** The ISO at `eec5804c` accepts the exact 7.312.0 pair at `82d7513c` and `b179ac76`. Its version check rejected 7.313.0 and both mixed pairs in the fixtures. Use separate checkouts for pages 120 and 180. The hashes on page 189 identify three independent files.
+- **Kernel checks.** A fallback can count toward entry coverage while the full verifier still requires a non-fallback Linux entry. An unreadable entry can suppress the coverage test. Compare the actual boot path to the packaged kernel. A damaged nested copy can escape the boot-root comparison on page 142.
+- **Firmware.** The 30 December check matched six unpacked files from the [CachyOS AMDGPU](https://cdn77.cachyos.org/repo/x86_64/cachyos/linux-firmware-amdgpu-1:20261224-3-any.pkg.tar.zst) and [MediaTek](https://cdn77.cachyos.org/repo/x86_64/cachyos/linux-firmware-mediatek-1:20261224-3-any.pkg.tar.zst) packages at `1:20261224-3` to upstream tag `20261224`. The same six matched Arch `20261224-1` and `-2`. The Ethernet comparison on page 97 comes from a separate check. Identify loaded firmware on the target.
+- **Radeon.** On 30 December the [generic 32-bit driver](https://cdn77.cachyos.org/repo/x86_64/cachyos/lib32-vulkan-radeon-3:26.3.3-1-x86_64.pkg.tar.zst) at `3:26.3.3-1` required `libdisplay-info.so.4`. Its package SHA-256 was `fc7166d4a44ea433567e7c4c67159458996cccb91cfdb814a9c867114e3d5c22`. The earlier `3:26.3.1-1` example on page 63 records a requirement for `.so.3`. That package was no longer on the checked mirror. Compare the runtime used by the game before diagnosing a mismatch. Never link the two library versions to each other.
+- **Dashboard.** Check the first and last timestamps and look for gaps. On the pinned build, logging can stop while the display keeps updating. A normal exit and one valid JSON row do not establish full coverage. The fan speed and GPU cap may be unavailable on this platform.
+- **Historical sources.** Both the 107-page and 128-page proofs embed the same 353,540-byte manuscript. It matches the supplied historical Markdown. Independent patch reversals agreed on the 7.302.0 files. The comparison tracked all 208 pages from Revision 12 through Revision 20. One incomplete duplicate archive was excluded.
+
+### Signed kernel packages · page 95
+
+On 30 December 2026, five distinct standard and EAC builds matched all 18 settings. Each of the three LTS builds matched 17. The missing setting, `CONFIG_SCHED_CACHE`, was absent from all three LTS configurations. The v3 and v4 EAC entries had the same archive digest and count once. Page 95 preserves its original nine-image comparison and adds the newer znver4 EAC result below it.
+
+Each download matched the repository SHA-256. GnuPG verified all eight detached signatures against key `882DCFE48E2051D48E2562ABF3B607488DB35A47` from the [CachyOS keyring](https://cdn77.cachyos.org/repo/x86_64/cachyos/cachyos-keyring-20240331-1-any.pkg.tar.zst). The keyring came from the same mirror. This check assumes that keyring is authentic. The links identify the packages tested and can expire as the repository rolls forward. The configuration digest covers the decompressed configuration embedded in the packaged kernel.
+
+| Tier and package | Release | Config bytes | SHA-256 prefix | Matches |
+| --- | --- | ---: | --- | ---: |
+| [v3 standard](https://cdn77.cachyos.org/repo/x86_64_v3/cachyos-v3/linux-cachyos-7.4.0-6-x86_64_v3.pkg.tar.zst) | 7.4.0-6 | 300,371 | `506c7a79f4d4932e` | 18/18 |
+| [v4 standard](https://cdn77.cachyos.org/repo/x86_64_v4/cachyos-v4/linux-cachyos-7.4.0-6-x86_64_v4.pkg.tar.zst) | 7.4.0-6 | 300,371 | `d205b454260ecfb1` | 18/18 |
+| [znver4 standard](https://cdn77.cachyos.org/repo/x86_64_v4/cachyos-znver4/linux-cachyos-7.4.0-6-x86_64_v4.pkg.tar.zst) | 7.4.0-6 | 300,347 | `1ea9a2195e3d995a` | 18/18 |
+| [v3 and v4 EAC](https://cdn77.cachyos.org/repo/x86_64_v4/cachyos-v4/linux-cachyos-eac-7.4.0-5-x86_64.pkg.tar.zst) | 7.4.0-5 | 300,195 | `8008d98ccfaf4d77` | 18/18 |
+| [znver4 EAC](https://cdn77.cachyos.org/repo/x86_64_v4/cachyos-znver4/linux-cachyos-eac-7.4.0-6-x86_64.pkg.tar.zst) | 7.4.0-6 | 300,171 | `c0dea096beae38d6` | 18/18 |
+| [v3 LTS](https://cdn77.cachyos.org/repo/x86_64_v3/cachyos-v3/linux-cachyos-lts-6.18.68-1-x86_64_v3.pkg.tar.zst) | 6.18.68-1 | 290,046 | `70ed02e9cd636561` | 17/18 |
+| [v4 LTS](https://cdn77.cachyos.org/repo/x86_64_v4/cachyos-v4/linux-cachyos-lts-6.18.68-1-x86_64_v4.pkg.tar.zst) | 6.18.68-1 | 290,046 | `3df3fc43a2f33825` | 17/18 |
+| [znver4 LTS](https://cdn77.cachyos.org/repo/x86_64_v4/cachyos-znver4/linux-cachyos-lts-6.18.69-1-x86_64_v4.pkg.tar.zst) | 6.18.69-1 | 290,022 | `82a426ad5208a9c3` | 17/18 |
+
+<details>
+<summary>Full SHA-256 values for the eight packages and their embedded configurations</summary>
+
+**v3 standard · 7.4.0-6**
+
+- Package `21505d9ba834f4e3d5f301662a4c1656f59e70f0466adb72202ebaae21267fc7`
+- Configuration `506c7a79f4d4932e7c403f983ea9fb6114cd9953be8f94e653634596ee3ae7ae`
+
+**v4 standard · 7.4.0-6**
+
+- Package `55f29b81b8bcc55cbb6bded8c43c6b79b4a5166ba131fea71a004ac89e0c19f5`
+- Configuration `d205b454260ecfb1a24fd996e7e777feea9181216c95f1970384f9bd26a2ff9d`
+
+**znver4 standard · 7.4.0-6**
+
+- Package `5c55efcd679e0ee4e032e949890d8ddcb7bf7320fde36145332065c3bf44e41d`
+- Configuration `1ea9a2195e3d995a6d4452dc946c2f721280e525cbf4854179430c1317305670`
+
+**v3 and v4 EAC · 7.4.0-5**
+
+- Package `e9d7772dfdfeca6e765402218b5d0ad529c3c5a96a735e87b81253a0295605d7`
+- Configuration `8008d98ccfaf4d77157544af432bf0dcbc9fb285c962c3b1414cdd790901e3af`
+
+**znver4 EAC · 7.4.0-6**
+
+- Package `b40022b4f7415a2248e98c5e7fdf091af5b8a846d44c277c3a6d2d4dea0b894b`
+- Configuration `c0dea096beae38d6602630664fcc68b33386a1a0ae205485a340cbfa1c94abeb`
+
+**v3 LTS · 6.18.68-1**
+
+- Package `e6576cd9f5f9abd68829008ee8f2ba332f47e15e46e8de7ce31160513cbed59a`
+- Configuration `70ed02e9cd6365617080764b6d376b5051de0f186dd12de6939ec8ca1cbd743a`
+
+**v4 LTS · 6.18.68-1**
+
+- Package `b23bff873e46bfea9a0765dcf53e7762e3456139902e1ef16416ff7c19cf1250`
+- Configuration `3df3fc43a2f3382545b2ee9e2fcf14832e791ff88be5ec900da88b39edc8cfbe`
+
+**znver4 LTS · 6.18.69-1**
+
+- Package `2b7e23b29eb465e35d0f3b345e9ac9339254c5445d5ede365f032ded0cfa2cd1`
+- Configuration `82a426ad5208a9c3da9375f01ac892a69f5994762874be84aa5fdd0235449ad1`
+
+Keyring package SHA-256 `a0df7a06ddd0f315b46ca9353886f786922083d0a4a4502e440473005a20d6a4`
+
+</details>
+
+To identify the running kernel, use `uname -r` and compare its release with the intended boot entry. A packaged setting alone cannot show which image booted or which modules loaded.
 
 ### Reference type samples
 
-The six manuals on page 206 were remeasured from the publisher links preserved on [page 190 of the earlier edition](https://github.com/ryanmusante/cachyos-tuning-audit/blob/8f9f1560bf843a7a969500c193696d009d0bebb2/CachyOS-Tuning-Audit_Interior.pdf#page=190). The dominant body fonts, modal baseline gaps and median x-heights matched the table at its displayed precision. The comparison measured 1,379 lowercase x glyphs at 1,728 dpi using a 50% ink threshold and checked all 12 figure and table pages. Publisher files can change. Their original file hashes were unavailable.
+Revision 18 reconfirmed all twelve figure and table locations. Revision 20 repeated the measurement of 1,133 lowercase x glyphs in five freshly downloaded manuals. The five sets of measurements matched page 206 at the displayed precision. An earlier review could read the Red Hat manual through the publisher’s web viewer. The underlying PDF could not be retrieved for font measurement. Its type values remain historical.
+
+In Revision 16 the six manuals on page 206 were remeasured from the publisher links preserved on [page 190 of the earlier edition](https://github.com/ryanmusante/cachyos-tuning-audit/blob/8f9f1560bf843a7a969500c193696d009d0bebb2/CachyOS-Tuning-Audit_Interior.pdf#page=190). The dominant body fonts, modal baseline gaps and median x-heights matched the table at its displayed precision. The comparison measured 1,379 lowercase x glyphs at 1,728 dpi using a 50% ink threshold and checked all 12 figure and table pages. Publisher files can change. Their original file hashes were unavailable.
 
 [RHEL 9.0](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/pdf/monitoring_and_managing_system_status_and_performance/red_hat_enterprise_linux-9-monitoring_and_managing_system_status_and_performance-en-us.pdf) · [SLES 15 SP7](https://documentation.suse.com/sles/15-SP7/pdf/book-tuning_en.pdf) · [Lenovo Press LP2210](https://lenovopress.lenovo.com/lp2210.pdf) · [CUDA 13.5](https://docs.nvidia.com/cuda/pdf/CUDA_C_Best_Practices_Guide.pdf) · [FreeBSD Handbook](https://download.freebsd.org/doc/en/books/handbook/handbook_en.pdf) · [PostgreSQL 18.7](https://www.postgresql.org/files/documentation/pdf/18/postgresql-18-US.pdf)
 
 ### Historical comparisons
 
-The first four rows below correspond to four repository commits and three distinct interiors. Their PDF digests matched the accompanying release guides. The cover was unchanged across those commits. Counts compare text with the previous row, excluding whitespace and running edition stamps. Extractor reading order can affect the count. For example, Poppler also rearranges labels on page 45 in the comparison ending at `296cb062`. The 25-page count uses MuPDF order for that comparison. Counts for Revisions 13–15 come from the earlier record. For Revision 16 the count includes every interior page whose content stream changed beyond the date and running edition stamp, including adjustments to letter spacing, labels and rules.
+The following historical measurements come from Revision 16. The first four rows below correspond to four repository commits and three distinct interiors. Their PDF digests matched the accompanying release guides. The cover was unchanged across those commits. Counts compare text with the previous row, excluding whitespace and running edition stamps. Extractor reading order can affect the count. For example, Poppler also rearranges labels on page 45 in the comparison ending at `296cb062`. The 25-page count uses MuPDF order for that comparison. Counts for Revisions 13–15 come from the earlier record. For Revision 16 the count includes every interior page whose content stream changed beyond the date and running edition stamp, including adjustments to letter spacing, labels and rules.
 
 | Edition or commit | Changed pages | Evidence |
 | --- | ---: | --- |
@@ -117,9 +220,9 @@ The first four rows below correspond to four repository commits and three distin
 | Revision 15 | 29 | [Corrections by subject and page](./CHANGELOG.md#73120rev15---2026-12-28) |
 | Revision 16 | 67 | [Technical, navigation and print corrections](./CHANGELOG.md#73120rev16---2026-12-29) |
 
-The earliest installer source examined was [3.5.0](https://github.com/ryanmusante/ry-install/commit/03e46cccbe00f5098edf610633fa5a82dbfa3d22). Its changelog mentions 3.0.0. The installer produced 17 files at [7.70.0](https://github.com/ryanmusante/ry-install/commit/44dbdc2ae0b9aef163ccfb5bf47b7b6a39f11e56) and 18 again by 7.73.0. The tools split in [7.177.0](https://github.com/ryanmusante/ry-install/commit/32530928c61cae0dd0b1c6440b07f5690d663450) before [ry-verify moved to a separate repository](https://github.com/ryanmusante/ry-verify/commit/90caa587a3b7d4a40b820d6fbfb97d46450bf3b8) at 7.190.0. A [source comparison](https://github.com/ryanmusante/ry-install/compare/bbaa218710ee20e1a04471ebc7dbc691d0a5c4b6...5c14c52da61f9c9e08b3d6ea0bfaaea322b5cf91) dates the blacklist header change on page 29 to 7.251.0.
+The earliest installer source examined in Revision 16 was [3.5.0](https://github.com/ryanmusante/ry-install/commit/03e46cccbe00f5098edf610633fa5a82dbfa3d22). Its changelog mentions 3.0.0. The installer produced 17 files at [7.70.0](https://github.com/ryanmusante/ry-install/commit/44dbdc2ae0b9aef163ccfb5bf47b7b6a39f11e56) and 18 again by 7.73.0. The tools split in [7.177.0](https://github.com/ryanmusante/ry-install/commit/32530928c61cae0dd0b1c6440b07f5690d663450) before [ry-verify moved to a separate repository](https://github.com/ryanmusante/ry-verify/commit/90caa587a3b7d4a40b820d6fbfb97d46450bf3b8) at 7.190.0. A [source comparison](https://github.com/ryanmusante/ry-install/compare/bbaa218710ee20e1a04471ebc7dbc691d0a5c4b6...5c14c52da61f9c9e08b3d6ea0bfaaea322b5cf91) dates the blacklist header change on page 29 to 7.251.0.
 
-The corrected edition checked 74 distinct script snapshots covering 58 version labels at 72 commits. Default and missing-UUID tests on three Fish versions gave 444 executions. This includes the 21 snapshots selected for the first Revision 16 pass. It is a new matrix. The original 34 scenarios were unavailable. The four manifest and four deployment digests on page 164 matched. Between 7.219.0 and 7.302.0, 17 files totaling 5,599 bytes became 18 totaling 6,229. Twelve files stayed identical, five changed and one was added.
+Revision 16 checked 74 distinct script snapshots covering 58 version labels at 72 commits. Default and missing-UUID tests on three Fish versions gave 444 executions. This includes the 21 snapshots selected for the first Revision 16 pass. It is a new matrix. The original 34 scenarios were unavailable. The four manifest and four deployment digests on page 164 matched. Between 7.219.0 and 7.302.0, 17 files totaling 5,599 bytes became 18 totaling 6,229. Twelve files stayed identical, five changed and one was added.
 
 **The following four notes record what Revision 15 reported.** Some earlier inputs were unavailable for the current review.
 
@@ -130,13 +233,19 @@ The corrected edition checked 74 distinct script snapshots covering 58 version l
 
 ### Limits of the evidence
 
-The earlier review reports a two-input replay of the 23 December verifier log and bug report. Fourteen comparisons agreed. Seven additional comparisons required the installer log. Revision 16 checked the analyzer source, synthetic records and reported arithmetic. The three original logs were unavailable for a new replay. The 237 static and 90 runtime passes describe the historical workstation. The 330 OK records include three summaries. Adding eight informational rows to the 327 passes gives 335 results. A skipped probe is never a pass.
+The seven-page template and the 353,540-byte historical manuscript were available. The 23 December raw host logs, original firmware export and benchmark captures were unavailable. Retain the earlier findings as dated evidence. Check the running kernel, firmware, devices, services and game behavior on the target before applying those conclusions to another session.
 
-The 107-page proof, 128-page draft, 154-page technical edition, original manuscript, archived patches and local Revisions 13 and 14 were unavailable for direct comparison. The [changelog](./CHANGELOG.md) preserves earlier descriptions. A prior count of 726 paired references lacks a counting rule. This edition has 786 explicit section and page pairs, including repeats. The 714 index pairs, 36 prefixed page references, 13 slash forms, one reversed pair and 22 engineering detail entries overlap other navigation counts. The full index has 876 locators across 211 entries.
+The older 7.311.0 r2 input bundle listed on page 11 was unavailable for independent hashing. Some older commit references no longer resolved at the original GitHub locations. Their historical claims and unavailable measurements remain attributed to the archived editions. The supplied template establishes the order geometry. Final color conversion, Mixam acceptance, the digital proof and a bound sample remain **unverified**.
 
-The author’s archived site links corroborate three of the five earlier identifiers. The [16 December entry](https://github.com/ryanmusante/ryanmusante.github.io/blob/9cbce888a14286d207cf81ea3e1ed68d5cd543f7/README.md#L178) points to `6360cb00` for 7.310.0 r2 with 26 gaming candidates. The [24 December entry](https://github.com/ryanmusante/ryanmusante.github.io/blob/272ba3d2f7b7aa11eeba0558c12a120f131203e7/README.md#L198) links `46092d89` to 7.311.0 and 33 candidates without specifying r2. On 25 December the site cited [`602ec1df`](https://github.com/ryanmusante/ryanmusante.github.io/blob/cf9d4221b00781d993fe28eec0eb5977980c38bc/README.md#L200) and then [`384fc136`](https://github.com/ryanmusante/ryanmusante.github.io/blob/713b4e89b036100a08356a3b0e382254b39a2665/README.md#L200) for 7.312.0 with 40 candidates. The target files could not be retrieved. Neither `c884e8ff` nor `65282b43` could be corroborated.
+### Recommended follow-up
 
-The tests used source files, synthetic traces, temporary file trees and software emulation. They did not establish the physical board configuration, the state of a running GTR9 Pro, the contents of private logs or the performance of a live game. The original firmware export and raw benchmark inputs were unavailable. No firmware flash, system repair, production VM restore or physical print inspection was performed.
+| Action | Priority and pages | Reason and acceptance check |
+| --- | --- | --- |
+| Add | High · 30, 38, 108–109, 208 | Record the boot ID, selected entry, root device, loaded kernel and exact script hashes with each sanitized log. Compare those values after a planned reboot to catch a stale entry. |
+| Add | High · 151–152, 188 | Give each analyzer output pair a shared run identifier. Simulate failure of the second write and verify that a stale summary cannot be mistaken for the current report. |
+| Modify | High · 139–145 | Compare mount findings by target and count. Report the effective package database, distinguish journaled and unjournaled ext4 mounts, and flag missing ownership data. Repeat the same-message and unavailable-probe cases. |
+| Modify | Medium · 186–187 | Report capture duration, missing readings and the longest gap. Verify the first and last timestamps against the requested interval. |
+| Remove | Medium · 63–64, 151–154 | Retire fixed comparison totals and old driver requirements as acceptance criteria. Keep the dated examples. Verify the actual input set and the libraries loaded by the game. |
 
 ## Verify the PDFs
 
@@ -144,16 +253,16 @@ In the extracted `cachyos-tuning-audit-main` directory, run this Fish command wi
 
 ```fish
 printf '%s *%s\n' \
-  e4e8d02aad33bc32268d4e228e37ddcb30c72f55a6be7886ae59138481c544a3 \
+  a5a6f89c54393c86842ed30f53533ec384d57bf051ce79d31c8df39cd6ac16af \
   CachyOS-Tuning-Audit_Interior.pdf \
-  23072ed2b0b6543b1af5e30ff19a8c93aef96d50fb7294d1f40d8cf8c0cb2c9b \
+  bba8e77cddfa4f5482af028aa66f4926ad1217b67d6682eb872ef83a081c170f \
   CachyOS-Tuning-Audit_Hardcover.pdf | sha256sum --check --strict
 and test "$pipestatus" = "0 0"
 ```
 
 ## Selected technical sources
 
-These sources supplement the [pinned projects](#source-revisions). They describe the historical system and the checks completed through 29 December 2026. A current package listing cannot establish what an earlier machine loaded. Index entries refer back to the subject pages.
+These sources supplement the [pinned projects](#source-revisions). The three software links track the 30 December releases. Other links document historical observations or independently versioned projects. Some references could not be retrieved again. A current package listing cannot establish what an earlier machine loaded. Index entries refer back to the subject pages.
 
 | Pages | What to check | Primary references |
 | --- | --- | --- |
@@ -169,9 +278,9 @@ These sources supplement the [pinned projects](#source-revisions). They describe
 | 89–95, 112–116, 125–127 | CPU frequency policy, memory tuning and vendor storage rules | [AMD P-State](https://github.com/torvalds/linux/blob/v7.4/Documentation/admin-guide/pm/amd-pstate.rst) · [CachyOS 1.4.9 sysctls](https://github.com/CachyOS/CachyOS-Settings/blob/1.4.9/usr/lib/sysctl.d/70-cachyos-settings.conf) · [Device rules](https://github.com/CachyOS/CachyOS-Settings/tree/1.4.9/usr/lib/udev/rules.d) |
 | 90, 96–99 | AMD GPU scheduler, CPU microcode, Ethernet and MT7925 firmware comparisons | [Linux MES driver](https://github.com/torvalds/linux/blob/v7.4/drivers/gpu/drm/amd/amdgpu/mes_v11_0.c) · [Firmware 20261124](https://gitlab.com/kernel-firmware/linux-firmware/-/tree/20261124) · [Firmware 20261224](https://gitlab.com/kernel-firmware/linux-firmware/-/tree/20261224) |
 | 100–104, 117–118 | Device isolation, NPU driver support and firewall rules | [Linux IOMMU](https://github.com/torvalds/linux/blob/v7.4/drivers/iommu/iommu.c) · [AMD XDNA driver](https://github.com/torvalds/linux/blob/v7.4/drivers/accel/amdxdna/amdxdna_pci_drv.c) · [nftables](https://netfilter.org/projects/nftables/manpage.html) |
-| 118–133 | Fish syntax and the 18 managed system and user files | [User manager environment](https://www.freedesktop.org/software/systemd/man/latest/systemctl.html#show-environment) · [Fish syntax](https://fishshell.com/docs/current/language.html) · [Installer destinations](https://github.com/ryanmusante/ry-install/blob/82d7513c05cd9b9bd527f99461a3b078e2c1503b/ry-install.fish#L627-L683) · [Verifier destinations](https://github.com/ryanmusante/ry-verify/blob/b179ac7684b4d2e9bcb17cbf57a0a9ba9d2a9359/ry-verify.fish#L427-L482) |
-| 134–148 | Pending changes, boot recovery hints and runtime checks | [Pending changes](https://github.com/ryanmusante/ry-install/blob/82d7513c05cd9b9bd527f99461a3b078e2c1503b/ry-install.fish#L3726-L3760) · [Boot checks](https://github.com/ryanmusante/ry-verify/blob/b179ac7684b4d2e9bcb17cbf57a0a9ba9d2a9359/ry-verify.fish#L1531-L1698) · [Runtime checks](https://github.com/ryanmusante/ry-verify/blob/b179ac7684b4d2e9bcb17cbf57a0a9ba9d2a9359/ry-verify.fish#L3162-L3177) |
-| 23, 149–162, 188 | Analyzer inputs and the 21 comparisons reported for the 23 December capture | [Log reader](https://github.com/ryanmusante/gtr9-postboot-log-analysis/blob/663a1856e2df57debcbb368f89ee6177eb168fde/build_report.py#L511-L546) · [Boot token comparison](https://github.com/ryanmusante/gtr9-postboot-log-analysis/blob/663a1856e2df57debcbb368f89ee6177eb168fde/build_report.py#L2432-L2451) · [Input requirements](https://github.com/ryanmusante/gtr9-postboot-log-analysis/blob/663a1856e2df57debcbb368f89ee6177eb168fde/README.md) · [Comparison logic](https://github.com/ryanmusante/gtr9-postboot-log-analysis/blob/663a1856e2df57debcbb368f89ee6177eb168fde/build_report.py#L8027-L8169) |
+| 118–133 | Fish syntax and the 18 managed system and user files | [User manager environment](https://www.freedesktop.org/software/systemd/man/latest/systemctl.html#show-environment) · [Fish syntax](https://fishshell.com/docs/current/language.html) · [Installer destinations](https://github.com/ryanmusante/ry-install/blob/9c9cd1249624798d75278c1069dc09367beeb4ca/ry-install.fish#L626-L682) · [Verifier destinations](https://github.com/ryanmusante/ry-verify/blob/74695d315b97d65085fd13b9a2ccc3016edea7ee/ry-verify.fish#L429-L484) |
+| 134–148 | Pending changes, boot recovery hints and runtime checks | [Pending changes](https://github.com/ryanmusante/ry-install/blob/9c9cd1249624798d75278c1069dc09367beeb4ca/ry-install.fish#L3850-L3884) · [Boot checks](https://github.com/ryanmusante/ry-verify/blob/74695d315b97d65085fd13b9a2ccc3016edea7ee/ry-verify.fish#L1537-L1737) · [Runtime checks](https://github.com/ryanmusante/ry-verify/blob/74695d315b97d65085fd13b9a2ccc3016edea7ee/ry-verify.fish#L3226-L3241) |
+| 23, 149–162, 188 | Analyzer input and comparison logic. The archived replay used 7.42.0 | [Log reader](https://github.com/ryanmusante/gtr9-postboot-log-analysis/blob/443a1f280e2c5224d2a868e360cdb74a2fd6b051/build_report.py#L518-L553) · [Boot token comparison](https://github.com/ryanmusante/gtr9-postboot-log-analysis/blob/443a1f280e2c5224d2a868e360cdb74a2fd6b051/build_report.py#L2556-L2575) · [Input requirements](https://github.com/ryanmusante/gtr9-postboot-log-analysis/blob/443a1f280e2c5224d2a868e360cdb74a2fd6b051/README.md) · [Comparison logic](https://github.com/ryanmusante/gtr9-postboot-log-analysis/blob/443a1f280e2c5224d2a868e360cdb74a2fd6b051/build_report.py#L8435-L8581) |
 | 163–172, 195–196 | Fish syntax checks, generator output and checksum verification | [Fish options](https://fishshell.com/docs/4.0/cmds/fish.html) · [Fish language](https://fishshell.com/docs/4.0/language.html) · [sha256sum](https://man.archlinux.org/man/sha256sum.1.en) |
 | 173–178, 197–198, 203 | CPU power policy, board specifications and saved boot entries | [AMD P-State](https://docs.kernel.org/admin-guide/pm/amd-pstate.html) · [Beelink GTR9 Pro](https://www.bee-link.com/products/beelink-gtr9-pro-amd-ryzen-ai-max-395) · [loader.conf](https://www.freedesktop.org/software/systemd/man/latest/loader.conf.html) |
 | 175–178, 203 | Firmware identity, errata and update paths | [Board records](https://github.com/ryanmusante/gtr9-pro-bios-reference/blob/427d10061d1fd48dfbab573d04f07697d919a900/GTR9Pro_Audit.html) · [lspci](https://man7.org/linux/man-pages/man8/lspci.8.html) · [Beelink branch notes](https://www.bee-link.com/blogs/all/bios-update-summary-for-q1-2026) · [AMD-SB-7055](https://www.amd.com/en/resources/product-security/bulletin/amd-sb-7055.html) · [AMD-SB-7073](https://www.amd.com/en/resources/product-security/bulletin/amd-sb-7073.html) |
@@ -183,9 +292,9 @@ These sources supplement the [pinned projects](#source-revisions). They describe
 
 [interior]: ./CachyOS-Tuning-Audit_Interior.pdf
 [hardcover]: ./CachyOS-Tuning-Audit_Hardcover.pdf
-[install]: https://github.com/ryanmusante/ry-install/tree/82d7513c05cd9b9bd527f99461a3b078e2c1503b
-[verify]: https://github.com/ryanmusante/ry-verify/tree/b179ac7684b4d2e9bcb17cbf57a0a9ba9d2a9359
-[analyzer]: https://github.com/ryanmusante/gtr9-postboot-log-analysis/tree/663a1856e2df57debcbb368f89ee6177eb168fde
+[install]: https://github.com/ryanmusante/ry-install/tree/9c9cd1249624798d75278c1069dc09367beeb4ca
+[verify]: https://github.com/ryanmusante/ry-verify/tree/74695d315b97d65085fd13b9a2ccc3016edea7ee
+[analyzer]: https://github.com/ryanmusante/gtr9-postboot-log-analysis/tree/443a1f280e2c5224d2a868e360cdb74a2fd6b051
 [bios]: https://github.com/ryanmusante/gtr9-pro-bios-reference/tree/b371e772a89245dfcc54bef5e1958848ed281415
 [iso]: https://github.com/ryanmusante/cachyos-gtr9-iso/tree/eec5804cbc15d136fc105981e168574e12a04e92
 [liveiso]: https://github.com/ryanmusante/CachyOS-Live-ISO/tree/8881bd4bea1f00efdfc27152e2ad44307de808df
