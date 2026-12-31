@@ -1,6 +1,6 @@
 # CachyOS Tuning Audit
 
-**Ryan Musante · 7.313.0+rev.20 · 30 December 2026 · Cover 11**  
+**Ryan Musante · 7.313.0 · 30 December 2026 · Cover 11**  
 Beelink GTR9 Pro v2.2 · CachyOS · 208 pages · Review draft
 
 [Read the book][interior] · [View the hardcover][hardcover] · [Print setup](#print-setup) · [Verify the PDFs](#verify-the-pdfs) · [Revision history](./CHANGELOG.md) · [License](./LICENSE)
