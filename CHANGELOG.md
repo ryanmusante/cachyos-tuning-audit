@@ -1,50 +1,62 @@
 # Changelog
 
-All notable changes to *CachyOS Tuning Audit* are recorded here, newest first. This history follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+Changes to *CachyOS Tuning Audit* appear newest first. Each entry describes the book at its publication date. The source files, test conditions and page numbers can change between editions. The [verification record](./README.md#verification-record) and [evidence limits](./README.md#limits-of-the-evidence) apply to the current files.
 
-Entries through Revision 20 preserve the reports of those editions. Their evidence and page numbers may differ from those in the current files. See the [limits of the evidence](./README.md#limits-of-the-evidence).
+The book uses [Semantic Versioning build metadata](https://semver.org/#semantic-versioning-specification-semver) for print revisions and follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). A new book revision does not change the version of a companion program.
 
-The software under review is **7.313.0** for both Fish tools and **7.43.0** for the analyzer. The labels below use [Semantic Versioning build metadata](https://semver.org/#semantic-versioning-specification-semver) to distinguish printed revisions. For example, `7.313.0+rev.20` identifies book revision 20. Dates follow the printed editions and package records. Working proofs appear under the edition they informed.
-
-[Reading guide](./README.md) · [Working checkpoint](#unreleased) · [Revision 20](#73130rev20---2026-12-30) · [Revision 19](#73130rev19---2026-12-30) · [Revision 18](#73130rev18---2026-12-30) · [Revision 17](#73130rev17---2026-12-30) · [Revision 16](#73120rev16---2026-12-29) · [Revision 15](#73120rev15---2026-12-28) · [Revision 14](#73120rev14---2026-12-28) · [Revision 13](#73120rev13---2026-12-28) · [Platform integration](#73120rev123---2026-12-27) · [Hardcover reissue](#73120rev122---2026-12-27) · [Four-file release](#73120rev121---2026-12-27) · [Revision 12](#73120rev12---2026-12-27) · [First hardcover interior](#73120rev4---2026-12-26) · [Original draft](#original-draft---2026-12-25)
+[Release guide](./README.md) · [Revision 21](#73130rev21---2026-12-31) · [Revision 20](#73130rev20---2026-12-30) · [Revision 19](#73130rev19---2026-12-30) · [Revision 18](#73130rev18---2026-12-30) · [Revision 17](#73130rev17---2026-12-30) · [Revision 16](#73120rev16---2026-12-29) · [Revision 15](#73120rev15---2026-12-28) · [Revision 14](#73120rev14---2026-12-28) · [Revision 13](#73120rev13---2026-12-28) · [Platform integration](#73120rev123---2026-12-27) · [Hardcover reissue](#73120rev122---2026-12-27) · [Four-file release](#73120rev121---2026-12-27) · [Revision 12](#73120rev12---2026-12-27) · [First hardcover interior](#73120rev4---2026-12-26) · [Original draft](#original-draft---2026-12-25)
 
 ## [Unreleased]
 
-**7.313.0+rev.21 · Revision 21 · Cover 12 · 31 December 2026**
+No additional edits recorded.
 
-Second working checkpoint. The 208-page interior and one-piece case are ready for editorial review. Production approval remains open. See the [verification record](./README.md#verification-record) and [field addendum](./README.md#field-addendum).
+## 7.313.0+rev.21 - 2026-12-31
+
+**Revision 21 · Cover 12 · Ryan Musante · 31 December 2026**
+
+This digital proof retains 208 interior pages, 274 bookmarks and one continuous outside spread. Production approval remains open. Refer to [the PDF verification command](./README.md#verify-the-pdfs) and [Mixam setup](./README.md#print-setup).
 
 ### Added
 
-- Added a six-game comparison of 85 W and 120 W on page 52. It gives mean FPS, available first percentiles, the share of performance retained, measured wall power for Anno 117 and the source’s elapsed-time caveat. The test system used different networking hardware.
-- Added a title-specific logging guide on page 35, snapshot recovery markers on page 36, filesystem status bits and USB4 checks on pages 102–103, and live firewall ordering and service evidence on pages 104 and 117.
-- Added a change record on page 173 and four deployment checks on page 174. The contents now point to a supplemental index on page 204. The [field addendum](./README.md#field-addendum) groups 52 acceptance cases from the separate *CachyOS Systems Audit* by task.
-- Added a warning on pages 151 and 174 about an installer exit of 4 alongside a PASS summary. On page 160, distinguished per-drive health from a reassuring overall report.
+- Integrated the *CachyOS Systems Audit* material on title-specific launch failures, snapshot recovery, filesystem status, device identity, USB4 authorization, firewall ordering, restart boundaries and evidence retention. Pages 4 and 204 lead to the [field addendum](./README.md#field-addendum) with 52 acceptance tests and 27 notes on probe results.
+- Added an 85 W versus 120 W comparison on page 52. It gives six games, mean frame rates, available first percentiles and the share retained at 85 W. The source used earlier hardware. The text keeps its wall-power and simulation-progress caveats.
+- Added an explicit change record on page 173 and four checks before deployment on page 174. The examples distinguish a useful baseline from a host result still requiring a controlled measurement.
+- Added per-file comparisons for both sets of 16 software files and a [review of the 26 public projects](./README.md#public-project-review). The current book and the older recovery payload have different source requirements.
 
 ### Changed
 
-- Updated the title, running dates, cover, PDF metadata and page 207 verification record. Page 12 now gives the preceding interior’s SHA-256. Pages 11–12 and 207 distinguish all 16 software files from the 14 software rows and one BIOS guide row in Table 03.
-- Condensed repeated explanations of the gaming candidates, service history, pinned commits and worked comparisons. Preserved the chapter order, 14 worked cases, 274 bookmarks, 18 generated files and original author credit.
-- Kept optional gaming experiments on pages 59, 60 and 66. Page 60 separates a fixed-refresh baseline, throughput, quieter play, power observation and CPU affinity. Preserved the 85 W, 90 °C and 32 GiB owner choices. No gain was measured on the target workstation.
-- Rechecked the FSR model example, controller overrides, MangoHud traces, shared-object requirements, signed kernel configurations and firmware limits. Separated archive dates from newer checks and later builds with unchanged version labels.
-- Clarified pending boot changes, conflicting root options, a failed mount lookup, service queries, backup types, inactive rules and an unsafe retry suggestion. A bare installer invocation starts a full unattended run.
-- Preserved the 23 December capture as historical evidence. Corrected the shutdown range to BR 1819–1904. Separated the earlier three-input result from fresh synthetic tests and the absence of the original logs.
-- Revised pages 175–188 for branch-specific firmware, recovery media, KVM checks, missing telemetry and line-oriented JSONL selection. Improved extraction order, code comments, references, table leaders and source underlines.
+- Consolidated repeated material to retain the chapter sequence, 14 worked cases, 35 figures, 22 engineering details and 34 numbered tables. Reconciled the main contents, table guide, captions, addendum, outline and index. Retained the native type specimens on page 206 and both physical scales on page 205.
+- Separated fixed-refresh play, uncapped throughput, quieter operation, sustained power and streaming tests. Kept the experimental material on pages 59, 60 and 66. Rechecked the launch controls, frame statistics, audio, pressure and network examples on pages 35 and 39–85.
+- Updated the firmware chapter for guide 1.14.6, the live ISO recovery boundary, offline KVM restore checks and telemetry handling. Preserved the 23 December observations as historical results and distinguished the October journal.
+- Updated title matter, running stamps, the outside case, PDF Info and XMP, and the publication record on page 207. Preserved the author credit and license. Retained the history from the Revision 20 heading below without changing any of its bytes.
+
+### Fixed
+
+- On pages 11–12 and 207, distinguished the full 16-file software inventory from the 14 software rows and one BIOS guide row in Table 03. Page 12 gives the SHA-256 of the original Revision 20 interior.
+- Clarified conflicting root options, the kernel argument boundary, repeated mount diagnostics, partial service output and recovery after an unsuccessful boot-image rebuild. Pages 136–146 and 208 distinguish pending changes from verified running state.
+- On pages 151, 152, 160 and 174, documented a conflicting PASS and exit 4, an unscoped retry suggestion and duplicate health data from a single drive. Corrected the shutdown range to BR 1819–1904 on page 162.
+- On pages 187–188, distinguished missing samples from measured zero and JSON object selection from whole-run validation. Preserved the check for integer exit values. Clarified output privacy and failures that leave a new PDF beside older JSON.
+- Corrected text clearance on pages 38 and 163 and reviewed rule ends on pages 108, 109 and 135. Aligned the notes and brackets on pages 115, 140 and 183. Updated labels, chart dimensions, source ranges and checksum examples.
+
+### Software reviewed
+
+No companion code is distributed or modified in this publication.
+
+- **ry-install and ry-verify 7.313.0.** The original 30 December UTC commits `9c9cd124` and `74695d31` remain comparison points. The book uses the 31 December trees `acadbc40` and `b0182fec` for current procedures. The later scripts contain 305 and 224 functions. They agree on 42 shared settings and 18 generated files. Two comments in file 17 account for the change from 6,314 B to 6,326 B.
+- **gtr9-postboot-log-analysis 7.43.0.** Compared `443a1f28` with `4614cd0b`. Rechecked storage events, boot identity, time boundaries, missing fields, comparison totals and output handling. The earlier 7.42.0 report remains attributed to its original inputs.
+- **Companion projects.** Confirmed BIOS reference 1.14.6 at `d642e574`, recovery ISO 7.312.0 at `eec5804c`, KVM guide 7.3.0 at `7ddbe833` and dashboard 1.9.0 at `7a587f9b`. The ISO continues to require the earlier 7.312.0 Fish pair.
 
 ### Print and distribution
 
-- Set all eight placed pictures to 300 ppi in both axes, starting from the original artwork. Recomputed the shared illustration’s soft mask. Used lossless Flate after resampling and retained native text, vectors, live transparency and the GRACoL output profile. The lower sample count removes some original raster detail.
-- Reduced the cyan component on the small back-cover portrait rim from 89% to 88.8%. Retained the original case dimensions, 0.62 in spine, 0.20 in hinges, 0.80 in wrap and 0.125 in interior bleed.
-- Updated the [README](./README.md) with exact PDF sizes, digests and the measured text share. The layout estimate now includes the unnumbered process diagrams and engineering schematics. Retained the license unchanged and preserved the changelog from Revision 20 onward byte for byte.
+- Resampled the original artwork to 300 ppi on each axis across all eight placements. Encoded the new samples and transparency mask with lossless Flate compression. The lower sample count removes some fine detail. Text and diagrams remain native.
+- Reduced cyan on the small back-cover portrait rim from 89% to 88.8%. Preserved the GRACoL output profile, the 0.62 in spine, the two 0.20 in hinges, the 0.80 in wrap and the 0.125 in interior bleed.
+- Kept a single five-file project root. The interior is 19,668,421 bytes and the hardcover is 5,307,986 bytes. The complete ZIP is below 25,000,000 bytes. Occupied text area measures 77.81% inside and 77.20% with the case included.
 
-### Verification at this checkpoint
+### Verification
 
-- Both PDFs passed the local PDF/X-4 profiles in proof-pdf 0.7.0 and PDF Oxide 0.3.82. The page inventory, template geometry, navigation, 46 extracted Fish listings and 368 syntax checks passed. Local checks do not establish printer acceptance.
-- The final source reconciliation, remaining page reviews, complete code and prepress reruns, and independent repeat on the final release remain open. The historical raw logs, live hardware, printer-side conversion and bound proof remain unverified.
-
-### Software baseline
-
-No software was changed. The book still examines ry-install and ry-verify 7.313.0 and gtr9-postboot-log-analysis 7.43.0. Suggested improvements are separate from the behavior of those commits.
+- Verified the 45 printed archive digests and the detached signatures for 53 distinct signed archives. Kept the nine historical kernel images separate from the [eight-package comparison](./README.md#signed-kernel-packages--page-95). Rechecked the older 32-bit RADV dependency and the later library transition.
+- Compared the final book and case to Revision 20. Two readers recovered 46 listings and 793 lines. Four Fish versions passed 368 syntax checks. The [verification record](./README.md#verification-record) gives case counts, repeated observations and remaining hardware limits.
+- Both files passed explicit PDF/X-4 checks in proof-pdf 0.7.0 and PDF Oxide 0.3.82, independent object checks and the seven-page Mixam job template review. Repeated the release checks from a fresh ZIP extraction. The printer’s color conversion and bound proof remain unverified.
 
 ## 7.313.0+rev.20 - 2026-12-30
 
