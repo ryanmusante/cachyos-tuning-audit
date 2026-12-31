@@ -1,21 +1,25 @@
 # CachyOS Tuning Audit
 
-**Ryan Musante · 7.313.0 · 31 December 2026 · Cover 12**  
-Beelink GTR9 Pro v2.2 · CachyOS · 208 pages · **Work in progress**
+**Ryan Musante** · Beelink GTR9 Pro v2.2 · 31 December 2026 · Cover 12
 
-[Read the book][interior] · [View the hardcover][hardcover] · [Print setup](#print-setup) · [Verify the PDFs](#verify-the-pdfs) · [Changelog](./CHANGELOG.md) · [License](./LICENSE)
+**Working checkpoint 2** · 208 pages · Digital review draft
 
-The installer can leave all 18 managed files unchanged and still rebuild the images that start the machine. Follow a setting from the installer to the active system, then check which failures can escape a successful verification.
+[Read the book][interior] · [View the case][hardcover] · [Contents](#contents) · [Field addendum](#field-addendum) · [Verify the PDFs](#verify-the-pdfs) · [Print setup](#print-setup) · [Changelog](./CHANGELOG.md#unreleased) · [License](./LICENSE)
 
-The book follows three results that can look reassuring at first. The expected root UUID may appear beside a conflicting value (pages 30 and 38). A boot entry can contain every expected key and still lack an initrd (pages 108–109). A new report PDF can sit beside an older JSON summary after a write failure (pages 151–152 and 188). Each example shows what to check next.
+A configuration can match all 18 expected files while the next boot still points to an unusable image. This guide follows each setting from its source, through installation and verification, to what the running machine can actually show.
 
-**Before restarting**, read the decision table on page 189 and the checklist on page 208. If the installer reports exit 4 or a boot step remains unresolved, stay in the working session. Compare the package record, module tree, mounted boot partition, kernel image and boot entries. Preserve any custom entries before regeneration.
+> [!WARNING]
+> **Before a routine reboot, check pages 189 and 208.** Installer exit 4, missing boot images, a conflicting root or an uncertain restore blocks a routine restart. Keep the current session available while safe. A thermal or electrical hazard takes priority. Never paste a retry command without checking its scope. Bare `ry-install` starts a full unattended installation.
 
-**Audit paused.** This checkpoint is for reading and resuming the review. Page 60 compares five per-game choices, including a quieter 30 fps trial and an uncapped throughput test. These are experiments for the target system. No performance gain has been measured on the workstation.
+| If you need to… | Start here | What decides the next step |
+| --- | --- | --- |
+| Recover an installation | 36–38, 106–109, 136–140, 181–182 | Match the mounted root, intended entry, kernel, initrds and independent recovery copy. |
+| Fix a failed game launch | 35, 47, 54, 63–65, 71 | Confirm the process, graphics stack and first failure before timing a game. |
+| Compare performance and noise | 39–40, 52–60, 67–85 | Use the same scene and paired runs. Report timing, input response, power and sound together. |
+| Interpret a clean report | 145–162, 187–189 | Match the host and boot. Check exits, missing samples, excluded devices and the raw private evidence. |
+| Prepare a test deployment | 117, 173–174, 204 | Require working recovery and a clean control paired with a safe response to a controlled failure. |
 
-**Hold printing.** Final content review, PDF/X-4 validation, ink measurements and alignment checks against the Mixam template remain open. See the [checkpoint record](./CHANGELOG.md#unreleased) for the work still required.
-
-For a symptom, start with the 14 worked cases on page 7. For the release changes, see pages 20–23 and the [change record](./CHANGELOG.md#unreleased). The 23 December workstation results on pages 153–162 predate the releases reviewed here.
+**Scope of this checkpoint.** The audit is paused. The book covers ry-install and ry-verify **7.313.0** and gtr9-postboot-log-analysis **7.43.0**. The 23 December workstation record predates those builds. No live workstation, firmware change, production install or printer upload was part of this review. The [verification record](#verification-record) separates completed checks from work still open.
 
 ## Contents
 
@@ -28,9 +32,9 @@ For a symptom, start with the 14 worked cases on page 7. For the release changes
 | 105–122 | Inspect boot entries, CPU policy, memory, wireless and recovery copies in Fish. |
 | 123–140 | Trace all 18 managed files, their hashes, hooks and installer exit codes. |
 | 141–162 | Interpret the 237 static and 90 runtime results recorded on 23 December. Compare the logs. |
-| 163–174 | Reproduce the profile trials and track changes across companion projects. |
+| 163–174 | Reproduce the profile trials, document a retest and check deployment readiness. |
 | 175–191 | Identify the firmware branch, plan a live ISO recovery, check the KVM baseline and read telemetry. |
-| 192–204 | Find a command, setting, file or symbol in the index. |
+| 192–204 | Find a command, setting, file or symbol. Page 204 also indexes the [field addendum](#field-addendum). |
 | 205–208 | Check print dimensions and type specimens, review the evidence and decide whether to reboot. |
 
 ## Reference platform
@@ -52,11 +56,140 @@ Each project link identifies the commit used in the book. For a reproducible com
 | [cachyos-kvm-configuration][kvm] | 7.3.0 · `7ddbe833` | Offline baseline, disposable restore and optional proxy |
 | [ry-dashboard][dashboard] | 1.9.0 · `7a587f9b` | Interactive panels and recorded telemetry |
 
-The first three projects supply the software baseline for this edition. All 16 supplied files matched Git objects at the pinned commits on 31 December 2026. Compare the principal file hashes on page 12 before running a local copy. The other projects have independent versions. In particular, the recovery ISO remains at 7.312.0.
+The first three projects supply the software baseline for this edition. All 16 supplied files matched Git objects at the pinned commits in the 31 December recheck. Compare the principal file hashes on page 12 before running a local copy. The other projects have independent versions. In particular, the recovery ISO remains at 7.312.0.
 
-The firmware chapter cites BIOS guide 1.13.0 so that page numbers and hashes refer to a single edition. The guide and installed firmware identifier `GTRPRPI1001C` serve different purposes. An earlier review also compared [guide 1.14.0](https://github.com/ryanmusante/gtr9-pro-bios-reference/tree/d8aed5cf553e49c7b742979f107043b0f0a1e875). Confirm the board branch and vendor instructions before considering an update.
+The firmware chapter cites BIOS guide 1.13.0 so that page numbers and hashes refer to a single edition. The guide and previously reported firmware identifier `GTRPRPI1001C` serve different purposes. An earlier review also compared [guide 1.14.0](https://github.com/ryanmusante/gtr9-pro-bios-reference/tree/d8aed5cf553e49c7b742979f107043b0f0a1e875). Confirm the board branch and vendor instructions before considering an update.
 
 Edition 18 reported that the [archived setting catalog](https://github.com/ryanmusante/gtr9-pro-bios-reference/blob/427d10061d1fd48dfbab573d04f07697d919a900/GTR9Pro_Audit.html) and both guides agreed on 918 prompt, type and option sequences. A matching entry cannot establish which options a specific board exposes. For graphics memory, page 44 follows the [Linux 7.4 parameter declaration](https://github.com/torvalds/linux/blob/v7.4/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c#L309) and [driver code](https://github.com/torvalds/linux/blob/v7.4/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c#L2212-L2216). That driver version accepts `amdgpu.gttsize` with a deprecation warning, despite the removal claim on page 98 of guide 1.14.0.
+
+The source tree and commit matter even when the displayed version stays the same. The 31 December comparison found later edits in the [installer](https://github.com/ryanmusante/ry-install/commit/57f26708), [verifier](https://github.com/ryanmusante/ry-verify/commit/6277b01e) and [analyzer](https://github.com/ryanmusante/gtr9-postboot-log-analysis/commit/9fc2c4bf). Two changed comments in file 17 alone increased the generated total by 12 bytes, from 6,314 to 6,326. Later checks and error handling also differ. Keep each script’s digest with its logs.
+
+## Field addendum
+
+The contents on page 4 point to the supplemental index on page 204. This companion to the printed procedures adapts the *CachyOS Systems Audit* dated 26 December 2026, especially its printed pages 2–5, 42–65, 81–94 and 113–114. Its older software, device observations and print settings have separate histories. The tests below apply to the pinned projects in this book. All page references below lead to the **Tuning Audit**.
+
+### How to compare a game
+
+The protected profile uses 3440 × 1440 at fixed 60 Hz, a 32 GiB graphics reservation, 85 W and 90 °C. Confirm the real configuration and both fans before testing. These are owner choices. A maximum chip specification or a published review of a different unit does not authorize changing them.
+
+| Objective | Matched comparison | Record before choosing |
+| --- | --- | --- |
+| Consistent play | Start with one 60 fps cap and FIFO. For a GPU-bound scene, compare native rendering with 85% scale at the same output size. | Track the 99th percentile frame time, the share above 25 ms, input response and image detail. |
+| Peak throughput | Use an offline scene, no frame generation and an uncapped baseline. Lower only shadow quality one step. | Compare FPS and slow frames. A 60 Hz display still refreshes 60 times per second. |
+| Quiet operation | Compare one cap at 60 with one at 30 fps. Keep the seat, microphone, room noise, airflow and fan control fixed. | Use 33.33 ms as the 30 fps frame budget. Record background sound, average and peak dBA, response and any tonal fan changes. Treat an uncalibrated phone as a relative indicator. |
+| Sustained power | Keep the selected firmware limits. Log package power, clocks and temperatures alongside frame times for ten minutes. | Distinguish wall input from processor power. Stop on a stalled fan, loss of cooling, abnormal heat, machine errors or resets. |
+| Streamed play | Establish local play first. Compare wired and wireless paths with the same host, client, codec, bitrate and display mode. | Record render, encode and decode times separately. Match gateway and remote intervals. Reset the comparison if routes or counters change. |
+
+Warm the scene to a stable temperature. Match starting conditions and duration, alternate both orders, and keep cold and warm cache runs separate. Preserve the unmodified launch field and restore it after each comparison. A diagnostic run with extra logging belongs outside the timing set. The experiments in the book are grouped on pages 59, 60 and 66.
+
+The [ComputerBase test of 3 January 2026](https://www.computerbase.de/artikel/prozessoren/amd-ryzen-ai-max-395-test.95300/) used an earlier GTR9 Pro with Intel networking. The game charts on page 52 show 83.4% to 96.4% of the 120 W mean FPS retained at 85 W. The reviewer also saw two games progress less than expected during fixed 20-second runs. Keep the ending position as well as the elapsed time. The published first percentile and the reciprocal of a slow-frame mean are different measurements.
+
+### Acceptance tests
+
+**Proposed checks, with no hardware sign-off.** The IDs preserve the 52 test cases of the separate Systems Audit. Each row identifies where to look and what to verify. The rows do not claim that every current program meets the criterion. Use disposable fixtures for failures. Reserve physical trials for a matching test system with local access, verified recovery and board-specific approval.
+
+Keep the test ID, build, owner, UTC interval, boot, expected outcome, immediate status, observed result, private evidence digest, rollback and next review date together. A critical omission keeps the corresponding check open. Retest across the same restart, reconnect or login boundary that exposed the problem.
+
+#### Source identity and logs
+
+| Case | Pages | Acceptance check |
+| --- | --- | --- |
+| AT01 | 20, 123, 163–169 | Pin both scripts and compare dispatch, constants and every generated byte. A deliberate renderer edit must break the comparison. |
+| AT02 | 139–143, 170–171 | Distinguish a missing file, link, directory, unreadable path and changed bytes at each destination. Preserve the original and its digest. |
+| AT03 | 120–121, 145–146 | Record both output streams and the immediate status of the silent check. A later blocked query must leave a confirmed mismatch visible. |
+| AT04 | 121, 139, 151 | Compare startup, static and runtime counts with the full verifier exit. Retain the original rows if a later summary disagrees. |
+| AT05 | 120–122, 140, 152 | Check both new and existing log directories for ownership and access. Simulate a write failure and distinguish a stale artifact from a new one. |
+| AT06 | 121–122, 149, 153 | Link the installation to its intended next boot, then match each capture to that boot. Reject an unrelated run even when timestamps are close. |
+
+#### Boot and storage
+
+| Case | Pages | Acceptance check |
+| --- | --- | --- |
+| AT07 | 86–87, 106–109, 156 | Compare the configured default, one-shot selection, generated entry, running options and mounted root. Preserve every duplicate in order. |
+| AT08 | 36, 107–109, 181 | Model a stale or broken initrd with a nonzero size. Check every image and path, including symlink targets. Verify an independent recovery boot. |
+| AT09 | 106–107, 137, 145 | Distinguish a restricted EFI partition from an absent one. Resolve the mount and any supported link. Check the effective FAT masks. |
+| AT10 | 106, 137–139 | Discover the columns that each utility supports. A failed mount query or unsupported field leaves the result open. |
+| AT11 | 106–107, 126, 137 | Trace the live root to the intended device. Distinguish a read-only mount from an error policy that could remount it read-only. |
+| AT12 | 102, 107, 129, 157 | Match the filesystem checker to the device and boot. Preserve its status bits even if the wrapper reports success. |
+
+#### Runtime evidence
+
+| Case | Pages | Acceptance check |
+| --- | --- | --- |
+| AT13 | 117, 143–145, 162 | Tell a completed one-shot service from a failed unit, missing optional unit or unreachable user manager. Inspect each result separately. |
+| AT14 | 113–114, 157–159 | Group incidents by PCI function, boot and time. Preserve error severity, recurrence and evidence of recovery. A recovered reset still matters. |
+| AT15 | 114, 122, 162 | Compare adjacent boots. Record journal access, retention and filters. A missing previous boot cannot clear a finding. |
+| AT16 | 122, 144, 160 | Pair each expected drive with its own health fields. Include one good drive and a second with no data. Keep the second result unknown. |
+| AT17 | 115–116, 160 | Compare like counters on the same controller in the same units. Replacing the controller or resetting its counter starts a new series. |
+
+#### Processor and device paths
+
+| Case | Pages | Acceptance check |
+| --- | --- | --- |
+| AT18 | 100, 110–112 | Run an approved accelerator workload as the intended user. Separate missing tools or access from an actual device failure. |
+| AT19 | 19, 110–112 | Trace PCI ID `1022:17f0` to `amdxdna`, its IOMMU group, its accelerator node and access rights. A loaded module alone is insufficient. |
+| AT20 | 95, 100, 112, 132 | For a deliberately disabled accelerator, verify the chosen policy and actual binding. Mark workload results inapplicable only after confirming intent. |
+| AT21 | 100, 102–103, 110 | Compare the requested DMA policy to each group’s default domain. Check the client and driver before drawing an isolation conclusion. |
+| AT22 | 110–111, 144, 158 | Map all online CPUs to unique policies. Record driver, limits and exposed preferences. Keep missing readings visible. |
+| AT23 | 47, 54, 63–64, 119 | Use a known application for each required Vulkan architecture. Confirm the selected GPU and loaded libraries before comparing frame times. |
+
+#### Networking and sessions
+
+| Case | Pages | Acceptance check |
+| --- | --- | --- |
+| AT24 | 100, 104, 117, 131 | Check live hooks, priority, dormancy and ownership. Test required and denied traffic with a local recovery path. Preserve unrelated tables. |
+| AT25 | 101, 115–117, 138 | Record DNS, clock sync, link, route and application reachability separately. The disabled connectivity probe cannot certify the route. |
+| AT26 | 69, 116, 136 | Distinguish filtered ICMP from a failed application path. Check the selected interface and destination before interpreting a timeout. |
+| AT27 | 117–119, 144, 188 | Distinguish a headless session, missing user bus, idle audio path and disconnected headset. Record any activation caused by a probe. |
+
+#### Package integrity and probe safety
+
+| Case | Pages | Acceptance check |
+| --- | --- | --- |
+| AT28 | 117–118, 143–145 | Tie a changed mode to an exact package, path and effective tmpfiles rule or ACL. Limit the exception to the field it explains. |
+| AT29 | 117, 143, 171 | Compare altered executable content with the trusted signed build. A legitimate permission change cannot excuse changed bytes. |
+| AT30 | 106, 118, 139 | Check timestamps, permissions and content independently. Account for FAT mount options when interpreting synthesized metadata. |
+| AT31 | 21–22, 143–146 | List each missing utility and the observation it prevents. Apply the requirements of the selected mode. |
+| AT32 | 121–122, 152–153 | Make a review copy without attachments. Inspect the resulting file, its searchable text, metadata and any exported JSON before sharing. |
+| AT33 | 22, 137, 143–145 | Model a query that prints a line before failing or timing out. Retain the producer’s status. A per-call timeout does not bound an entire run. |
+| AT34 | 119, 137–140, 144 | In a disposable session, record log writes, new client state and activation of idle services during verification. |
+
+#### Repeatability and failure handling
+
+| Case | Pages | Acceptance check |
+| --- | --- | --- |
+| AT35 | 163–166, 207 | Exercise clean Fish sessions at the supported minimum and target builds. Record shell and Awk versions with each result. |
+| AT36 | 20–23, 123–134 | Compare ordered arrays, dispatch and output trees. Change only the fixture UUID and identify exactly which file and bytes change. |
+| AT37 | 135–136, 145–146 | Separate deferred application from file drift. Compare saved and running state after the documented activation step. |
+| AT38 | 136–140, 151, 181 | Model a failed boot write and a conflicting PASS summary with exit 4. Block routine reboot and preserve the recovery material. |
+| AT39 | 106, 137–139, 160 | Trace every parent of a layered root. Hold deployment when topology, ownership or support is uncertain. |
+| AT40 | 22, 137–138, 143 | Identify the effective package database, transaction state and lock holder. A missing process reading cannot certify a clean upgrade. |
+| AT41 | 121–122, 151, 166 | Keep native totals, skips, phase results, exits and analyzer findings separate. Reconcile conflicts against the raw private records. |
+
+#### Hardware and recovery
+
+| Case | Pages | Acceptance check |
+| --- | --- | --- |
+| AT42 | 91, 115, 144, 160 | Compare active swap devices with the zram configuration and zswap flag. Treat an unreadable swap inventory as missing evidence. |
+| AT43 | 106, 126, 138, 160 | Check free bytes and ext4 inodes separately. Missing inode accounting on FAT cannot prove exhaustion. Confirm journal state independently. |
+| AT44 | 89, 117, 160 | Match controller power features and health data to each drive. Check the last trim result in addition to the timer. |
+| AT45 | 44, 52–53, 112–114 | Require usable sensor data, identified channels and both fans. Separate zero, missing and invalid values from configured limits. |
+| AT46 | 44, 102, 158, 175–177 | Record microcode, kernel mitigation status and taint flags. Obtain board-specific confirmation from the manufacturer. |
+| AT47 | 69, 116, 161, 175 | Track the same controller, radio and route before and after the trial. Recheck both Ethernet ports after warm and cold starts. |
+| AT48 | 36, 118, 138–140 | Resolve original, rolling and volatile copies. Stop at an ambiguous absence marker. Verify restoration against independent evidence. |
+| AT49 | 104, 116–117, 136 | Map VPNs, management routes and consumers of `network-online.target`. Defer disruptive changes if a required path is unknown. |
+| AT50 | 100, 102–103, 161 | Match the dock to its USB4 controller, authorization state, DMA protection and bound driver. A firmware switch alone cannot show protection. |
+| AT51 | 34–35, 139–140 | Before changing retention, show which copy survives and how it restores. Any proposed diagnostic mode needs a separate test of its side effects. |
+| AT52 | 114, 117, 162 | Correlate unit, executable, boot and visible symptom. Check both the user and system journals. Record restricted or missing crash records. |
+
+### Evidence to retain
+
+- **Storage recovery** — Identify source and destination by physical device, capacity and filesystem. Stop repeated reads on unstable media. On healthy media, keep an independent copy, check file counts, byte totals, exclusions and digests, then reconnect and open a restored file in its application.
+- **Networking** — Compare the same wired and remote endpoints over the same interval. Preserve link state, route, packet counts and loss separately from latency. Verify the actual management path before any reload, including the VPN and rules owned by other services.
+- **Privacy** — Keep raw logs and the hosts they identify private. An attachment-free report can still disclose paths, account details, identifiers and application data. Inspect the exact PDF, metadata and exported JSON. Keep access limited and set a retention date.
+- **Verification** — Distinguish missing observations from zero values. Record stdout, stderr and immediate status separately. Preserve both successful and failed controls, including inconclusive probes and skipped checks. Repeat on the same builds before claiming a fix.
+
+See the [recovery guidance from NIST](https://csrc.nist.gov/pubs/sp/800/184/final), [incident response guidance](https://csrc.nist.gov/pubs/sp/800/61/r3/final), [Linux USB4 and Thunderbolt documentation](https://docs.kernel.org/admin-guide/thunderbolt.html) and [nftables manual](https://netfilter.org/projects/nftables/manpage.html).
 
 ## Print setup
 
@@ -65,30 +198,32 @@ The supplied seven-page Mixam US template for this order is the dimensional refe
 | Setting | Template and supplied artwork |
 | --- | --- |
 | Book block | Left-bound US Letter, 8.5 × 11 in portrait. Print 208 pages in color on both sides of 104 leaves of 80 lb Satin Text. |
-| [Interior][interior] | 16,134,584 bytes. Supply 208 single pages in reading order. Page 1 goes on the right, page 208 on the left. |
+| [Interior][interior] | 19,668,057 bytes. Supply 208 single pages in reading order. Page 1 goes on the right, page 208 on the left. |
 | Interior bleed | 0.125 in per side. The file is 8.75 × 11.25 in. The template displays 0.13 in after rounding. Its body pages measure 630 × 810 pt. |
-| Interior clear space | The template asks for 0.50 in at the binding edge and 0.25 in elsewhere. The book requires at least 60 pt (0.83 in) and 36 pt (0.50 in) from trim respectively. |
+| Interior clear space | The template asks for 0.50 in at the binding edge and 0.25 in elsewhere. Artwork clears trim by at least 60 pt (0.83 in) and 36 pt (0.50 in) respectively. |
 | Case | Full-color printed case, matte lamination, unprinted stock white endpapers and no dust jacket. |
-| [Hardcover][hardcover] | 8,104,292 bytes. One continuous spread, back on the left and front on the right. Use the outer spread on template page 6 to check alignment. |
+| [Hardcover][hardcover] | 5,307,989 bytes. One continuous spread, back on the left and front on the right. Use the outer spread on template page 6 to check alignment. |
 | Spine and hinges | The span before wrapping is 8.50 + 0.20 + 0.62 + 0.20 + 8.50 = 18.02 in. Each 0.20 in hinge sits outside the 0.62 in spine. |
-| Wrap and clear space | A 0.80 in wrap on all four outer edges brings the file to 19.62 × 12.60 in. Keep panel text at least 0.60 in from the spine and 0.25 in from outer trim. |
-| Type and images | Atkinson Hyperlegible Next main text at 10 pt, Atkinson Hyperlegible Mono for code and Source Serif 4 headings. The smallest interior labels are 7 pt. The minimum picture resolutions are 309 ppi inside and 307 ppi on the case. |
+| Wrap and clear space | A 0.80 in wrap on all four outer edges brings the file to 19.62 × 12.60 in. Panel text clears the 0.60 in spine-side and 0.25 in outer quiet areas. |
+| Type and images | Atkinson Hyperlegible Next main text at 10 pt, Atkinson Hyperlegible Mono for code and Source Serif 4 headings. The smallest interior labels are 7 pt. All eight picture placements measure 300 ppi on both axes. |
 
-Both PDFs declare PDF/X-4 and retain the embedded GRACoL2006_Coated1v2 CMYK profile. The assembly drawing on page 1 and the case now uses 1,800 × 2,400 pixels, about 411 ppi. Resampling reduced the original detail. The new image and its mask use lossless Flate compression. Other placed pictures retain their original streams.
+The artwork uses native type and vectors, embedded fonts and the GRACoL2006_Coated1v2 CMYK profile. The shared illustration and mask were resampled from the original, as were the two other case pictures and the four panels on pages 175, 179, 183 and 186. The new samples use lossless Flate compression without a new JPEG pass. Resampling discards fine detail. Review the smallest details at actual print size.
 
-The project limits total ink to 240%. In earlier tests, converting to a different press profile raised peak coverage to 293.73% inside and 294.12% on the case. Those measurements describe a conversion. Confirm the intended output profile and separations with Mixam before approving any processing.
+The project’s ink limit is 240%. In the earlier artwork, a separate press conversion reached 293.73% inside and 294.12% on the case. A default-profile conversion of the current illustration reached 295.29% at 300 dpi in each file. Those transformed values do not describe the original separations. Ask Mixam to confirm GRACoL handling, any conversion profile and the ink limit on its final separations.
 
 The [Mixam US upload guide][upload] recommends PDF/X-4. The optional [Adobe preset](https://d1e8vjamx1ssze.cloudfront.net/joboptions/mixam-single-pages-color.joboptions) linked from [file setup](https://mixam.com/support/filesetup) specifies PDF/X-1a:2001 and disables transparency. Do not apply that preset to these PDFs. Confirm acceptance for this exact job and repeat preflight for any transformed files.
 
-| Check on these files | Interior | Hardcover |
+| Digital check for these PDF hashes | Interior | Hardcover |
 | --- | --- | --- |
-| Page inventory | PASS · 208 pages | PASS · one spread |
-| Final Mixam geometry and clearances | UNVERIFIED | UNVERIFIED |
-| Final profile-preserving ink checks | UNVERIFIED | UNVERIFIED |
-| PDF/X-4 with proof-pdf and PDF Oxide | UNVERIFIED | UNVERIFIED |
-| Printer approval and physical proof | UNVERIFIED | UNVERIFIED |
+| Page inventory | PASS · 208 pages and 274 bookmarks | PASS · one outside spread |
+| R5 geometry, clearance and picture resolution | PASS · 104 left and 104 right | PASS · wrap, hinges, panels and spine |
+| proof-pdf 0.7.0, explicit PDF/X-4 | PASS · 149 checks, no warnings or errors | PASS · 149 checks, no warnings or errors |
+| PDF Oxide 0.3.82, explicit PDF/X-4 | PASS · no warnings or errors | PASS · no warnings or errors |
+| Printer-side conversion and physical proof | UNVERIFIED | UNVERIFIED |
 
-The earlier files had separate preflight reports. After the audit resumes, repeat the digital checks on the final PDF hashes and again on the extracted archive.
+At 144 and 300 dpi, the CMYK comparison of all 209 surfaces found no differences outside the documented edit areas. In a profile-preserving MuPDF render, both files stayed below the project’s 240% ink ceiling. The independent conversion check above explains why the printer’s result still matters.
+
+The order-specific template sets the geometry. At 72 points per inch, the body’s bleed guides measure exactly 9 pt. Each 8.70 in side of the flat cover already includes a hinge. Keep the 0.62 in spine centered. Each validator has limits. In disposable samples, proof-pdf missed a removed trapping key and PDF Oxide missed a mismatched metadata title. Separate object checks caught both. Local software checks do not authorize printing.
 
 ### Before approving a print run
 
@@ -100,21 +235,50 @@ The earlier files had separate preflight reports. After the audit resumes, repea
 
 ## Verification record
 
-### 31 December checkpoint
+**31 December 2026 · Checkpoint 2.** The table below identifies the scope of each result. Program checks used isolated functions, generated fixtures and synthetic logs. The historical tests appear separately below.
 
-The installer and verifier tests used isolated functions and disposable fixtures. Each of eight Fish and Awk combinations ran 1,373 program and fixture cases plus 12 repeat controls. The 11,080 observations include cases where a known failure escaped detection. The tests did not run a full installer or change the workstation.
+| Area | Result | Evidence and limit |
+| --- | --- | --- |
+| Pinned software | PASS | All 16 files matched the Git objects at the three audited commits. Table 03 includes 14 software files and one BIOS guide file. It omits the analyzer license and `ruff.toml`. |
+| Profile generation | PASS | 42 shared constants, 18 files, 6,314 B and 24 profiles. Each shell compared 432 output files. No full installation ran. |
+| Script behavior | PASS for the isolated tests | 1,373 cases and 12 repeat controls across eight Fish and Awk combinations produced 11,080 observations. Reproducing a missed fault documents a limitation of the program. |
+| Printed listings | PASS for extraction and syntax | Two readers recovered 46 Fish listings, 792 lines each after normalizing leading indentation. Four shell builds passed 368 syntax checks. Tests of the extracted programs also passed 7,264 frame, pressure and cache checks plus 656 jq checks across interpreters and readers. These totals include repetitions. |
+| Navigation | PASS | 102 contents entries, 274 bookmarks, 35 figures, 22 engineering details, 34 tables, 14 worked cases, 211 index rows and 874 index references. Page 204 adds nine supplemental destinations. The navigation tests caught all 53 deliberate faults. |
+| Local prepress | PASS within the [listed checks](#print-setup) | Both PDF/X-4 profiles and the job-specific geometry passed. The 144 and 300 dpi GRACoL Ghostscript checks found no pixel above 240% across all 209 surfaces. A bound proof and the complete final release checks remain open. |
+| Live use | UNVERIFIED | No target boot, firmware inspection, game benchmark, sound measurement, network change or physical proof. |
 
-The 144 dpi comparison of the 208 pages and the case found no differences outside the recorded edit areas. The navigation scan counted 274 bookmarks. The new reference from page 142 to page 87 still needs manual review. A separate review of sources, printed commands and final preflight remains open.
+By occupied area the interior is **77.75% text** and the complete book including the case is **77.14% text**. The estimate counts the union of native text spans outside illustrations, charts and diagrams. It excludes running headers, footers and empty margins. Diagram labels count with the graphic. This includes the input-to-output diagram on page 5 and the workflows and schematics on pages 36–37, 39, 103–104, 174, 181, 183 and 185. Counting the page 5 boxes as prose instead gives 77.49% for the complete book. The earlier 78.67% estimate for the book omitted several of these panels. The classification changed, with no change to the PDF files.
 
-### Earlier test record · 30 December 2026
+### Findings that change a decision
 
-The following results and package comparisons describe the earlier book. They provide a baseline for checking the current files.
+- **Recovery, pages 36, 136–140 and 208.** Verify the intended boot chain before acting on a summary. A rollback copy under `/run/ry-install` can disappear at shutdown. Confirm the path and preserve any usable copy off the affected device. A single-file failure can prompt a bare installer command. Do not execute it as a retry.
+- **Conflicting status, pages 149–152.** In a synthetic log with a PASS matrix, exit 4 and no explicit error banner, analyzer 7.43.0 omitted the boot-critical HIGH finding. Exit 4 still blocks a routine reboot. The analyzer’s `--check` mode can exit 0 with unresolved checks.
+- **Storage, page 160.** The analyzer could count duplicate health fields from one drive while a second drive lacked data. A previous failure could appear resolved. Match the drive, scope and sample time independently. A controller replacement begins a new baseline.
+- **Graphs and traces, pages 52, 56–58 and 77–81.** The six published game comparisons are distinct from the synthetic frame examples. Run 1A has 3,547 intervals. Eight exceed 25 ms and two equal 25 ms. The 12 runs in the paired example account for 42,651 intervals. Compare shares when counts differ.
+- **Permission and privacy, pages 117, 152 and 185.** Verify port ownership on the loopback proxy. Inspect both route listings even after a successful guest probe. Use an empty private report directory. A late failure can leave a new PDF beside an older JSON file. Verify both outputs and their timestamps before review.
+
+### Source checks for this edition
+
+- **Kernels and drivers.** The refreshed sample covered nine signed kernel images and nine signed header packages. The v3 and v4 EAC pair matched byte for byte, leaving eight distinct sets. Each image configuration matched its corresponding header file. The five standard or EAC builds matched 18 of 18 settings. Three LTS builds lacked `CONFIG_SCHED_CACHE`. Page 95 retains the earlier nine-image comparison.
+- **Package dates.** The 31 December sample of ten signed RADV drivers required `libdisplay-info.so.4`. The newer generic 32-bit package `3:26.3.3-1` supersedes the `.so.3` example in the dated archive. The signed settings package `1:1.5.0-1` changes the vendor SysRq value to 176. Compare the actual tier, file and effective setting before applying these results.
+- **Firmware.** Follow the Ryzen AI Max 300 entries in [AMD-SB-7073](https://www.amd.com/en/resources/product-security/bulletin/amd-sb-7073.html) and [AMD-SB-7072](https://www.amd.com/en/resources/product-security/bulletin/amd-sb-7072.html). Confirm the board branch, relevant PI or equivalent patch and OS guidance with Beelink. Keep firmware update media disconnected during inspection.
+- **Capture history.** The separate Systems Audit records the identities of two historical inputs. Its index and the earlier report do not supply the raw verifier, bug report or installer log needed for a complete replay here. The October journal excerpt cannot replace the 23 December logs.
+- **Typography, page 206.** All six publisher PDFs were available for this review, including the 369-page Red Hat manual of 4,548,941 bytes with SHA-256 `e886ea58e8bad6407585d0e8c46fd4129255f89027d0d6f7300f26e4a16d927b`. The checks used 1,382 lowercase x samples at 1,728 dpi and 12 caption locations. Red Hat Figure 2.1 and Table 6.1 appear on PDF pages 23 and 76.
+
+### Work to resume
+
+Continue the source and page reconciliation, including the remaining hardware and report interpretation examples. Check each addition against the pinned software, the dated sources and its index destinations. Repeat the printed-program tests, full prepress review and independent extraction on the final release. Preserve the exact page count and the original history. No production approval has been issued.
+
+<details>
+<summary>Earlier technical records and source comparisons</summary>
+
+The following tests, version samples and source availability describe their original editions. They are retained for historical comparison. In particular, the later Red Hat PDF measurements above supersede the earlier availability limit.
 
 The tests used isolated functions, disposable files and synthetic logs. The portable runs used Fish 3.6.0 and 4.0.2 with mawk. A rootless container used files from the [CachyOS Distrobox image](https://github.com/CachyOS/docker) with GNU Awk 5.4.2. The container ran the image’s Fish 4.9.3 and, separately, a signed Arch build of Fish 4.10.0. Both shared the test host’s kernel.
 
 The source image was `cachyos/distrobox` for Linux x86-64. Its manifest digest was `sha256:4536f16b7f6b59e336e4893a55f8c9c346291cd4c103842f2292c47c03495a8b`. The container used a subset of the image with read-only system files. These runs did not boot CachyOS, run the full installer or exercise the workstation’s hardware.
 
-| Test | Earlier evidence |
+| Test | Edition 20 evidence |
 | --- | --- |
 | Software | The Fish pair grew from 7,914 to 8,120 lines. The installer has 303 functions and the verifier has 222. All 42 shared configuration constants agree. |
 | Configuration | The installer and verifier generated the same 18 default files in 7.312.0 and 7.313.0, totaling 6,314 bytes per tree. Each shell passed 432 file comparisons in 24 trials. All 18 printed reference blocks matched after restoring wraps and blank lines. |
@@ -144,7 +308,7 @@ These are controlled cases. A passing test can reproduce a missed diagnostic. It
 - **Firmware.** The 30 December check matched six unpacked files from the [CachyOS AMDGPU](https://cdn77.cachyos.org/repo/x86_64/cachyos/linux-firmware-amdgpu-1:20261224-3-any.pkg.tar.zst) and [MediaTek](https://cdn77.cachyos.org/repo/x86_64/cachyos/linux-firmware-mediatek-1:20261224-3-any.pkg.tar.zst) packages at `1:20261224-3` to upstream tag `20261224`. The same six matched Arch `20261224-1` and `-2`. The Ethernet comparison on page 97 comes from a separate check. Identify loaded firmware on the target.
 - **Radeon.** On 30 December the [generic 32-bit driver](https://cdn77.cachyos.org/repo/x86_64/cachyos/lib32-vulkan-radeon-3:26.3.3-1-x86_64.pkg.tar.zst) at `3:26.3.3-1` required `libdisplay-info.so.4`. Its package SHA-256 was `fc7166d4a44ea433567e7c4c67159458996cccb91cfdb814a9c867114e3d5c22`. The earlier `3:26.3.1-1` example on page 63 records a requirement for `.so.3`. That package was no longer on the checked mirror. Compare the runtime used by the game before diagnosing a mismatch. Never link the two library versions to each other.
 - **Dashboard.** Check the first and last timestamps and look for gaps. On the pinned build, logging can stop while the display keeps updating. A normal exit and one valid JSON row do not establish full coverage. The fan speed and GPU cap may be unavailable on this platform.
-- **Historical sources.** Both the 107-page and 128-page proofs embed the same 353,540-byte manuscript. It matches the supplied historical Markdown. Independent patch reversals agreed on the 7.302.0 files. The comparison tracked all 208 pages from Edition 12 through Edition 20. One incomplete duplicate archive was excluded.
+- **Historical sources.** Earlier comparisons reported that both the 107-page and 128-page proofs embedded the same 353,540-byte manuscript. It matches the supplied historical Markdown. Independent patch reversals agreed on the 7.302.0 files. The comparison tracked all 208 pages from Edition 12 through Edition 20. One incomplete duplicate archive was excluded.
 
 ### Signed kernel packages · page 95
 
@@ -246,6 +410,8 @@ Edition 16 checked 74 distinct script snapshots covering 58 version labels at 72
 - **7.311.0 and 7.312.0** — With the source digests set for each release, the printed procedure reproduced 72 outputs per Fish version across the two tools and two releases. Each of six missing-UUID checks returned 12. Neither full installer nor full verifier ran on the host.
 - **23 December capture** — The input manifest embedded in the separate *CachyOS Systems Audit* Edition 19 confirmed the recovered verifier log and bug report by size and SHA-256. That publication has its own numbering system.
 
+</details>
+
 ### Limits of the evidence
 
 The seven-page template and the 353,540-byte historical manuscript were available. The 23 December raw host logs, original firmware export and benchmark captures were unavailable. Retain the earlier findings as dated evidence. Check the running kernel, firmware, devices, services and game behavior on the target before applying those conclusions to another session.
@@ -261,6 +427,9 @@ The older 7.311.0 r2 input bundle listed on page 11 was unavailable for independ
 | Modify | High · 139–145 | Compare mount findings by target and count. Report the effective package database, distinguish journaled and unjournaled ext4 mounts, and flag missing ownership data. Repeat the same-message and unavailable-probe cases. |
 | Modify | Medium · 186–187 | Report capture duration, missing readings and the longest gap. Verify the first and last timestamps against the requested interval. |
 | Remove | Medium · 63–64, 151–154 | Retire fixed comparison totals and old driver requirements as acceptance criteria. Keep the dated examples. Verify the actual input set and the libraries loaded by the game. |
+| Add | High · 151, 160, 174 | Give an installer exit of 4 precedence over the PASS matrix. Require a matching health record for every expected drive. Retest the conflicting summary and duplicate-drive fixtures. |
+| Modify | High · 36, 104, 136 | Hold dependent actions when the recovery copy or management route cannot be confirmed. Simulate a failed lookup and require a safe stop with the original session intact. |
+| Remove | High · 136, 208 | Suppress unscoped installer retry suggestions. Model a single-file failure and require a non-executable warning until the operator verifies the target and recovery path. |
 
 ## Verify the PDFs
 
@@ -268,9 +437,9 @@ In the extracted `cachyos-tuning-audit-main` directory, run this Fish command wi
 
 ```fish
 printf '%s *%s\n' \
-  8ccaac2c85997f54d72a10b5090fe4419dd00b6050e20f6831265951bb387be0 \
+  e5d1a3796580fbb35256d18ac762900f8ff2b7ca14998ef73edef90519305f5e \
   CachyOS-Tuning-Audit_Interior.pdf \
-  b1559af06f9789dbf7903c70c5f60b1da336f499bf17c79f9a3fea2bcf41cab3 \
+  1d1e0a1b068165804e5b7285ecfb8388fd6854d6805a11de830b140975468814 \
   CachyOS-Tuning-Audit_Hardcover.pdf | sha256sum --check --strict
 and test "$pipestatus" = "0 0"
 ```
