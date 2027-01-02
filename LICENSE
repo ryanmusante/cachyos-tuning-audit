@@ -19,22 +19,32 @@ permission from the relevant rights holders, except as allowed by law or
 by an applicable third-party license. These terms do not restrict fair use,
 fair dealing, accessibility rights or other statutory exceptions.
 
-This license covers both PDF editions (interior and hardcover), the README and the
-changelog to the extent authorized by their respective rights holders.
-It does not change the terms of any upstream repository. The original
-audit at commit 384fc136c14e1f50ac8e9a5f383482d02ce39ba2 contains no
-standalone license. The software license reproduced below applies only
-to material covered by that license.
+This license covers the two PDFs (interior and hardcover), the README
+and the changelog to the extent authorized by their respective rights
+holders. It does not change the terms of any upstream repository.
+The Revision 21 notice records that the original audit at commit
+384fc136c14e1f50ac8e9a5f383482d02ce39ba2 had no standalone license.
+That commit was unavailable for a fresh check. The software license
+reproduced below applies only to material covered by that license.
 
 2. Reference material and typefaces
 
+Beelink GTR9 Pro - UEFI BIOS Setup Reference, version 1.14.6
+Copyright (c) 2026 Ryan Musante
+https://github.com/ryanmusante/gtr9-pro-bios-reference/tree/d642e574ad9566a2d6db4fa83c08df953d00d92c
+
+Earlier source
 Beelink GTR9 Pro - UEFI BIOS Setup Reference, version 1.13.0
 Copyright (c) 2026 Ryan Musante
 https://github.com/ryanmusante/gtr9-pro-bios-reference/tree/b371e772a89245dfcc54bef5e1958848ed281415
 
-This edition selects, summarizes and reorganizes information from that
-reference for use in the audit. Material licensed under Creative Commons
-Attribution 4.0 International (CC BY 4.0) retains those terms.
+Revision 25 retains the comparison introduced in Revision 22 between the
+earlier source and the updated 1.14.6 tables. The audit selects,
+summarizes and rearranges information about the firmware
+branch, compiled defaults, control visibility and platform limits.
+The audit adds its own diagrams, cautions and verification steps.
+Material licensed under Creative Commons Attribution 4.0 International
+(CC BY 4.0) retains those terms.
 https://creativecommons.org/licenses/by/4.0/
 
 Atkinson Hyperlegible Next, Atkinson Hyperlegible Mono and Source Serif 4
@@ -46,12 +56,18 @@ https://dejavu-fonts.github.io/License.html
 The upstream live-ISO build profile referenced by cachyos-gtr9-iso
 (https://github.com/ryanmusante/CachyOS-Live-ISO) remains separately
 licensed under the GNU General Public License v3.0 (GPL-3.0).
-https://www.gnu.org/licenses/gpl-3.0.html
+https://github.com/CachyOS/CachyOS-Live-ISO/blob/8881bd4bea1f00efdfc27152e2ad44307de808df/LICENSE
 
 Other cited works, firmware, vendor strings, trademarks and third-party
 materials remain subject to their respective rights and terms. Product
 names identify the hardware and software discussed. No endorsement is
 implied.
+
+The field tests refer to other public project guides by name and source
+link. References to the Marshall Middleton II utility and playback guide
+credit the reconnect-middleton-ii contributors. Their repository carries
+its own MIT notice. The guide and utility are distributed separately.
+https://github.com/ryanmusante/reconnect-middleton-ii/tree/5619ee8cade584ee407d713e962776e10beca345
 
 3. Technical use
 

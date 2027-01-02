@@ -1,14 +1,124 @@
 # Changelog
 
-Changes to *CachyOS Tuning Audit* appear newest first. Each entry describes the book at its publication date. The source files, test conditions and page numbers can change between editions. The [verification record](./README.md#verification-record) and [evidence limits](./README.md#limits-of-the-evidence) apply to the current files.
+Changes to *CachyOS Tuning Audit* appear newest first. Entries describe the book and its test results at the indicated dates. The source files, test conditions and page numbers can change between editions. The [verification record](./README.md#verification-record) and [evidence limits](./README.md#limits-of-the-evidence) apply to the current files.
 
 The book uses [Semantic Versioning build metadata](https://semver.org/#semantic-versioning-specification-semver) for print revisions and follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). A new book revision does not change the version of a companion program.
 
-[Release guide](./README.md) · [Revision 21](#73130rev21---2026-12-31) · [Revision 20](#73130rev20---2026-12-30) · [Revision 19](#73130rev19---2026-12-30) · [Revision 18](#73130rev18---2026-12-30) · [Revision 17](#73130rev17---2026-12-30) · [Revision 16](#73120rev16---2026-12-29) · [Revision 15](#73120rev15---2026-12-28) · [Revision 14](#73120rev14---2026-12-28) · [Revision 13](#73120rev13---2026-12-28) · [Platform integration](#73120rev123---2026-12-27) · [Hardcover reissue](#73120rev122---2026-12-27) · [Four-file release](#73120rev121---2026-12-27) · [Revision 12](#73120rev12---2026-12-27) · [First hardcover interior](#73120rev4---2026-12-26) · [Original draft](#original-draft---2026-12-25)
+[Release guide](./README.md) · [Revision 25](#73130rev25---2027-01-01) · [Revision 24](#73130rev24---2027-01-01) · [Revision 23](#73130rev23---2027-01-01) · [Revision 22](#73130rev22---2027-01-01) · [Revision 21](#73130rev21---2026-12-31) · [Revision 20](#73130rev20---2026-12-30) · [Revision 19](#73130rev19---2026-12-30) · [Revision 18](#73130rev18---2026-12-30) · [Revision 17](#73130rev17---2026-12-30) · [Revision 16](#73120rev16---2026-12-29) · [Revision 15](#73120rev15---2026-12-28) · [Revision 14](#73120rev14---2026-12-28) · [Revision 13](#73120rev13---2026-12-28) · [Platform integration](#73120rev123---2026-12-27) · [Hardcover reissue](#73120rev122---2026-12-27) · [Four-file release](#73120rev121---2026-12-27) · [Revision 12](#73120rev12---2026-12-27) · [First hardcover interior](#73120rev4---2026-12-26) · [Original draft](#original-draft---2026-12-25)
 
 ## [Unreleased]
 
-No additional edits recorded.
+No unreleased changes.
+
+## 7.313.0+rev.25 - 2027-01-01
+
+**Revision 25 · Cover 16 · Ryan Musante · 208 pages · 287 bookmarks**
+
+The 2 January 2027 correction keeps this edition number and case. Use the [current interior checksum](./README.md#verify-the-pdfs) to distinguish the corrected copy.
+
+### Fixed
+
+- The [verifier log reader](./README.md#check-a-verifier-log) checks a static generator failure against its adjacent detail row. The destination, return code and any fallback designation must agree. Page 151 shows how to count the pair once.
+- Page 120 stops before launch when `HOME` is unexported or contains control characters. Page 124 explains how an invalid home can redirect log writes.
+- The recovery and guest prompts on pages 181 and 185 use local, unexported variables and require a terminal. The recovery example now lists disk identities and resolves both UUID links before prompting. Pages 204 and 208 flag duplicate UUIDs. The mount check covers the full target tree.
+- The examples on pages 181, 185 and 188 and both README log readers group each prompt with its checks. An unbracketed paste could feed part of the program to `read` and skip a safety check. Use a reviewed file with a terminal for replies.
+- Page 188 checks the saved verifier status against its result and prints both. A successful read can still report a failed verification.
+- Page 110 explains why the AMD-Vi capability flag alone cannot establish that PerfOpt is active. Page 178 identifies the particular virtual machine with Secure Boot disabled.
+- Four symptom labels on page 66 now keep their tuning IDs together. Pages 205 and 207 distinguish text margins from the page rules.
+
+### Changed
+
+- Page 187 shows why a fully occupied logical CPU can appear as 3% load in a 32-CPU average. The index on page 203 points to the example. The [dashboard guide](./README.md#check-a-dashboard-capture) explains missing readings and the difference between display colors and the capture filter.
+- Page 187 and the [dashboard guide](./README.md#five-field-tests) explain why a complete record can come from a different AMD card. The [source comparison](./README.md#historical-comparisons) now identifies the intermediate profiles behind Table 34.
+- Separated touching serif letters in 48 text runs. Page 205 distinguishes the schematic case from the two physical reference scales.
+- Updated the paired [PDF checksums](./README.md#verify-the-pdfs) and the verification record. The software baseline stays at 7.313.0. The book retains the same trim, spine and page order.
+
+## 7.313.0+rev.24 - 2027-01-01
+
+**Revision 24 · Cover 15 · Ryan Musante · 208 pages · 287 bookmarks**
+
+### Fixed
+
+- Ten printed Fish examples now check their inputs more closely. Page 120 rejects a home path that could split a checksum record. Page 180 checks for unexpected files, links and named pipes before reading the ISO payload. Page 184 stops if a memory or zram query fails.
+- The dashboard example on page 187 starts the checked script through Bash. A read-only copy needs no change to its execute permission.
+- The verifier reader now checks for a single kernel release, the order of the privilege checks and the agreement of phase summaries with the counted messages. Page 188 explains how a failed build can leave the PDF and summary out of sync.
+- Page 153 separates three labels that some readers joined when copying. Cover 15 keeps the engineering line legible in both print and text selection.
+
+### Changed
+
+- Page 68 quantifies camera sampling error and shows how a pressure counter can change while the slowest frames still need investigation.
+- The subject index now reaches all 14 worked cases and adds direct paths to the frame calculator and dashboard checks. Its 219 entries contain 900 page references.
+- The README checks copied listings before parsing them, verifies generator inputs before copying and runs the C07 example from the verified text. It distinguishes a paired Bluetooth device from an active output.
+- The software baseline remains 7.313.0. The paired PDFs retain the 208-page case dimensions and GRACoL output condition.
+
+## 7.313.0+rev.23 - 2027-01-01
+
+**Revision 23 · Cover 14 · Ryan Musante · 208 pages · 287 bookmarks**
+
+The software version remains 7.313.0. Use the [current checksums](./README.md#verify-the-pdfs) for the two PDFs in this edition.
+
+### Added
+
+- Replaced the page 85 landscape with a vector chart of GPU time per frame. It explains when reconstruction can consume the time saved by shading fewer pixels.
+- Added a [frame-time exercise](./README.md#replay-the-frame-example) for case C07. Move a single stall, compare the slowest frames and check elapsed time against the sum of the frame durations.
+- Explained why the dashboard can retain a previous unit count, how a failed query can resemble a quiet journal and when a runtime mask changes the verdict. Clarified the speaker address, keyboard access hint and save-game checks.
+- Added a [dashboard log check](./README.md#check-a-dashboard-capture) for the 15-field JSONL format. It reports gaps and missing readings before a reader filters the capture or compares it with a game.
+- Added 13 bookmarks for terminology, five field tests, diagnostic capture, live recovery, backup provenance, P9 networking, telemetry and triage. Added entries for acronyms, the recovery ISO and KVM to the [subject index](./README.md#contents).
+
+### Changed
+
+- Redesigned the case around an original vector illustration of a processor and a landscape of timing peaks. The back plots the 240 intervals from the synthetic run on page 45. The labeled hardware view opens the book. The spine diagram on page 205 uses the case colors and diamond mark.
+- Adjusted line breaks to keep measurements, device names and page references together. The Fish listings retain their original line breaks.
+- Replaced old manuscript checksums with a timed dashboard example and four checks for misleading results. Pages 12–13 show how to compare the actual scripts with Table 03.
+- Updated D02 to count the 76 distinct archives checked on 1 January. The printed digest comparison remains separate. Updated the public project review with the new ChromeOS release.
+- The UMA examples on pages 176–189 separate the recorded 32G configuration from the memory budget at 96G. The second configuration has a nominal 32 GiB left before other reservations.
+- Distinguished the rolling Proton build from the stable package on page 18. Updated the January EAC comparison and the memory pressure settings. Marked the older source line numbers on pages 96, 166 and 173. Page 165 now shows how to check a boot-entry parser with a known failure.
+- Both README log readers check the file type, ownership, permissions, link count, lock and file identity before interpreting private data. They pass the entered path through a pipe.
+- Separated the December signature record from the January retrieval on page 16. Updated the firmware comparison on page 64, explained the eight distinct pairs on page 95 and identified the board-specific question to ask about AMD-SB-7055 on page 175.
+- Marked both the start time and duration of the longest frame on Cover 14. Retained the [208-page print geometry](./README.md#template-measurements) and the five remaining interior pictures.
+- Clarified the limits of a successful bug-report capture, a timed telemetry run and a two-log replay. A valid summary can report a failed verification. No installation or print order is implied.
+
+### Fixed
+
+- Identified a [parser compatibility problem](./README.md#when-a-correct-boot-file-looks-empty) with BusyBox awk 1.37.0 and the current verifier. Repeated the 78 checks in D19 and the 36 cases in Table 32 with new fixtures. Corrected the 7.312.0 single-quote explanation and the reading references on pages 146–147.
+- The hardware probe on page 113 now checks the power label, average and instantaneous reading used to interpret the dashboard on page 187.
+- Page 180 stops before launching a VM if the ISO or a checksum file is empty, linked or inconsistent. It checks the digest producer as well as the comparison.
+- Page 182 stops on a home path containing a line break and clears inherited tar options for the archive command. Page 187 quotes the temporary filename and clears the previous capture path before use.
+- Page 185 keeps the P8 backup and manifest prompts local to Fish. Both route queries and explicit consent now precede the optional P9 requests in the guest.
+- Page 181 explains why regeneration can delete the EAC entry without recreating it. Its second listing now includes nested backups on the system partition and preserves a failed boot menu query even when the disk scan succeeds. Page 188 checks the input metadata command, attachment count, summary shape and verifier mode. Updated the [listing checksums](./README.md#check-a-copied-listing) for all ten revised examples.
+- The [copy check](./README.md#check-a-copied-listing) now ignores only ASCII spaces and tabs at the start of each line. Nonbreaking spaces copied into a command change its checksum.
+- Preserved indentation during text extraction, aligned two chart labels and corrected lookup cues for the G-35 continuation and the reset diagram.
+- Page 10 attributes the ZIP and ROM hashes to the BIOS guide. In D01, both release ranges now use the same scale. D07 has wider gaps between its 240 bars to keep individual intervals distinct in print.
+
+## 7.313.0+rev.22 - 2027-01-01
+
+**Revision 22 · Cover 13 · Ryan Musante · 208 pages · 274 bookmarks**
+
+The base software version stays at 7.313.0. Page 12 identifies the previous interior. For the new files use the [PDF checksums](./README.md#verify-the-pdfs) and [order settings](./README.md#print-setup).
+
+### Added
+
+- Added five practical checks for input devices, save files, Steam Link delivery, Wi-Fi handoff and Bluetooth playback. Page 190 directs readers to pages 63, 65, 69, 116 and 161. The [project review](./README.md#public-project-review) records 27 source trees.
+- Distinguished the three Revision 21 PDF pairs in the Revision 22 release guide. Identified the source of the older manuscript checksums and license statement.
+- Added a [copy check](./README.md#check-a-copied-listing) for all 46 printed Fish listings, a separate profile generator and a stricter single-run verifier-log check. Page 105 calls out line breaks, code selection and write destinations.
+- Added a worked comparison on page 165 showing how two comment edits added 2 and 10 bytes to the MangoHud file while retaining all 21 active directives. Page 179 distinguishes the 17 staged ISO files from the installed profile.
+
+### Changed
+
+- Replaced the page 85 road graphic with a new panoramic illustration, scaled input rectangles, exact pixel counts and aligned comparisons. Redrew the power scale, firmware timing and the two-report chart on pages 52, 90 and 188. Moved 31 captions below their figures. Added direct triage and reboot references to the running footer.
+- Shortened four printed procedures. Pages 47 and 164 now pair focused snippets with full [README examples](./README.md#working-with-the-examples). Pages 116 and 119 favor route choice, key names and separate service outcomes. The command reference uses version checks where a live action would create logs or start a probe.
+- Updated the dashboard source and checksum on pages 174, 186–187 and 190. Its display version remains 1.9.0 but the selected build follows 7.313.0. Page 161 uses Middleton 2.4.0 and separates transport readiness from audible playback.
+- Revised the outside case, threshold legend, type and author panel. Preserved the full spread, orientation, QR destination, portrait and template dimensions. Recorded the current BIOS reference in the [license notices](./LICENSE).
+
+### Fixed
+
+- Distinguished the current two-input 14/14 comparison from the earlier three-input 21/21 report on pages 11, 153, 157, 188 and 207. The original installer log is missing. The CPU vulnerability still requires a host check.
+- Corrected the firmware time spacing, systemd version boundary, journal detection caveat, firewall status checks, service query interpretation and recovery search scope. Separated dashboard logging failures from application exit status.
+- Reconciled visible and copied code, the chart outline, source anchors and the test inventory. Simplified spacing in six Fish examples so PDF.js and PDFium preserve the same text as MuPDF and Poppler after indentation is removed. Pages 13, 18, 81, 95, 98 and 207 now identify the evidence available for this review, including five unavailable historical packages.
+- Indexed the five field tests and added a dedicated ry-dashboard entry. On page 200, moved the literal `--` inside the line so readers that remove hyphens at line breaks preserve both characters. The quick-reference commands use Bash explicitly for dashboard checkouts without execute permission.
+- Corrected the GPU, input, save, renderer and boot image references on pages 49, 63, 65–66, 125 and 142. Page 121 now identifies the packaged capture command, root requirement and package-list limitation.
+- Strengthened the fixture and recovery checks on pages 164, 181–182 and 185. Page 188 now uses only the two available inputs. The examples check file types, protect private outputs and verify the KVM source before loading it.
+- Brought the hardcover below 5 MB and kept the interior below 20 MB with native type and 300 ppi pictures. Rechecked the final geometry, ink, font embedding and PDF/X-4 output condition. Mixam processing and a bound proof remain open.
 
 ## 7.313.0+rev.21 - 2026-12-31
 
@@ -200,7 +310,7 @@ The software baseline remains ry-install and ry-verify 7.313.0 with the post-boo
 
 ### Verified
 
-- Compared all four available repository commits with the local editions. Recovered two earlier drafts, reversed and reapplied both archived patches, and replayed historical generator tests. See the [historical comparisons](./README.md#historical-comparisons) for the scope of each check.
+- Compared all four available repository commits with the local editions. Recovered two earlier drafts, reversed and reapplied both archived patches, and replayed historical generator tests. See the [historical comparisons](./README.md#historical-comparisons) for the earlier generator results.
 - Rendered all 208 pages and the case spread. Checked the revised layouts against the preceding edition, including margins, embedded type, charts, bookmarks, copied code and print dimensions. Refreshed the PDF digests in the [release guide](./README.md#verify-the-pdfs).
 - Corrected the historical count of boot comparisons and removed links that sent readers from old revision headings to the current PDFs. The original five archive paths and license text remain unchanged.
 
@@ -524,6 +634,6 @@ The original entry described a contrast target. Its measurements do not establis
 
 **Historical sources**
 
-The earlier entries summarize saved layouts, revision notes, release archives and reports. The [historical comparisons](./README.md#historical-comparisons) distinguish the directly examined files from the Revision 15 record. The saved layout and the checksum on page 11 of Revision 2 document the 154-page edition. The original 154-page PDF was unavailable for a fresh comparison.
+The earlier entries summarize saved layouts, revision notes, release archives and reports. The saved layout and the checksum on page 11 of Revision 2 document the 154-page edition. The original 154-page PDF was unavailable for a fresh comparison.
 
 [Unreleased]: https://github.com/ryanmusante/cachyos-tuning-audit/commits/main
